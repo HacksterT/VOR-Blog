@@ -1,35 +1,37 @@
 ---
 const pathname = Astro.url.pathname;
 
-const navLinks = [
+const navLinks: { href: string; label: string; alsoActive?: string[] }[] = [
   { href: '/start-here', label: 'Start Here' },
   { href: '/this-week', label: 'This Week' },
   { href: '/paths', label: 'Paths' },
+  { href: '/special-series', label: 'Special Series', alsoActive: ['/ai-ministry'] },
   { href: '/music', label: 'Music' },
   { href: '/book', label: 'The Book' },
   { href: '/about', label: 'About Us' },
 ];
 
-function isActive(href: string): boolean {
+function isActive(href: string, alsoActive: string[] = []): boolean {
   if (href === '/') return pathname === '/';
-  return pathname === href || pathname.startsWith(href + '/');
+  if (pathname === href || pathname.startsWith(href + '/')) return true;
+  return alsoActive.some((a) => pathname === a || pathname.startsWith(a + '/'));
 }
 ---
 
 <header class="bg-vor-cream/90 backdrop-blur-sm border-b border-vor-sand sticky top-0 z-50">
   <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex items-center justify-between h-16">
-      <a href="/" class="text-xl font-heading font-semibold text-vor-charcoal hover:text-vor-gold-dark no-underline">
+      <a href="/" class="text-xl font-heading font-semibold text-vor-charcoal hover:text-vor-gold-dark no-underline whitespace-nowrap">
         Voice of Repentance
       </a>
 
-      <div class="hidden md:flex items-center gap-8">
+      <div class="hidden lg:flex items-center gap-8">
         <ul class="flex items-center gap-7">
           {navLinks.map((link) => (
             <li>
               <a
                 href={link.href}
-                class:list={['nav-link', isActive(link.href) ? 'is-active' : '']}
+                class:list={['nav-link', isActive(link.href, link.alsoActive) ? 'is-active' : '']}
               >
                 {link.label}
               </a>
@@ -40,7 +42,7 @@ function isActive(href: string): boolean {
 
       <button
         id="mobile-menu-btn"
-        class="md:hidden p-2 text-vor-charcoal hover:text-vor-gold-dark bg-transparent border-0 cursor-pointer"
+        class="lg:hidden p-2 text-vor-charcoal hover:text-vor-gold-dark bg-transparent border-0 cursor-pointer"
         aria-label="Open menu"
         aria-expanded="false"
       >
@@ -50,13 +52,13 @@ function isActive(href: string): boolean {
       </button>
     </div>
 
-    <div id="mobile-menu" class="hidden md:hidden pb-5">
+    <div id="mobile-menu" class="hidden lg:hidden pb-5">
       <ul class="flex flex-col gap-1">
         {navLinks.map((link) => (
           <li>
             <a
               href={link.href}
-              class:list={['mobile-link', isActive(link.href) ? 'is-active' : '']}
+              class:list={['mobile-link', isActive(link.href, link.alsoActive) ? 'is-active' : '']}
             >
               {link.label}
             </a>
@@ -71,6 +73,8 @@ function isActive(href: string): boolean {
   .nav-link {
     display: inline-flex;
     align-items: center;
+    white-space: nowrap;
+    flex-shrink: 0;
     border-bottom: 2px solid transparent;
     padding-bottom: 4px;
     font-family: 'DM Sans', system-ui, sans-serif;

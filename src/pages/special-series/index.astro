@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const series = [
+  {
+    href: '/ai-ministry',
+    kicker: 'Series 01',
+    title: 'Examining AI in the Church',
+    lede: 'Field notes from a physician building AI for ministry. For pastors and leaders making decisions on behalf of the congregations they serve.',
+    coverImage: '/images/site/ai-ministry-hero.jpg',
+    cta: 'Open the series',
+  },
+];
+---
+
+<BaseLayout
+  title="Special series"
+  description="Named series that sit beside the weekly paths. The first is Examining AI in the Church, for pastors and leaders deciding how to think about AI in ministry."
+>
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20">
+    <span class="kicker">Special series</span>
+    <h1 class="mt-4 text-4xl sm:text-5xl font-heading font-semibold leading-tight text-vor-charcoal">
+      Beside the walk, not instead of it
+    </h1>
+    <p class="mt-5 text-lg sm:text-xl leading-relaxed text-vor-charcoal-light measure" style="text-wrap:pretty">
+      The weekly paths are the center of this site. These series sit beside them, for
+      questions that are not a path. They are not an archive.
+    </p>
+
+    <div class="hairline mt-14 pt-14 flex flex-col gap-16">
+      {series.map((item) => (
+        <article class="group grid gap-6 sm:grid-cols-[minmax(0,13rem)_1fr] items-start">
+          <a href={item.href} class="plate no-underline">
+            <img
+              src={item.coverImage}
+              alt=""
+              loading="lazy"
+              width="416"
+              height="300"
+              style="aspect-ratio:4/3;object-fit:cover"
+            />
+          </a>
+          <div class="flex flex-col gap-3">
+            <span class="kicker border border-vor-gold px-2 py-1 self-start">{item.kicker}</span>
+            <h2 class="text-2xl sm:text-[1.75rem] font-heading font-semibold leading-tight text-vor-charcoal">
+              <a href={item.href} class="no-underline text-vor-charcoal group-hover:text-vor-gold-dark transition-colors">
+                {item.title}
+              </a>
+            </h2>
+            <p class="text-lg leading-relaxed text-vor-charcoal-light measure" style="text-wrap:pretty">
+              {item.lede}
+            </p>
+            <a href={item.href} class="btn-line self-start mt-2">{item.cta}</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

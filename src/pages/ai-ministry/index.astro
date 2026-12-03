@@ -4,7 +4,7 @@ import PostCard from '../../components/PostCard.astro';
 import { getCollection } from 'astro:content';
 import { readingTime } from '../../utils/readingTime';
 
-const allPosts = await getCollection('blog');
+const allPosts = await getCollection('blog', ({ data }) => !data.draft);
 
 const theologicalPosts = allPosts
   .filter((p) => p.data.tags.some((t) => t.toLowerCase() === 'theological-series'))
@@ -89,7 +89,9 @@ const landscapeFlagshipMinutes = landscapeFlagship ? readingTime(landscapeFlagsh
           <div class="flex items-baseline justify-between gap-3">
             <span class="font-heading font-semibold text-vor-charcoal text-lg">Theological Track</span>
             <span class="text-xs font-heading text-vor-muted whitespace-nowrap">
-              {theologicalPosts.length} essay{theologicalPosts.length === 1 ? '' : 's'}
+              {theologicalPosts.length === 0
+                ? 'Coming'
+                : theologicalPosts.length + (theologicalPosts.length === 1 ? ' essay' : ' essays')}
             </span>
           </div>
           <p class="mt-2 text-sm text-vor-charcoal-light leading-relaxed">
@@ -108,7 +110,9 @@ const landscapeFlagshipMinutes = landscapeFlagship ? readingTime(landscapeFlagsh
           <div class="flex items-baseline justify-between gap-3">
             <span class="font-heading font-semibold text-vor-charcoal text-lg">Landscape Track</span>
             <span class="text-xs font-heading text-vor-muted whitespace-nowrap">
-              {landscapePosts.length} essay{landscapePosts.length === 1 ? '' : 's'}
+              {landscapePosts.length === 0
+                ? 'Coming'
+                : landscapePosts.length + (landscapePosts.length === 1 ? ' essay' : ' essays')}
             </span>
           </div>
           <p class="mt-2 text-sm text-vor-charcoal-light leading-relaxed">
@@ -127,7 +131,9 @@ const landscapeFlagshipMinutes = landscapeFlagship ? readingTime(landscapeFlagsh
           <div class="flex items-baseline justify-between gap-3">
             <span class="font-heading font-semibold text-vor-charcoal text-lg">Practical Track</span>
             <span class="text-xs font-heading text-vor-muted whitespace-nowrap">
-              {practicalPosts.length} essay{practicalPosts.length === 1 ? '' : 's'}
+              {practicalPosts.length === 0
+                ? 'Coming'
+                : practicalPosts.length + (practicalPosts.length === 1 ? ' essay' : ' essays')}
             </span>
           </div>
           <p class="mt-2 text-sm text-vor-charcoal-light leading-relaxed">
@@ -185,14 +191,14 @@ const landscapeFlagshipMinutes = landscapeFlagship ? readingTime(landscapeFlagsh
             </div>
           )}
 
-          {theologicalPosts.length > 0 && (
-            <div>
-              <h3 class="text-xl md:text-2xl font-heading font-bold text-vor-charcoal mb-2">The Theological Series</h3>
-              <p class="text-vor-charcoal-light leading-relaxed mb-6 max-w-2xl">
+          <div>
+            <h3 class="text-xl md:text-2xl font-heading font-bold text-vor-charcoal mb-2">The Theological Series</h3>
+            <p class="text-vor-charcoal-light leading-relaxed mb-6 max-w-2xl">
                 Wrestling with the questions that come before any practical decision: the eschatological,
                 the theological, the question of authority, the question of formation, and the question of
                 discernment.
-              </p>
+            </p>
+            {theologicalPosts.length > 0 ? (
               <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {theologicalPosts.map((post) => (
                   <PostCard
@@ -206,8 +212,12 @@ const landscapeFlagshipMinutes = landscapeFlagship ? readingTime(landscapeFlagsh
                   />
                 ))}
               </div>
-            </div>
-          )}
+            ) : (
+              <p class="text-vor-charcoal-light leading-relaxed max-w-2xl">
+                Essays for this track are not up yet. <a href="#inquiry" class="underline">Write to Troy</a> if you want to be told when they are.
+              </p>
+            )}
+          </div>
         </div>
 
         <!-- Landscape panel -->
@@ -256,14 +266,14 @@ const landscapeFlagshipMinutes = landscapeFlagship ? readingTime(landscapeFlagsh
             </div>
           )}
 
-          {landscapePosts.length > 0 && (
-            <div>
-              <h3 class="text-xl md:text-2xl font-heading font-bold text-vor-charcoal mb-2">The Landscape Series</h3>
-              <p class="text-vor-charcoal-light leading-relaxed mb-6 max-w-2xl">
+          <div>
+            <h3 class="text-xl md:text-2xl font-heading font-bold text-vor-charcoal mb-2">The Landscape Series</h3>
+            <p class="text-vor-charcoal-light leading-relaxed mb-6 max-w-2xl">
                 Surveys, statistics, and signals worth tracking. Reading what is actually
                 happening across the church-AI space, with the data and the calibration to
                 interpret it.
-              </p>
+            </p>
+            {landscapePosts.length > 0 ? (
               <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {landscapePosts.map((post) => (
                   <PostCard
@@ -277,8 +287,12 @@ const landscapeFlagshipMinutes = landscapeFlagship ? readingTime(landscapeFlagsh
                   />
                 ))}
               </div>
-            </div>
-          )}
+            ) : (
+              <p class="text-vor-charcoal-light leading-relaxed max-w-2xl">
+                Essays for this track are not up yet. <a href="#inquiry" class="underline">Write to Troy</a> if you want to be told when they are.
+              </p>
+            )}
+          </div>
         </div>
 
         <!-- Practical panel -->
@@ -327,14 +341,14 @@ const landscapeFlagshipMinutes = landscapeFlagship ? readingTime(landscapeFlagsh
             </div>
           )}
 
-          {practicalPosts.length > 0 && (
-            <div>
-              <h3 class="text-xl md:text-2xl font-heading font-bold text-vor-charcoal mb-2">The Practical Series</h3>
-              <p class="text-vor-charcoal-light leading-relaxed mb-6 max-w-2xl">
+          <div>
+            <h3 class="text-xl md:text-2xl font-heading font-bold text-vor-charcoal mb-2">The Practical Series</h3>
+            <p class="text-vor-charcoal-light leading-relaxed mb-6 max-w-2xl">
                 For church leadership that wants to understand the technology. Frameworks, foundational
                 concepts, the Selah build, tool evaluations, and risk and safety -- written for leaders
                 who need to evaluate vendor claims and deploy responsibly.
-              </p>
+            </p>
+            {practicalPosts.length > 0 ? (
               <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {practicalPosts.map((post) => (
                   <PostCard
@@ -348,8 +362,12 @@ const landscapeFlagshipMinutes = landscapeFlagship ? readingTime(landscapeFlagsh
                   />
                 ))}
               </div>
-            </div>
-          )}
+            ) : (
+              <p class="text-vor-charcoal-light leading-relaxed max-w-2xl">
+                Essays for this track are not up yet. <a href="#inquiry" class="underline">Write to Troy</a> if you want to be told when they are.
+              </p>
+            )}
+          </div>
         </div>
 
       </div>

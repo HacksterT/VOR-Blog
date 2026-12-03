@@ -88,7 +88,7 @@ The Romans 1 trilogy, in order. Already written as a sequence — this path is p
 | *Fighting Shadows* | Sunday Sit for Path 02 |
 | *Outstretched Hands* | Sunday Sit for Path 01 |
 | *Town Called Nowhere* | Sunday Sit for Path 03 |
-| The three AI-in-Ministry posts | `/ai-ministry` — one page, footer link only. Not a path. Different audience; do not mix it into the walk. |
+| The three AI-in-Ministry posts | `/ai-ministry` — one page, not a path. Different audience; do not mix it into the walk. **Updated 2026-12-03:** listed first on `/special-series` and reachable from the Special Series header item; still not a path. |
 | Selah | Footer only, labeled "in pilot," until it ships |
 | My Story (Chapter 1) | Footer link. Not a path until there are 3+ chapters. |
 
@@ -186,7 +186,7 @@ reuse `src/utils/readingTime.ts`, don't hand-enter minutes.
 | `/about` | **Done 2026-08-03.** `/contact` merged in as a `#contact` section below the prose, which is kept verbatim. One form routed by reason, so a visitor writing personally and a pastor asking about speaking use the same door. No Cal.com embed — email only, per §5.7. |
 | `/contact` | **Done 2026-08-03.** Page deleted; 301 to `/about#contact` in `public/_redirects`. |
 | `/am-i-saved` | Keep. Reframe as Week 4 of Path 03. |
-| `/ai-ministry` | Keep as one page. Remove from the header nav; footer only. |
+| `/ai-ministry` | Keep as one page, not a path. **Updated 2026-12-03:** the August "footer only" header rule was overridden. The hub is the first entry on `/special-series`, which now has a flat header link. Footer link retained. Still not mixed into the walk. |
 | `/selah` | Keep. Footer only, labeled "in pilot." |
 | `/music` | Keep. Songs also surface as Sunday Sit inside paths. |
 
@@ -200,6 +200,19 @@ Footer carries: All paths, This week, Music, My Story · AI in Ministry, Selah (
 
 Drop the "AI in Ministry" dropdown from the header entirely — it's the only
 dropdown in the nav and it serves the smallest audience.
+
+**Updated 2026-12-03:** the "footer only" header rule above was overridden.
+Special Series is now a flat header item (not a dropdown) pointing at an index
+at `/special-series`. Current nav:
+
+```
+Start Here · This Week · Paths · Special Series · Music · The Book · About Us
+```
+
+`/ai-ministry` is the first series on that index and stays a series hub, not a
+path. The old AI-in-Ministry dropdown stays gone. The "Walk with me" header
+button had already been dropped on 2026-08-03; the About item now reads
+"About Us." Footer still carries both Special series and AI in ministry.
 
 ### 5.5 Email — Beehiiv
 

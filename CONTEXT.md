@@ -1,6 +1,6 @@
 ---
 project: vor-blog
-updated: 2026-08-03
+updated: 2026-12-03
 description: "Voice of Repentance — Troy Sybert's ministry site, restructured from a blog-with-archive into four guided paths walked one week at a time. Astro + Tailwind on Cloudflare Pages."
 path: /Users/hackstert/Projects/web-sites/VOR-blog/CONTEXT.md
 ---
@@ -32,7 +32,7 @@ The site also hosts a "My Story" autobiographical section, a Selah landing page 
   - `/blog/[...slug]`, `/blog/tags/[tag]` — individual posts and tag pages. **`/blog/index.astro` is deleted**; `/blog` 301s to `/paths`.
   - `/404` — real 404 page routing visitors to the four paths
   - `/music`, `/listen/[slug]`, `/story`, `/story/[slug]`, `/ai-ministry`, `/am-i-saved`, `/selah`, `/about` (prose **plus** the `#contact` form), `/book`. **`/contact` is deleted** and 301s to `/about#contact`.
-- **Header nav:** `Start Here · This Week · Paths · Music · The Book · Troy` plus a "Walk with me" button. **No dropdowns anywhere.** The old AI-in-Ministry dropdown is gone.
+- **Header nav:** `Start Here · This Week · Paths · Special Series · Music · The Book · About Us`. **No dropdowns.** Special Series is an index at `/special-series`; AI in Ministry (`/ai-ministry`) is its first entry and stays a series hub, not a path. The old AI-in-Ministry dropdown stays gone.
 - **Contact pipeline:** all five forms (`/about#contact`, Selah, am-i-saved, `/ai-ministry`, `/walk`) POST through `src/lib/formSubmit.ts` to the shared Cloudflare forms-worker at `https://forms-worker.troysybert.workers.dev/submit`, which verifies Turnstile, derives `site` from the Origin, writes one row to Cloudflare D1 `forms-db`, and pings Telegram. That Worker lives in `/Users/hackstert/Projects/crm`, which owns the form backend for all three of Troy's sites. **Ezra is out of this path entirely** — sunset, with its `vor_crm.db` migrated to D1 on 2026-07-03. The Worker sends no VOR email, which is why the am-i-saved assessment is currently undelivered (see `tasks/F03-S05-am-i-saved-assessment-email.md`). `/walk` submits `source: 'walk'` with `metadata.path`. The `/about#contact` form routes by reason: leader reasons (speaking, leadership, partnership) tag `source: 'speaking'` and reveal optional organization/role fields; everything else tags `contact`. Beehiiv is intended to be wired **worker-side**, so no API key ever ships to the client.
 - **Deployment:** Cloudflare Pages project **`vor-blog`** (not `voiceofrepentance` — previews are `<branch>.vor-blog.pages.dev`). Auto-deploys on push to `main`. Build `npm install && npm run build`, output `dist/`, Node 18.
 
@@ -71,6 +71,6 @@ Redesign spec: `docs/redesign-paths.md`. Steps 1-6 of §5.8 shipped to `main` on
 
 - **§5.8 step 7 — Beehiiv swap and the `path` custom field.** Ships on `main` without touching layout. The `/walk` form already posts `source: 'walk'` and `metadata.path`; the worker side needs to forward to Beehiiv. `WALK_OPTIONS` values in `src/lib/paths.ts` must match the Beehiiv `path` custom field.
 - **§5.8 step 8 — split the `speaking@` alias and wire the second contact form.**
-- **`/ai-ministry` links three unpublished posts.** `getCollection('blog')` there does not filter drafts, and every `*-series` tagged post is `draft: true`, so the flagship cards and all three track sections point at pages that are never built. These now visibly 404 rather than silently landing on the homepage. Needs a decision: publish the three, or rework the page.
+- **`/ai-ministry` draft posts are hidden, not 404.** The hub now filters `draft: true` posts, so unpublished `*-series` essays do not get flagship or card links. Empty tracks show a Coming state. Publishing the three May 2026 drafts remains a separate content decision. The hub is listed first on `/special-series` and is back in the header under Special Series (an override of the August 2026 "footer only" rule; it is still not a path).
 - **Marketing Readiness Prep** (`prd-marketing-prep.md`, Planning) — no analytics, no durable email list. Blocked on two vendor decisions: analytics (Plausible recommended) and email (Beehiiv, which step 7 now commits to).
 - **Content backlog:** My Story still has one chapter (`F03-S01`). The About page is done.

@@ -2,19 +2,20 @@
 project: vor-blog
 status: active
 phase: Paths redesign shipped — §5.8 steps 7-8 next
-next_step: "Decide what happens to /ai-ministry: publish the three draft *-series posts, or rework the page. It currently links to three pages that 404 in production."
+next_step: "Publishing the three /ai-ministry *-series drafts is a separate content decision. Dead links are fixed: the hub hides unpublished essays."
 blockers:
   - "Analytics platform decision (Plausible recommended) — blocks Phase 1 of prd-marketing-prep"
 key_people:
   - "Troy Sybert (author, operator)"
-updated: 2026-08-03
+updated: 2026-12-03
 ---
 
 ## Next Steps
 
 *(No `- [ ]` items in active PRDs — to-dos derived from PRD phase sections and `docs/redesign-paths.md` §5.8)*
 
-- [ ] Resolve `/ai-ministry` dead links: publish the three `*-series` drafts or rework the page *(source: live defect, see CONTEXT.md Active Work)*
+- [x] Resolve `/ai-ministry` dead links: unpublished `*-series` essays are hidden (Coming empty state) rather than linked. Publishing the three drafts remains a separate content decision. *(source: 2026-12-03 Special Series work)*
+- [ ] Publish the three `/ai-ministry` `*-series` drafts when the essays are ready *(source: content decision, not a nav defect)*
 - [ ] §5.8 step 7 — wire Beehiiv worker-side; `WALK_OPTIONS` values must match the Beehiiv `path` custom field *(source: docs/redesign-paths.md)*
 - [ ] §5.8 step 8 — split the `speaking@` alias and wire the second contact form *(source: docs/redesign-paths.md)*
 - [ ] Pass a `description` prop to BaseLayout from `blog/tags/[tag].astro` — 5-minute crawl-gap fix *(source: prd-marketing-prep.md §2.3)*
