@@ -23,6 +23,12 @@
   ::selection {
     background: #E8E0D0;
   }
+
+  /* Tailwind v4 preflight made buttons cursor:default; keep the v3 pointer. */
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
 }
 
 @layer components {
@@ -89,7 +95,7 @@
     @apply w-full px-4 py-3 border border-vor-sand bg-white text-vor-charcoal font-body;
   }
   .field-input:focus {
-    @apply outline-none border-vor-gold-dark;
+    @apply outline-hidden border-vor-gold-dark;
   }
   .field-label {
     @apply block font-heading font-medium text-vor-charcoal mb-1;
