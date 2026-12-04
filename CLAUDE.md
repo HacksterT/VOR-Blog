@@ -82,7 +82,7 @@ Posts tagged `music` are systematically excluded from blog listings and shown on
 Cloudflare Pages deploys automatically on push to `main`:
 - **Build command**: `npm install && npm run build`
 - **Output directory**: `dist`
-- **Environment variable**: `NODE_VERSION=18`
+- **Node version**: 22.x (`.nvmrc` pins 22.23.4; `package.json` engines requires >=22.23.4 for Astro 7). No `NODE_VERSION` env var is set on the Pages project, so Pages reads `.nvmrc`/its default (22.23.4)
 - **Custom domain**: `www.voiceofrepentance.com`
 - **Headers/redirects**: `public/_headers` (security headers, cache), `public/_redirects` (apex → www), `public/robots.txt`
 

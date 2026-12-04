@@ -17,7 +17,7 @@ const current = await getCurrentTurn();
         <p class="kicker kicker-muted mt-3">
           Path {current.path.number} · Week {current.turn.week} of {current.path.weeks} · {current.turn.minutes} min
         </p>
-        <h1 class="mt-5 text-4xl sm:text-5xl font-heading font-semibold leading-tight text-vor-charcoal">
+        <h1 class="mt-5 text-4xl sm:text-5xl font-heading font-semibold text-vor-charcoal">
           {current.turn.title}
         </h1>
         {current.turn.subtitle && (

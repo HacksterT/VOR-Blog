@@ -1,9 +1,19 @@
 import { defineConfig } from 'astro/config';
-import tailwind from '@astrojs/tailwind';
 import sitemap from '@astrojs/sitemap';
+import tailwindcss from '@tailwindcss/vite';
+import { unified } from '@astrojs/markdown-remark';
 
 export default defineConfig({
   site: 'https://www.voiceofrepentance.com',
   output: 'static',
-  integrations: [tailwind(), sitemap()],
+  // Astro 7 defaults compressHTML to 'jsx', which drops whitespace between inline
+  // elements. true keeps the HTML-aware compression used through Astro 6.
+  compressHTML: true,
+  // Astro 7 renders Markdown with Satteri, which turns `--` into an en dash.
+  // unified() keeps the remark/smartypants output (em dash) the site had on Astro 5.
+  markdown: { processor: unified() },
+  integrations: [sitemap()],
+  vite: {
+    plugins: [tailwindcss()],
+  },
 });

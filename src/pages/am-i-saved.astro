@@ -52,7 +52,7 @@ function renderInline(text: string): string {
           <h2
             id={`q${q.step}-heading`}
             tabindex="-1"
-            class="text-3xl md:text-4xl font-heading font-bold text-vor-charcoal mb-5 focus:outline-none"
+            class="text-3xl md:text-4xl font-heading font-bold text-vor-charcoal mb-5 focus:outline-hidden"
           >
             {q.heading}
           </h2>
@@ -67,7 +67,7 @@ function renderInline(text: string): string {
           </label>
           <textarea
             id={`reflection-${q.step}`}
-            class="w-full px-4 py-3 rounded-lg border border-vor-sand bg-white text-vor-charcoal font-body focus:outline-none focus:border-vor-gold-dark focus:ring-1 focus:ring-vor-gold-dark resize-none"
+            class="w-full px-4 py-3 rounded-lg border border-vor-sand bg-white text-vor-charcoal font-body focus:outline-hidden focus:border-vor-gold-dark focus:ring-1 focus:ring-vor-gold-dark resize-none"
             rows="3"
             maxlength="1200"
             placeholder="Stays in your browser unless you email it to yourself."
@@ -111,7 +111,7 @@ function renderInline(text: string): string {
         <h2
           id="assessment-heading"
           tabindex="-1"
-          class="text-4xl md:text-5xl font-heading font-bold text-vor-charcoal mb-8 focus:outline-none"
+          class="text-4xl md:text-5xl font-heading font-bold text-vor-charcoal mb-8 focus:outline-hidden"
         >
           {surveyAssessment.title}
         </h2>
@@ -147,7 +147,7 @@ function renderInline(text: string): string {
                 name="name"
                 required
                 autocomplete="given-name"
-                class="w-full px-4 py-3 rounded-lg border border-vor-sand bg-white text-vor-charcoal font-body focus:outline-none focus:border-vor-gold-dark focus:ring-1 focus:ring-vor-gold-dark"
+                class="w-full px-4 py-3 rounded-lg border border-vor-sand bg-white text-vor-charcoal font-body focus:outline-hidden focus:border-vor-gold-dark focus:ring-1 focus:ring-vor-gold-dark"
                 placeholder="Your name"
               />
             </div>
@@ -159,7 +159,7 @@ function renderInline(text: string): string {
                 name="email"
                 required
                 autocomplete="email"
-                class="w-full px-4 py-3 rounded-lg border border-vor-sand bg-white text-vor-charcoal font-body focus:outline-none focus:border-vor-gold-dark focus:ring-1 focus:ring-vor-gold-dark"
+                class="w-full px-4 py-3 rounded-lg border border-vor-sand bg-white text-vor-charcoal font-body focus:outline-hidden focus:border-vor-gold-dark focus:ring-1 focus:ring-vor-gold-dark"
                 placeholder="your@email.com"
               />
             </div>
@@ -208,7 +208,7 @@ function renderInline(text: string): string {
           <h2
             id="sent-heading"
             tabindex="-1"
-            class="text-3xl md:text-4xl font-heading font-bold text-vor-charcoal mb-4 focus:outline-none"
+            class="text-3xl md:text-4xl font-heading font-bold text-vor-charcoal mb-4 focus:outline-hidden"
           >
             On Its Way
           </h2>
