@@ -15,7 +15,7 @@ const chapters = allChapters.sort((a, b) => a.data.chapter - b.data.chapter);
     </p>
 
     {chapters.length > 0 ? (
-      <div class="space-y-6">
+      <div class="stack-6">
         {chapters.map((chapter) => (
           <a
             href={`/story/${chapter.id}`}
