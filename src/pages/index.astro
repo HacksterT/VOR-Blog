@@ -24,7 +24,7 @@ const current = await getCurrentTurn();
       <div class="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,19rem)] lg:items-center">
         <div class="max-w-3xl">
           <span class="kicker text-vor-gold">Voice of Repentance</span>
-          <h1 class="mt-5 text-4xl sm:text-5xl md:text-6xl font-heading font-semibold leading-[1.05] text-white">
+          <h1 class="mt-5 text-4xl sm:text-5xl md:text-6xl font-heading font-semibold leading-[1.05] sm:leading-none text-white">
             Repentance is a direction.
           </h1>
           <p class="mt-6 text-lg sm:text-xl leading-relaxed text-white/85 measure" style="text-wrap:pretty">
@@ -77,7 +77,7 @@ const current = await getCurrentTurn();
           <p class="kicker kicker-muted mt-3">
             Path {current.path.number} · Week {current.turn.week} of {current.path.weeks} · {current.turn.minutes} min
           </p>
-          <h2 class="mt-4 text-3xl sm:text-4xl font-heading font-semibold leading-tight text-vor-charcoal">
+          <h2 class="mt-4 text-3xl sm:text-4xl font-heading font-semibold leading-tight sm:leading-10 text-vor-charcoal">
             <a href={current.turn.href} class="no-underline text-vor-charcoal hover:text-vor-gold-dark">
               {current.turn.title}
             </a>
