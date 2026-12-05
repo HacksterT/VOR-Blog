@@ -1,11 +1,21 @@
 ---
-// A plain <img> that also offers responsive WebP copies (see src/lib/imgvariants.mjs).
-// Markup and attributes are otherwise exactly what was passed in; the original file stays the src.
-import { isOptimizable, variantsFor } from '../lib/imgvariants.mjs';
+// A plain <img> that also offers responsive WebP copies (see src/lib/imgvariants.mjs)
+// and, unless the caller gave them, the file's intrinsic width/height so the browser
+// reserves the right box before the image loads. Preflight's `img { height: auto }` and the
+// existing classes still decide the displayed size.
+import { dimensionsFor, isOptimizable, variantsFor } from '../lib/imgvariants.mjs';
 
-const { src, sizes, ...rest } = Astro.props;
+const { src, sizes, width, height, ...rest } = Astro.props;
+const dims = width == null && height == null ? await dimensionsFor(src) : null;
 const variants =
   import.meta.env.PROD && typeof src === 'string' && isOptimizable(src) ? await variantsFor(src) : null;
 ---
 
-<img src={src} srcset={variants?.srcset} sizes={variants ? sizes : undefined} {...rest} />
+<img
+  src={src}
+  srcset={variants?.srcset}
+  sizes={variants ? sizes : undefined}
+  width={width ?? dims?.width}
+  height={height ?? dims?.height}
+  {...rest}
+/>

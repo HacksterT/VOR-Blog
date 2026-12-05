@@ -1,7 +1,9 @@
+# Cache-Control is deliberately NOT set on /*: Cloudflare appends every matching rule's value
+# for a header, so a catch-all would merge into the immutable rules below. Pages already sends
+# `public, max-age=0, must-revalidate` for anything without an explicit Cache-Control (the HTML).
 /*
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
-  Cache-Control: public, max-age=0, must-revalidate
 
 /images/*
   Cache-Control: public, max-age=31536000, immutable

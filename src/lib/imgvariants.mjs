@@ -19,16 +19,33 @@ export function widthsFor(naturalWidth) {
   return smaller.includes(top) ? smaller : [...smaller, top];
 }
 
+// Natural size of a file under public/ as the browser displays it (EXIF rotation applied).
+const dimsCache = new Map();
+export function dimensionsFor(src, root = process.cwd()) {
+  if (!dimsCache.has(src)) {
+    dimsCache.set(
+      src,
+      (async () => {
+        if (typeof src !== 'string' || !src.startsWith('/')) return null;
+        const file = path.join(root, 'public', src);
+        if (!fs.existsSync(file)) return null;
+        const { width, height, orientation } = await sharp(file).metadata();
+        if (!width || !height) return null;
+        return orientation && orientation >= 5 ? { width: height, height: width } : { width, height };
+      })(),
+    );
+  }
+  return dimsCache.get(src);
+}
+
 export async function variantsFor(src, root = process.cwd()) {
   if (!cache.has(src)) {
     cache.set(
       src,
       (async () => {
-        const file = path.join(root, 'public', src);
-        if (!fs.existsSync(file)) return null;
-        const { width } = await sharp(file).metadata();
-        if (!width) return null;
-        const widths = widthsFor(width);
+        const dims = await dimensionsFor(src, root);
+        if (!dims) return null;
+        const widths = widthsFor(dims.width);
         return { widths, srcset: widths.map((w) => `${variantUrl(src, w)} ${w}w`).join(', ') };
       })(),
     );
