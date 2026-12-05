@@ -36,7 +36,7 @@ const { path, detailed = false } = Astro.props;
         {path.turns.map((turn) => (
           <li class="border-b border-vor-sand py-2.5 flex items-baseline gap-4">
             <span class="kicker kicker-muted shrink-0 w-16">Week {turn.week}</span>
-            <a href={turn.href} class="text-sm sm:text-base text-vor-charcoal hover:text-vor-gold-dark no-underline leading-snug">
+            <a href={turn.href} class="text-sm sm:text-base text-vor-charcoal hover:text-vor-gold-dark no-underline leading-snug sm:leading-6">
               {turn.title}
             </a>
             <span class="kicker kicker-muted ml-auto shrink-0 hidden sm:inline">{turn.minutes} min</span>
