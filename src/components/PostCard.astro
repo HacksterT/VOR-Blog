@@ -1,4 +1,5 @@
 ---
+import Img from './Img.astro';
 interface Props {
   title: string;
   date: Date;
@@ -26,7 +27,7 @@ const formattedDate = date.toLocaleDateString('en-US', {
 >
   <div class="relative overflow-hidden flex-shrink-0">
     {coverImage ? (
-      <img
+      <Img sizes="(min-width: 1280px) 339px, (min-width: 1024px) 297px, (min-width: 768px) 342px, (min-width: 640px) 590px, calc(100vw - 34px)" loading="lazy" decoding="async"
         src={coverImage}
         alt={title}
         class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"

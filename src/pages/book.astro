@@ -1,4 +1,5 @@
 ---
+import Img from '../components/Img.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 import { readingTime } from '../utils/readingTime';
@@ -109,7 +110,7 @@ const upcomingTitles = [
           </p>
         </div>
         <div class="order-1 md:order-2 flex justify-center">
-          <img
+          <Img sizes="(min-width: 640px) 384px, calc(100vw - 32px)"
             src="/images/book/Cover4.jpg"
             alt="The Battle Within: Flesh to Fruit -- book cover"
             class="w-full max-w-sm rounded-lg shadow-xl border border-vor-sand"
@@ -186,7 +187,7 @@ const upcomingTitles = [
         class="group flex flex-col md:flex-row bg-white rounded-xl border border-vor-sand overflow-hidden hover:shadow-lg transition-shadow duration-300 no-underline"
       >
         <div class="md:w-64 flex-shrink-0 overflow-hidden">
-          <img
+          <Img sizes="(min-width: 768px) 256px, calc(100vw - 34px)"
             src={overviewPost.data.coverImage || '/images/book/Cover4.jpg'}
             alt={overviewPost.data.title}
             class="w-full h-48 md:h-full object-cover group-hover:scale-105 transition-transform duration-300"

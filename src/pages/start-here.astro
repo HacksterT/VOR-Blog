@@ -1,4 +1,5 @@
 ---
+import Img from '../components/Img.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getResolvedPaths } from '../lib/paths';
 
@@ -25,7 +26,7 @@ const paths = await getResolvedPaths();
         <li class="border-b border-vor-sand py-10">
           <a href={path.href} class="group grid gap-7 sm:grid-cols-[minmax(0,13rem)_1fr] items-start no-underline">
             <span class="plate">
-              <img src={path.coverImage} alt="" loading="lazy" style="aspect-ratio:7/5;object-fit:cover" />
+              <Img sizes="(min-width: 640px) 190px, calc(100vw - 50px)" src={path.coverImage} alt="" loading="lazy" style="aspect-ratio:7/5;object-fit:cover" />
             </span>
             <span class="block">
               <span class="block text-2xl sm:text-3xl font-heading leading-snug sm:leading-9 text-vor-charcoal group-hover:text-vor-gold-dark transition-colors" style="text-wrap:pretty">
