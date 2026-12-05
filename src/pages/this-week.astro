@@ -1,4 +1,5 @@
 ---
+import Img from '../components/Img.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getCurrentTurn } from '../lib/paths';
 
@@ -31,7 +32,7 @@ const current = await getCurrentTurn();
 
         {current.turn.coverImage && (
           <div class="plate mt-10 max-w-2xl">
-            <img src={current.turn.coverImage} alt="" style="aspect-ratio:16/9;object-fit:cover" />
+            <Img sizes="(min-width: 1024px) 800px, calc(100vw - 50px)" src={current.turn.coverImage} alt="" style="aspect-ratio:16/9;object-fit:cover" />
           </div>
         )}
 

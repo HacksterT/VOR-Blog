@@ -1,4 +1,5 @@
 ---
+import Img from '../components/Img.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
@@ -7,7 +8,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <!-- Hero -->
   <section class="relative overflow-hidden">
     <div class="absolute inset-0">
-      <img
+      <Img sizes="100vw"
         src="/images/site/wheat-field-main-hero.png"
         alt=""
         class="w-full h-full object-cover"
@@ -76,7 +77,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <!-- Selah's Answer -->
         <div class="bg-white rounded-xl shadow-xs border-2 border-vor-gold p-6 md:p-8">
           <div class="flex items-center gap-3 mb-4">
-            <img src="/images/site/selah-logo.png" alt="Selah" class="w-10 h-10 rounded-lg object-cover" />
+            <Img sizes="40px" src="/images/site/selah-logo.png" alt="Selah" class="w-10 h-10 rounded-lg object-cover" />
             <div>
               <h3 class="font-heading font-bold text-vor-charcoal text-lg">Selah</h3>
               <p class="text-xs text-vor-gold-dark font-heading uppercase tracking-wide">Christian-Trained AI</p>

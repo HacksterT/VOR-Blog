@@ -1,4 +1,5 @@
 ---
+import Img from '../../components/Img.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getResolvedPaths } from '../../lib/paths';
 import { getCollection, render } from 'astro:content';
@@ -42,7 +43,7 @@ const { Content } = await render(entry);
       </div>
       {path.coverImage && (
         <div class="plate">
-          <img src={path.coverImage} alt="" style="aspect-ratio:4/3;object-fit:cover" />
+          <Img sizes="(min-width: 1024px) 334px, (min-width: 640px) calc(100vw - 66px), calc(100vw - 50px)" src={path.coverImage} alt="" style="aspect-ratio:4/3;object-fit:cover" />
         </div>
       )}
     </header>
@@ -91,7 +92,7 @@ const { Content } = await render(entry);
                     <a href={turn.sit.href} class="mt-2 grid gap-4 grid-cols-[4.5rem_1fr] items-center no-underline group">
                       {turn.sit.coverImage && (
                         <span class="plate">
-                          <img src={turn.sit.coverImage} alt="" loading="lazy" style="aspect-ratio:1/1;object-fit:cover" />
+                          <Img sizes="54px" src={turn.sit.coverImage} alt="" loading="lazy" style="aspect-ratio:1/1;object-fit:cover" />
                         </span>
                       )}
                       <span class="block">
