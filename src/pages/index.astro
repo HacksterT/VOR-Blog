@@ -2,10 +2,11 @@
 import Img from '../components/Img.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PathCard from '../components/PathCard.astro';
-import { getResolvedPaths, getCurrentTurn } from '../lib/paths';
+import { getResolvedPaths, getCurrentReading, getStandaloneEssays } from '../lib/paths';
 
 const paths = await getResolvedPaths();
-const current = await getCurrentTurn();
+const current = await getCurrentReading();
+const alsoWritten = await getStandaloneEssays();
 ---
 
 <BaseLayout
@@ -69,31 +70,37 @@ const current = await getCurrentTurn();
     </div>
   </section>
 
-  <!-- This week's turn -->
+  <!-- This week's reading -->
   {current && (
     <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20 border-b border-vor-sand">
       <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] items-start">
         <div>
-          <span class="kicker">This week&rsquo;s turn</span>
+          <span class="kicker">This week&rsquo;s reading</span>
           <p class="kicker kicker-muted mt-3">
-            Path {current.path.number} · Week {current.turn.week} of {current.path.weeks} · {current.turn.minutes} min
+            {current.path
+              ? `Path ${current.path.number} · Week ${current.path.week} of ${current.path.weeks} · ${current.minutes} min`
+              : `${current.minutes} min`}
           </p>
           <h2 class="mt-4 text-3xl sm:text-4xl font-heading font-semibold leading-tight sm:leading-10 text-vor-charcoal">
-            <a href={current.turn.href} class="no-underline text-vor-charcoal hover:text-vor-gold-dark">
-              {current.turn.title}
+            <a href={current.href} class="no-underline text-vor-charcoal hover:text-vor-gold-dark">
+              {current.title}
             </a>
           </h2>
           <p class="mt-4 text-lg leading-relaxed text-vor-charcoal-light measure" style="text-wrap:pretty">
-            {current.turn.description}
+            {current.description}
           </p>
           <div class="mt-7 flex flex-wrap gap-4">
-            <a href={current.turn.href} class="btn-line">Read it</a>
-            <a href={current.path.href} class="btn-quiet">Start this path from week 1</a>
+            <a href={current.href} class="btn-line">Read it</a>
+            {current.path ? (
+              <a href={current.path.href} class="btn-quiet">Start this path from week 1</a>
+            ) : (
+              <a href="/paths#also-written" class="btn-quiet">Also written</a>
+            )}
           </div>
         </div>
-        {current.turn.coverImage && (
-          <a href={current.turn.href} class="plate no-underline">
-            <Img sizes="(min-width: 1024px) 334px, (min-width: 640px) calc(100vw - 66px), calc(100vw - 50px)" src={current.turn.coverImage} alt="" loading="lazy" style="aspect-ratio:4/3;object-fit:cover" />
+        {current.coverImage && (
+          <a href={current.href} class="plate no-underline">
+            <Img sizes="(min-width: 1024px) 334px, (min-width: 640px) calc(100vw - 66px), calc(100vw - 50px)" src={current.coverImage} alt="" loading="lazy" style="aspect-ratio:4/3;object-fit:cover" />
           </a>
         )}
       </div>
@@ -117,6 +124,15 @@ const current = await getCurrentTurn();
     <div class="mt-12 flex flex-col gap-14">
       {paths.map((path) => <PathCard path={path} />)}
     </div>
+
+    {alsoWritten.length > 0 && (
+      <p class="mt-12 text-base text-vor-charcoal-light">
+        <a href="/paths#also-written" class="font-heading text-vor-gold-dark hover:text-vor-gold no-underline">
+          Also written
+        </a>
+        &nbsp;&middot; essays that sit beside the paths
+      </p>
+    )}
   </section>
 
   <!-- The rhythm -->

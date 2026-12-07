@@ -175,19 +175,75 @@ export async function getPathNavIndex(): Promise<Map<string, PathNav>> {
   return index;
 }
 
-/** The most recently dated turn across all paths -- what /this-week points at. */
-export async function getCurrentTurn(): Promise<{ turn: Turn; path: ResolvedPath } | null> {
+export interface StandaloneEssay {
+  id: string;
+  href: string;
+  title: string;
+  description: string;
+  subtitle: string;
+  coverImage: string;
+  minutes: number;
+  date: Date;
+}
+
+/** A published essay that no path lists as a turn. Computed, never hand-maintained. */
+export async function getStandaloneEssays(): Promise<StandaloneEssay[]> {
+  const pathEntries = await getCollection('paths', ({ data }) => !data.draft);
+  const claimed = new Set(pathEntries.flatMap((entry) => entry.data.turns));
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts
+    .filter((post) => !isMusicPost(post.data.tags) && !claimed.has(post.id))
+    .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+    .map(essayFromPost);
+}
+
+export interface CurrentReading extends StandaloneEssay {
+  /** Set when this essay is a turn in a path. The lower-order path wins. */
+  path: { number: string; title: string; href: string; week: number; weeks: number } | null;
+}
+
+/** The most recently dated published non-music essay -- what /this-week points at. */
+export async function getCurrentReading(): Promise<CurrentReading | null> {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  const newest = posts
+    .filter((post) => !isMusicPost(post.data.tags))
+    .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())[0];
+  if (!newest) return null;
+
   const paths = await getResolvedPaths();
-  let best: { turn: Turn; path: ResolvedPath } | null = null;
+  let pathCtx: CurrentReading['path'] = null;
   for (const path of paths) {
-    for (const turn of path.turns) {
-      if (!turn.date) continue;
-      if (!best || turn.date.getTime() > (best.turn.date as Date).getTime()) {
-        best = { turn, path };
-      }
+    const turn = path.turns.find((t) => t.postId === newest.id);
+    if (turn) {
+      pathCtx = {
+        number: path.number,
+        title: path.title,
+        href: path.href,
+        week: turn.week,
+        weeks: path.weeks,
+      };
+      break;
     }
   }
-  return best;
+
+  return { ...essayFromPost(newest), path: pathCtx };
+}
+
+function isMusicPost(tags: string[]): boolean {
+  return tags.some((tag) => tag.toLowerCase() === 'music');
+}
+
+function essayFromPost(post: { id: string; body?: string; data: { title: string; description: string; subtitle?: string; coverImage?: string; date: Date } }): StandaloneEssay {
+  return {
+    id: post.id,
+    href: '/blog/' + post.id,
+    title: post.data.title,
+    description: post.data.description,
+    subtitle: post.data.subtitle ?? '',
+    coverImage: post.data.coverImage ?? '',
+    minutes: readingTime(post.body ?? ''),
+    date: post.data.date,
+  };
 }
 
 /** The four choices offered on the signup form. Values match the Beehiiv `path` custom field. */
