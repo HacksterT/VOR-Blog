@@ -2,12 +2,10 @@
 title: "The Cycle Is the Symptom"
 date: 2026-08-02
 description: "You keep going back to the same thing and you have decided the problem is your willpower. After thirty years of watching people fail at treatment plans, I think you have the wrong diagnosis."
-subtitle: "Week 1: Why the shame cycle does not break under more rules — and what is actually wrong."
+subtitle: "Why the shame cycle does not break under more rules, and what is actually wrong."
 tags: ["repentance", "legalism", "grace", "sanctification", "shame", "assurance"]
 coverImage: "/images/site/path02-return.jpg"
 draft: true
-series: "Same Thing, Again"
-seriesPart: 1
 ---
 
 It is eleven at night and you did it again.

@@ -4,6 +4,7 @@ date: 2026-08-01
 description: "I spent twenty years learning you cannot force a physician to change. Then I read Jeremiah and realized God learned it first. A physician leader's case for why legalism fails and true repentance works."
 subtitle: "What twenty years of changing physician behavior taught me about the difference between a religion of compliance and a heart made new."
 tags: ["repentance", "legalism", "intrinsic motivation", "physician leadership", "new covenant", "sanctification"]
+coverImage: "/images/blog/carrots-sticks-and-the-heart-of-stone.jpg"
 draft: false
 ---
 

@@ -2,12 +2,10 @@
 title: "Turning, Not Arriving"
 date: 2026-07-27
 description: "Repentance is not the moment you got saved. It is the direction you walk every day after. A devotional on the daily 180-degree turn."
-subtitle: "Week 1: The daily 180. Why the Christian life is not about arriving but about turning."
-tags: ["repentance", "devotional", "sanctification", "surrender", "weekly"]
+subtitle: "The daily 180. Why the Christian life is not about arriving but about turning."
+tags: ["repentance", "devotional", "sanctification", "surrender"]
 coverImage: "/images/blog/the-one-who-crawled-off.jpg"
 draft: false
-series: "The Weekly 180"
-seriesPart: 1
 ---
 
 Most of us remember the moment we turned to God. The altar. The prayer. The tears. The relief.

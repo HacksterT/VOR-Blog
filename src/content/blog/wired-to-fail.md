@@ -6,8 +6,6 @@ subtitle: "Week 1: Why behavior change fails, why more rules will not save you, 
 tags: ["repentance", "legalism", "grace", "sanctification", "shame", "flesh", "surrender"]
 coverImage: "/images/site/path02-return.jpg"
 draft: false
-series: "Same Thing, Again"
-seriesPart: 1
 ---
 
 It is eleven at night and you did it again.
