@@ -5,7 +5,7 @@ A personal ministry blog built with [Astro](https://astro.build/) and [Tailwind 
 ## Commands
 
 ```bash
-npm run dev       # Start dev server at localhost:4321
+npm run dev       # Start dev server at localhost:12110
 npm run build     # Production build to dist/
 npm run preview   # Preview production build locally
 ```
