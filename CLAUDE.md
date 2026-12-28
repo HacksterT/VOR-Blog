@@ -9,7 +9,7 @@ Voice of Repentance (VOR) — a personal ministry blog for Troy Sybert. Built wi
 ## Commands
 
 ```bash
-npm run dev       # Dev server at localhost:4321
+npm run dev       # Dev server at localhost:12110
 npm run build     # Production build to dist/
 npm run preview   # Preview production build locally
 ```
