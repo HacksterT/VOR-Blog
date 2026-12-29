@@ -2,14 +2,15 @@
 import PostLayout from '../../layouts/PostLayout.astro';
 import { getCollection, render } from 'astro:content';
 import { readingTime } from '../../utils/readingTime';
-import { getReadings, getSongs, isSong } from '../../lib/readings';
+import { getReadings, getShorts, getSongs, isShort, isSong } from '../../lib/readings';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog', ({ data }) => !data.draft);
   const readings = await getReadings();
   const songs = await getSongs();
+  const shorts = await getShorts();
   return posts.map((post) => {
-    const list = isSong(post) ? songs : readings;
+    const list = isSong(post) ? songs : isShort(post) ? shorts : readings;
     const at = list.findIndex((item) => item.id === post.id);
     return {
       params: { slug: post.id },
@@ -33,7 +34,7 @@ const { Content } = await render(post);
   date={post.data.date}
   description={post.data.description}
   subtitle={post.data.subtitle}
-  tags={post.data.tags}
+  tags={post.data.tags.filter((t) => t !== 'short')}
   coverImage={post.data.coverImage}
   readingMinutes={readingTime(post.body ?? '')}
   back={back}

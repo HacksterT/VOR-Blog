@@ -19,6 +19,7 @@ const hasTag = (post: CollectionEntry<'blog'>, tag: string) =>
   post.data.tags.some((t) => t.toLowerCase() === tag);
 
 export const isSong = (post: CollectionEntry<'blog'>) => hasTag(post, 'music');
+export const isShort = (post: CollectionEntry<'blog'>) => hasTag(post, 'short');
 
 const newestFirst = (a: CollectionEntry<'blog'>, b: CollectionEntry<'blog'>) =>
   b.data.date.getTime() - a.data.date.getTime() ||
@@ -43,7 +44,10 @@ async function items(keep: (post: CollectionEntry<'blog'>) => boolean): Promise<
 }
 
 /** Every free reading. AI in Ministry essays are written for leaders and live on /ai-ministry. */
-export const getReadings = () => items((p) => !isSong(p) && !hasTag(p, 'ai-ministry'));
+export const getReadings = () => items((p) => !isSong(p) && !isShort(p) && !hasTag(p, 'ai-ministry'));
+
+/** One-minute reads: the row at the top of /read. */
+export const getShorts = () => items(isShort);
 
 export const getSongs = () => items(isSong);
 

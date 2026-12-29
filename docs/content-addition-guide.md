@@ -121,6 +121,11 @@ draft: false
 names something else, on the homepage. The Sunday letter picks it up too: a new essay
 goes first for two weeks (`crm` repo, `newsletter/order.yaml` pairs songs with readings).
 
+**One-minute reads.** Tag a post `short` and it joins the row at the top of `/read` instead
+of the main list. The `description` is the sentence a reader would say about themselves; it
+is what the card shows. Keep the shape: the struggle, one verse, one thing to do today, a link. `seriesPart`
+sets the order when several share a date.
+
 For a series, give each part the same `series` and a `seriesPart` number.
 
 ---
