@@ -285,8 +285,11 @@ follows you around a ministry site reads as sales.
   reader never pays.")* Most of the content stays free, and no path, turn or
   survey goes behind a payment. Some resources are sold at a nominal cost to help
   fund the ministry. They live at `/provisions`, marked as for purchase.
-- **No urgency marketing.** No countdowns, no "limited spots," no exit-intent
-  popups. The tone is pastoral; the mechanics have to match it.
+- **Offers are plain and true.** *(Changed 2026-12-29; this used to read "No
+  urgency marketing.")* A dated offer and a countdown to its real end are fine,
+  such as the Jot & Tittle founding week. Say what it costs, what it renews at
+  and when it ends. Never invent a deadline or a scarcity, extend a "final" date,
+  or use guilt. No exit-intent popups. The tone stays pastoral.
 - **Every photograph goes through the plate treatment.** No full-bleed banner
   images except the hero.
 
