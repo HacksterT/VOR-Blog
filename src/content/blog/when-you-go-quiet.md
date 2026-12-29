@@ -12,9 +12,9 @@ You have noticed yourself going quiet in rooms where you used to speak. You are 
 
 Something happens to a mind that decides, repeatedly and with good intentions, not to look at a thing. From the inside it never feels like lying.
 
-> But speaking the truth in love, may grow up into him in all things, which is the head, even Christ.
+> Instead, we will speak the truth in love, growing in every way more and more like Christ, who is the head of his body, the church.
 
-Ephesians 4:15 (KJV)
+Ephesians 4:15 (NLT)
 
 Truth and love are in the same sentence. Dropping either one is not kindness.
 
