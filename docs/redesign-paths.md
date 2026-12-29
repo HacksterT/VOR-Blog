@@ -117,7 +117,7 @@ Each path needs ~150 words of its own front matter prose: who this is for, what 
 One page, three or four plain diagnostic sentences ("If you're tired of trying to be good, start with Path 01"). Not a quiz. Not a funnel. Just a signpost.
 
 ### Gap E — Week 0 welcome email
-The first email anyone gets. Says what the rhythm is (Wednesday read, Sunday sit, reply anytime), says clearly that nothing here costs money and nothing will be sold, and gives the calendar link. One screen long.
+The first email anyone gets. Says what the rhythm is (Wednesday read, Sunday sit, reply anytime), does not claim that nothing is sold (§5.7, reversed 2026-12-29), and gives the calendar link. One screen long.
 
 ### Gap F — My Story, chapters 2 and 3
 Unchanged from the existing roadmap, but the reason is sharper now: with a paths structure, a one-chapter story section reads as abandoned. Either add two chapters or fold Chapter 1 into the About page and drop the section.
@@ -278,12 +278,10 @@ follows you around a ministry site reads as sales.
 
 ### 5.7 Non-negotiables to encode
 
-- **The reader never pays.** No donate link, no "support this ministry," no tip
-  jar, no paid tier, no course, no ask pointed at the person reading — anywhere,
-  including the email footer. This is a constraint on what the *visitor* is asked
-  for, not a vow of poverty for the ministry: funding that never touches the
-  reader is an open question, deliberately not front-loaded, and not forbidden
-  here. Do not read this bullet as banning every future funding model.
+- **There is always a free path.** *(Reversed 2026-12-29; this used to read "The
+  reader never pays.")* Most of the content stays free, and no path, turn or
+  survey goes behind a payment. Some resources are sold at a nominal cost to help
+  fund the ministry. They live at `/provisions`, marked as for purchase.
 - **No urgency marketing.** No countdowns, no "limited spots," no exit-intent
   popups. The tone is pastoral; the mechanics have to match it.
 - **Every photograph goes through the plate treatment.** No full-bleed banner
@@ -307,11 +305,8 @@ Steps 1–6 are the redesign. 7–8 can ship after, on `main`, without touching 
 
 ## 6. What is deliberately not being done
 
-- **No ask pointed at the reader.** No donation link, no tip jar, no paid tier,
-  no course. Stated in §5.7; repeated here so it survives a future contractor
-  reading only this section. Note the scope: the rule is that the *visitor* is
-  never charged or solicited. Reader-invisible funding is neither planned nor
-  ruled out, and this line is not a mandate to strip one out if it ever arrives.
+- **No paywall on the walk.** Paid resources exist as of 2026-12-29 (§5.7), but
+  the paths, the turns and the survey stay free. A donation ask is undecided.
 - **No Selah promotion** until it ships. A prominent "coming soon" for a product
   several months out costs credibility on every visit in between.
 - **No archive page,** now or later. If content has no path, write a path.

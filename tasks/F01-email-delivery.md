@@ -38,7 +38,7 @@ S02 must ship at the same time as S01 or before it. Sending the first newsletter
 ## Non-Goals
 
 - Per-subscriber personalization beyond the `path` field already captured
-- Any paid tier, donation ask, or sponsorship in the email. Unchanged constraint, see `docs/redesign-paths.md` §5.7
+- Any donation ask or sponsorship in the email. Whether an issue may mention a paid resource is open since the 2026-12-29 change, see `docs/redesign-paths.md` §5.7
 - Segmenting the `/ai-ministry` pastor audience onto this list. Explicitly out, see strategy §7
 - Migrating away from the forms-worker. Beehiiv is additive; the D1 row and Telegram alert stay
 - A second midweek send until the Sunday send has held for six consecutive weeks

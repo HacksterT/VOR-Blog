@@ -15,7 +15,7 @@
 
 Not readership, not subscribers, not views. Those are instruments. The thing being built is a group of people who are walking the same road and know each other are on it.
 
-That decision resolves a tension the earlier draft left open. This will become a platform, and that is acceptable. What is not acceptable is a platform whose concept is money-forward. The line is not *platform versus not*; it is *whether the first thing a person meets is an ask*. Nothing here costs money and nothing is for sale, and the site no longer needs to announce that because the absence speaks.
+That decision resolves a tension the earlier draft left open. This will become a platform, and that is acceptable. What is not acceptable is a platform whose concept is money-forward. The line is not *platform versus not*; it is *whether the first thing a person meets is an ask*. *(Updated 2026-12-29: most of the content stays free and there is always a free path; some resources are sold at a nominal cost to help fund the ministry. The first thing a person meets is still not an ask.)*
 
 ### The ladder
 

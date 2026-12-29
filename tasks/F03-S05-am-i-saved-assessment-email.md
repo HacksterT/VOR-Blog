@@ -43,6 +43,13 @@ mechanic is the emailed response, and it is a pastoral flow where the person on 
 other end has just written down private answers about their spiritual state and been
 told something is coming. It should not sit in the parking lot long.
 
+**Update 2026-12-29: built a different way, awaiting deploy.** The Worker sends it
+through Resend as `info@voiceofrepentance.com`, on branch `vor-emails` in the crm
+repo. Resend's free tier went from one domain to three on 2026-08-25, which removed
+the reason for iCloud, the tunnel and Ezra. `/walk` gets a welcome email too. The
+receiver decision and the task list below are superseded. Still to do: verify the
+domain in Resend, deploy, and test from the live site (`crm/docs/tech-guide.md` §4a).
+
 ## Acceptance Criteria
 
 - [ ] A live `/am-i-saved` submission delivers the full assessment to the submitter's inbox
