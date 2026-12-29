@@ -12,9 +12,9 @@ You have learned to keep the conversation away from the places it could come up.
 
 Nobody here is going to shame you for asking. The question is a better sign than the confidence you have been performing.
 
-> Lord, I believe; help thou mine unbelief.
+> I do believe, but help me overcome my unbelief!
 
-Mark 9:24 (KJV)
+Mark 9:24 (NLT)
 
 If the honest answer turns out to be no, that is not the disaster you think it is. It is God leading you one step further into His grace.
 

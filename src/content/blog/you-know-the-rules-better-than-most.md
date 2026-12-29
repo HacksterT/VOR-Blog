@@ -12,9 +12,9 @@ You know them better than most people in the room. You have kept them for years,
 
 The standard has never moved, and nothing here will move it. What was never going to hold is the machinery you have been running on: reward, punishment, resolve, the private tally you keep on yourself.
 
-> A new heart also will I give you, and a new spirit will I put within you.
+> And I will give you a new heart, and I will put a new spirit in you.
 
-Ezekiel 36:26 (KJV)
+Ezekiel 36:26 (NLT)
 
 There is no better system. There is a different kind of heart, and it is given rather than built.
 
