@@ -267,16 +267,16 @@ const TRAIL = 'M370 1050 L393 1041 L417 1034 L442 1028 L468 1022 L495 1016 L521 
     }
   }
 
-  function walk(t: number) {
+  function walk(t: number, sign?: HTMLAnchorElement) {
     for (const [d, el] of steps) {
       el.style.transitionDelay = d <= t ? `${d * 900}ms` : '0ms';
       el.classList.toggle('on', d <= t);
     }
-    for (const a of stops) a.classList.toggle('lit', Number(a.dataset.t) <= t);
+    for (const a of stops) a.classList.toggle('lit', a === sign);
   }
 
   for (const a of stops) {
-    const go = () => walk(Number(a.dataset.t));
+    const go = () => walk(Number(a.dataset.t), a);
     const rest = () => walk(0);
     a.addEventListener('mouseenter', go);
     a.addEventListener('focus', go);
