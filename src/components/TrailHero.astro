@@ -267,21 +267,12 @@ const TRAIL = 'M370 1050 L393 1041 L417 1034 L442 1028 L468 1022 L495 1016 L521 
     }
   }
 
-  // Signs already visited keep their lantern lit, in this browser only.
-  const KEY = 'vor-trail-visited';
-  let seen: string[] = [];
-  try {
-    const saved = JSON.parse(localStorage.getItem(KEY) ?? '[]');
-    if (Array.isArray(saved)) seen = saved;
-  } catch {}
-
-  const hrefOf = (a: HTMLAnchorElement) => a.getAttribute('href') ?? '';
   function walk(t: number) {
     for (const [d, el] of steps) {
       el.style.transitionDelay = d <= t ? `${d * 900}ms` : '0ms';
       el.classList.toggle('on', d <= t);
     }
-    for (const a of stops) a.classList.toggle('lit', Number(a.dataset.t) <= t || seen.includes(hrefOf(a)));
+    for (const a of stops) a.classList.toggle('lit', Number(a.dataset.t) <= t);
   }
 
   for (const a of stops) {
@@ -291,12 +282,6 @@ const TRAIL = 'M370 1050 L393 1041 L417 1034 L442 1028 L468 1022 L495 1016 L521 
     a.addEventListener('focus', go);
     a.addEventListener('mouseleave', rest);
     a.addEventListener('blur', rest);
-    a.addEventListener('click', () => {
-      if (!seen.includes(hrefOf(a))) seen.push(hrefOf(a));
-      try {
-        localStorage.setItem(KEY, JSON.stringify(seen));
-      } catch {}
-    });
   }
   walk(0);
 </script>
