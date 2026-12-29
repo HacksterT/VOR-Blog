@@ -3,7 +3,7 @@ title: "The Question You Have Not Said Out Loud"
 date: 2026-12-29
 description: "I have been in church for years, and I still am not sure."
 tags: ["short", "assurance", "faith"]
-coverImage: "/images/site/path03-lamp.jpg"
+coverImage: "/images/blog/prayer-request-card.jpg"
 seriesPart: 2
 draft: false
 ---

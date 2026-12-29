@@ -3,7 +3,7 @@ title: "When You Go Quiet"
 date: 2026-12-29
 description: "I do not know how to stay honest about what is true without becoming cruel."
 tags: ["short", "truth-telling", "conviction"]
-coverImage: "/images/site/path04-away.jpg"
+coverImage: "/images/blog/finger-to-lips.jpg"
 seriesPart: 3
 draft: false
 ---
