@@ -9,6 +9,9 @@ priority: medium
 
 # F04-S02: Offer the walk from the listen page
 
+> **Note, 2026-12-29.** Beehiiv was dropped. Email runs on Resend from the `crm` repo: one free
+> Sunday letter, Go Deeper (`crm/docs/tech-guide.md` 4c). Where this file says Beehiiv, that wins.
+
 **Feature:** F04 — Listen pages
 **Priority:** Should-Have
 

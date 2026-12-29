@@ -24,25 +24,25 @@ const { preselect = 'riding-along', formId = 'walk-form' } = Astro.props;
     </div>
 
     <div>
-      <label class="field-label" for={formId + '-path'}>Which walk?</label>
+      <label class="field-label" for={formId + '-path'}>Where should we start?</label>
       <select class="field-input" id={formId + '-path'} name="path">
         {WALK_OPTIONS.map((opt) => (
           <option value={opt.value} selected={opt.value === preselect}>{opt.label}</option>
         ))}
       </select>
       <p class="text-xs text-vor-muted mt-2">
-        Pick a path and you get that path&rsquo;s turns in order, from week one — not whatever went out that Wednesday.
+        Your welcome email links you to this path, starting at week one.
       </p>
     </div>
 
     <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" />
     <div class="cf-turnstile" data-sitekey="0x4AAAAAADvNCYK6GF56tDw4" data-theme="light"></div>
 
-    <button type="submit" class="btn-line justify-center">Walk with me</button>
+    <button type="submit" class="btn-line justify-center">Send me the letter</button>
 
     <p class="text-xs text-vor-charcoal-light">
-      One email Wednesday, one on Sunday. Reply to any of them and it reaches me.
-      You can leave from the bottom of any email.
+      One letter every Sunday. Reply to any of them and it reaches me.
+      You can unsubscribe from the bottom of any letter.
     </p>
   </form>
 

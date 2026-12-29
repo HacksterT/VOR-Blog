@@ -1,5 +1,8 @@
 # PRD: Marketing Readiness Prep
 
+> **Note, 2026-12-29.** Beehiiv was dropped. Email runs on Resend from the `crm` repo: one free
+> Sunday letter, Go Deeper (`crm/docs/tech-guide.md` 4c). Where this file says Beehiiv, that wins.
+
 **Created:** 2026-04-27
 **Status:** Planning — awaiting decisions on analytics + email tooling before implementation begins
 **Source:** Three-agent audit (SEO/meta, conversion funnel, technical/performance) run 2026-04-27 against `main` at commit `d595e0e`.

@@ -214,7 +214,10 @@ path. The old AI-in-Ministry dropdown stays gone. The "Walk with me" header
 button had already been dropped on 2026-08-03; the About item now reads
 "About Us." Footer still carries both Special series and AI in ministry.
 
-### 5.5 Email — Beehiiv
+### 5.5 Email
+
+> **Superseded 2026-12-29.** Beehiiv was dropped. Email runs on Resend from the `crm` repo:
+> one free Sunday letter, Go Deeper, for everyone. Kept below as design history.
 
 Beehiiv's free tier covers this: unlimited subscribers to the send limit, custom
 fields, and an API for programmatic subscribe.
@@ -295,7 +298,7 @@ follows you around a ministry site reads as sales.
 4. Post page reframed to "Week N of M" + "Next turn"
 5. Redirects: `/blog` → `/paths`, `/contact` → `/about#contact`
 6. Nav + footer
-7. Beehiiv swap and the `path` custom field
+7. Email: done on Resend instead (see the note in §5.5)
 8. Split `speaking@` alias and wire the second contact form
 9. Merge to `main`
 

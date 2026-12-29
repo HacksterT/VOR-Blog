@@ -1,0 +1,403 @@
+{
+  "schemaVersion": 1,
+  "series": [
+    {
+      "id": "wisdom-of-solomon",
+      "title": "The Wisdom of Solomon",
+      "overview": "Proverbs as daily wisdom for the tongue, pride, anger, work, money, counsel and the heart. It opens with Taming the Tongue, free to read with a free account.",
+      "cardCount": 3,
+      "topics": [
+        {
+          "title": "Taming the Tongue",
+          "cards": [
+            {
+              "headline": "Why talking more almost always makes it worse",
+              "reference": "Proverbs 10:19"
+            },
+            {
+              "headline": "The hidden pride of answering too fast",
+              "reference": "Proverbs 18:13"
+            },
+            {
+              "headline": "Dying to the need to strike back",
+              "reference": "Proverbs 15:1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "purpose-of-the-church",
+      "title": "The Purpose of the Church",
+      "overview": "What the New Testament church is for, set against what today's church has become. A living body, not a building: dying to the sovereign self, repentance over comfort, burdens borne together, and Christ at the center of the home.",
+      "cardCount": 24,
+      "topics": [
+        {
+          "title": "A Living Body, Not a Building",
+          "cards": [
+            {
+              "headline": "The church walks out the door with you",
+              "reference": "Matthew 18:20"
+            },
+            {
+              "headline": "Not the multitude, but the faith of the worshippers",
+              "reference": "Matthew 18:20"
+            },
+            {
+              "headline": "Be the church before you look for one",
+              "reference": "1 Corinthians 12:27"
+            }
+          ]
+        },
+        {
+          "title": "American Independence vs. Christ's Body",
+          "cards": [
+            {
+              "headline": "You are not your own either way",
+              "reference": "1 Corinthians 6:19-20"
+            },
+            {
+              "headline": "Not proprietors of ourselves",
+              "reference": "1 Corinthians 6:19-20"
+            },
+            {
+              "headline": "Die daily to the sovereign self",
+              "reference": "Luke 9:23"
+            }
+          ]
+        },
+        {
+          "title": "Repentance, Not a Feel-Good Stage",
+          "cards": [
+            {
+              "headline": "Accepted as you are, expected to repent",
+              "reference": "Revelation 2:4-5"
+            },
+            {
+              "headline": "Go back to where you took the first false step",
+              "reference": "Revelation 2:5"
+            },
+            {
+              "headline": "Concede your ways to His ways",
+              "reference": "Romans 12:1-2"
+            }
+          ]
+        },
+        {
+          "title": "Bearing One Another's Burdens",
+          "cards": [
+            {
+              "headline": "The church is who carries you",
+              "reference": "Galatians 6:2"
+            },
+            {
+              "headline": "Hearts and hands mutually strengthened",
+              "reference": "Hebrews 10:24-25"
+            },
+            {
+              "headline": "Persevere with people who are like-minded",
+              "reference": "James 5:16"
+            }
+          ]
+        },
+        {
+          "title": "Unity as the World's Testimony",
+          "cards": [
+            {
+              "headline": "One church, so the world believes",
+              "reference": "John 17:20-21"
+            },
+            {
+              "headline": "No name of distinction, because Christ is not divided",
+              "reference": "1 Corinthians 1:13"
+            },
+            {
+              "headline": "Repent of the division you keep",
+              "reference": "Ephesians 4:2-3"
+            }
+          ]
+        },
+        {
+          "title": "God vs. Mammon and \"Self-ism\"",
+          "cards": [
+            {
+              "headline": "Self-ism in the pews",
+              "reference": "Matthew 6:24"
+            },
+            {
+              "headline": "He could not have it at his own price",
+              "reference": "Mark 10:21-22"
+            },
+            {
+              "headline": "Give where it costs your comfort",
+              "reference": "1 Timothy 6:6"
+            }
+          ]
+        },
+        {
+          "title": "Centered in Homes and Everyday Life",
+          "cards": [
+            {
+              "headline": "From house to house",
+              "reference": "Acts 2:46-47"
+            },
+            {
+              "headline": "Keep a good house for the Word",
+              "reference": "Colossians 3:16"
+            },
+            {
+              "headline": "Put Christ back at the dinner table",
+              "reference": "Deuteronomy 6:6-7"
+            }
+          ]
+        },
+        {
+          "title": "Discerning & Finding a Biblical Church",
+          "cards": [
+            {
+              "headline": "What to look for when a church is hard to find",
+              "reference": "Acts 2:42"
+            },
+            {
+              "headline": "Do not swallow it on an implicit faith",
+              "reference": "Acts 17:11"
+            },
+            {
+              "headline": "Engage without waiting to feel it",
+              "reference": "Hebrews 10:25"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yielding-the-center",
+      "title": "Yielding the Center",
+      "overview": "Thirteen devotions on the self that keeps trying to stay in charge, and the center that belongs to Christ. Denying self daily, yielding the body and the mind to the Spirit, and every knee bowing to Jesus Christ as Lord.",
+      "cardCount": 39,
+      "topics": [
+        {
+          "title": "Power, but Not Without the Cross",
+          "cards": [
+            {
+              "headline": "The power you want comes through the death you avoid",
+              "reference": "Philippians 3:10"
+            },
+            {
+              "headline": "Conformable to His death",
+              "reference": "Philippians 3:10"
+            },
+            {
+              "headline": "Leave out the sentence that proves you right",
+              "reference": "Philippians 3:11"
+            }
+          ]
+        },
+        {
+          "title": "Deny Yourself, Daily",
+          "cards": [
+            {
+              "headline": "Not add Me to your way, but deny yourself",
+              "reference": "Luke 9:23"
+            },
+            {
+              "headline": "A life of self-denial",
+              "reference": "Luke 9:23"
+            },
+            {
+              "headline": "Give up your own way in one moment today",
+              "reference": "Luke 9:24"
+            }
+          ]
+        },
+        {
+          "title": "The Younger Son: Coming Home on His Terms",
+          "cards": [
+            {
+              "headline": "The hired-servant bargain",
+              "reference": "Luke 15:19"
+            },
+            {
+              "headline": "The bargain he never got to make",
+              "reference": "Luke 15:21"
+            },
+            {
+              "headline": "Confess it, then stop",
+              "reference": "Luke 15:24"
+            }
+          ]
+        },
+        {
+          "title": "The Elder Son: Standing Outside, Keeping Score",
+          "cards": [
+            {
+              "headline": "The language of a ledger",
+              "reference": "Luke 15:29"
+            },
+            {
+              "headline": "Thinking highly of themselves",
+              "reference": "Luke 15:29"
+            },
+            {
+              "headline": "Rejoice over someone else without keeping score",
+              "reference": "Luke 15:32"
+            }
+          ]
+        },
+        {
+          "title": "Grace Is Not Permission",
+          "cards": [
+            {
+              "headline": "Dead to sin, so how can you live in it?",
+              "reference": "Romans 6:2"
+            },
+            {
+              "headline": "Like walking ghosts",
+              "reference": "Romans 6:2"
+            },
+            {
+              "headline": "That one was buried",
+              "reference": "Romans 6:6"
+            }
+          ]
+        },
+        {
+          "title": "Yield Yourselves unto God",
+          "cards": [
+            {
+              "headline": "Yield yourselves, not a few spare parts",
+              "reference": "Romans 6:13"
+            },
+            {
+              "headline": "Self was the chief and highest end",
+              "reference": "Romans 6:11"
+            },
+            {
+              "headline": "Do not give the moment to the old master",
+              "reference": "Romans 6:13"
+            }
+          ]
+        },
+        {
+          "title": "Who Runs the Mind",
+          "cards": [
+            {
+              "headline": "Just thinking is not neutral",
+              "reference": "Romans 8:7"
+            },
+            {
+              "headline": "Broken and expelled",
+              "reference": "Romans 8:7"
+            },
+            {
+              "headline": "Leave the thought unfinished",
+              "reference": "Romans 8:6"
+            }
+          ]
+        },
+        {
+          "title": "Through the Spirit, Not by Willpower",
+          "cards": [
+            {
+              "headline": "Through the Spirit, not through your resolve",
+              "reference": "Romans 8:13"
+            },
+            {
+              "headline": "We owe no suit nor service",
+              "reference": "Romans 8:12"
+            },
+            {
+              "headline": "I owe you nothing",
+              "reference": "Romans 8:13"
+            }
+          ]
+        },
+        {
+          "title": "The Self Cannot Referee the Fight",
+          "cards": [
+            {
+              "headline": "A combatant cannot be the referee",
+              "reference": "Galatians 5:17"
+            },
+            {
+              "headline": "The corrupt and carnal part of us",
+              "reference": "Galatians 5:17"
+            },
+            {
+              "headline": "Stop at the word that is familiar",
+              "reference": "Galatians 5:16"
+            }
+          ]
+        },
+        {
+          "title": "Fruit You Do Not Produce",
+          "cards": [
+            {
+              "headline": "What hangs on that cross is you",
+              "reference": "Galatians 5:24"
+            },
+            {
+              "headline": "As the fruit from the root",
+              "reference": "Galatians 5:22-23"
+            },
+            {
+              "headline": "Call it what it is",
+              "reference": "Galatians 5:26"
+            }
+          ]
+        },
+        {
+          "title": "The Kernel Must Die",
+          "cards": [
+            {
+              "headline": "No harvest without the burial",
+              "reference": "John 12:24"
+            },
+            {
+              "headline": "A king to be ruled by",
+              "reference": "John 12:26"
+            },
+            {
+              "headline": "Put it in the ground",
+              "reference": "John 12:25"
+            }
+          ]
+        },
+        {
+          "title": "The Mind of Christ Goes Downward",
+          "cards": [
+            {
+              "headline": "He made Himself of no reputation",
+              "reference": "Philippians 2:7"
+            },
+            {
+              "headline": "Of Christ's mind",
+              "reference": "Philippians 2:5"
+            },
+            {
+              "headline": "Do the task beneath your station",
+              "reference": "Philippians 2:8"
+            }
+          ]
+        },
+        {
+          "title": "Every Knee Shall Bow",
+          "cards": [
+            {
+              "headline": "Exalted because He humbled Himself",
+              "reference": "Philippians 2:9"
+            },
+            {
+              "headline": "The reward of His humiliation",
+              "reference": "Philippians 2:10"
+            },
+            {
+              "headline": "Bow, and let the credit go",
+              "reference": "Philippians 2:11"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

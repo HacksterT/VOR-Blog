@@ -1,5 +1,8 @@
 # Voice of Repentance — Ministry Strategy, Aug 2026 to Jan 2027
 
+> **Note, 2026-12-29.** Beehiiv was dropped. Email runs on Resend from the `crm` repo: one free
+> Sunday letter, Go Deeper (`crm/docs/tech-guide.md` 4c). Where this file says Beehiiv, that wins.
+
 **Created:** 2026-08-03
 **Revised:** 2026-08-03 (decisions resolved; restructured around community; Phase 0 progress recorded)
 **Status:** Draft for approval

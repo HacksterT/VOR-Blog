@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="jt-mark-v3-title jt-mark-v3-desc">
+  <title id="jt-mark-v3-title">Jot &amp; Tittle Mark (v03 Light Ground)</title>
+  <desc id="jt-mark-v3-desc">The landing page mark: a navy Hebrew yod (the jot) with a brass tittle stroke, on a warm alabaster ground.</desc>
+  <defs>
+    <radialGradient id="jt-light-ground" cx="46%" cy="38%" r="72%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="65%" stop-color="#F7F6F2"/>
+      <stop offset="100%" stop-color="#ECEAE2"/>
+    </radialGradient>
+  </defs>
+  <!-- Full-bleed ground for maskable PWA icons -->
+  <rect width="512" height="512" fill="url(#jt-light-ground)"/>
+  <!-- public/img/landing/jot-and-tittle-mark.svg (viewBox 412 298 254 320), 300px tall and centred: inside the 80% maskable safe circle -->
+  <g transform="translate(137 106) scale(0.9375) translate(-412 -298)">
+    <path fill="#AC8B57" d="M 452,404 C 444,368 432,334 414,298 C 442,328 472,360 508,386 Z"/>
+    <path fill="#0A2348" d="M 448,388 C 500,374 570,360 612,360 C 652,362 666,396 660,440 C 652,505 632,560 602,618 C 604,572 600,526 586,486 C 548,478 506,476 470,480 C 446,484 430,468 428,446 C 426,420 434,396 448,388 Z"/>
+  </g>
+</svg>

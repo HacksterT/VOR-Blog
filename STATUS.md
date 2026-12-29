@@ -16,7 +16,7 @@ updated: 2026-12-03
 
 - [x] Resolve `/ai-ministry` dead links: unpublished `*-series` essays are hidden (Coming empty state) rather than linked. Publishing the three drafts remains a separate content decision. *(source: 2026-12-03 Special Series work)*
 - [ ] Publish the three `/ai-ministry` `*-series` drafts when the essays are ready *(source: content decision, not a nav defect)*
-- [ ] §5.8 step 7 — wire Beehiiv worker-side; `WALK_OPTIONS` values must match the Beehiiv `path` custom field *(source: docs/redesign-paths.md)*
+- [ ] Go live: merge `trail-hero` once the email key works (Go Deeper is sent with Resend from the `crm` repo)
 - [ ] §5.8 step 8 — split the `speaking@` alias and wire the second contact form *(source: docs/redesign-paths.md)*
 - [ ] Pass a `description` prop to BaseLayout from `blog/tags/[tag].astro` — 5-minute crawl-gap fix *(source: prd-marketing-prep.md §2.3)*
 - [ ] Decide whether the footer's first column needs a line of text; it is the site name plus social icons since the cost line was removed *(source: 2026-08-03 copy pass)*

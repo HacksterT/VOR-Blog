@@ -60,7 +60,7 @@ const paths = defineCollection({
       .optional(),
     /**
      * Music post ids, one per week, in the same order as the weeks.
-     * The rhythm is a turn on Wednesday and a sit on Sunday, so the length
+     * Each week pairs one reading with one song, so the length
      * must equal the number of weeks (turns plus any finalTurn). A short or
      * long list fails the build on purpose -- see src/lib/paths.ts.
      */

@@ -16,7 +16,7 @@ export interface Turn {
   /** Post id, for cross-referencing. Empty for page turns. */
   postId: string;
   date: Date | null;
-  /** The song that closes this week. Wednesday is the turn, Sunday is the sit. */
+  /** The song that closes this week. It pairs with the turn in the Sunday letter. */
   sit: SundaySit | null;
 }
 
@@ -246,11 +246,11 @@ function essayFromPost(post: { id: string; body?: string; data: { title: string;
   };
 }
 
-/** The four choices offered on the signup form. Values match the Beehiiv `path` custom field. */
+/** The four choices offered on the signup form. Values match PATH_TITLES in crm worker/src/vor-mail.ts. */
 export const WALK_OPTIONS = [
   { value: 'rules-cage', label: 'Path 01 — When the rules feel like a cage' },
   { value: 'same-thing-again', label: 'Path 02 — Same thing, again' },
   { value: 'not-sure-it-took', label: "Path 03 — When you're not sure it ever took" },
   { value: 'look-away', label: 'Path 04 — When the culture asks you to look away' },
-  { value: 'riding-along', label: 'Riding along — whatever comes out that week' },
+  { value: 'riding-along', label: 'Riding along — just the Sunday letter' },
 ];

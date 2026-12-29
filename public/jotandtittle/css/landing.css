@@ -1,0 +1,770 @@
+/* Jot & Tittle landing page (/ and /welcome): "Redeem the Scroll in 2027".
+   Loaded after app.css, which supplies the v2 light tokens, the shared form
+   controls and the real card styles used by the hero preview. Landing-only
+   classes are prefixed lp- so they never collide with feed components.
+   Layout per docs/design/landing/landing-handoff-spec-v02.md and the v02
+   prototype: a tight above-the-fold hero (62px header on desktop, 54px on
+   mobile) and alternating section grounds. */
+
+.lp {
+  --bg-paper: #F7F6F2;
+  --lp-container: 1180px;
+  --lp-header-h: 62px;
+  --lp-shadow-card: 0 1px 2px rgba(20, 22, 26, 0.04), 0 8px 24px rgba(20, 22, 26, 0.05);
+  --lp-shadow-hero: 0 2px 6px rgba(20, 22, 26, 0.05), 0 18px 40px rgba(20, 22, 26, 0.085);
+  --lp-shadow-flat: 0 1px 2px rgba(20, 22, 26, 0.03);
+  line-height: 1.6;
+  /* Faint cobalt and brass glows behind the hero; every later section paints its own ground. */
+  background:
+    radial-gradient(circle at 12% 3%, rgba(29, 95, 214, 0.055), transparent 32%),
+    radial-gradient(circle at 88% 6%, rgba(184, 125, 30, 0.06), transparent 30%),
+    var(--bg-feed);
+}
+
+.lp main { outline: none; }
+.lp a { color: inherit; }
+
+.lp-container {
+  width: 100%;
+  max-width: var(--lp-container);
+  margin: 0 auto;
+  padding: 0 28px;
+  /* Landscape iPhones: keep content clear of the notch (viewport-fit=cover). */
+  padding-left: max(28px, env(safe-area-inset-left));
+  padding-right: max(28px, env(safe-area-inset-right));
+}
+
+/* ---------- Sticky header ---------- */
+.lp-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(244, 245, 247, 0.9);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-card);
+  padding-top: env(safe-area-inset-top);
+}
+.lp-nav { height: var(--lp-header-h); display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.lp-brand { display: inline-flex; align-items: center; gap: 10px; min-width: 0; text-decoration: none; }
+.lp-brand-mark { width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--border-card); flex-shrink: 0; box-shadow: 0 2px 6px rgba(20, 22, 26, 0.06); }
+.lp-brand-text { display: flex; flex-direction: column; line-height: 1.1; min-width: 0; }
+.lp-brand-name { font-family: var(--font-display); font-size: 16px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink-primary); white-space: nowrap; }
+.lp-brand-sub { font-family: var(--font-mono); font-size: 9.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-muted); margin-top: 2px; white-space: nowrap; }
+.lp-nav-links { display: flex; align-items: center; gap: 24px; font-size: 14px; font-weight: 500; color: var(--ink-secondary); }
+.lp-nav-links a { text-decoration: none; }
+.lp-nav-links a:hover { color: var(--ink-primary); }
+.lp-nav-actions { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
+/* "Sign in": a quiet text link for returning readers. */
+.lp-already-link { font-size: 13px; font-weight: 600; color: var(--ink-secondary); text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 3px; white-space: nowrap; }
+.lp-already-link:hover { color: var(--ink-primary); text-decoration-color: currentColor; }
+
+/* ---------- Campaign strip ----------
+   Above the sticky header, full width and not sticky: it scrolls away with the
+   page. One line where it fits, inside the 1180px container. */
+.lp .campaign-banner {
+  display: block;
+  padding: calc(4px + env(safe-area-inset-top)) 0 4px;
+  border: 0;
+  border-bottom: 1px solid var(--brand-brass);
+  border-radius: 0;
+}
+.lp-campaign-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; }
+.lp .campaign-banner-heading { font-size: 14px; white-space: nowrap; }
+.lp .campaign-banner-body { font-size: 12.5px; }
+.lp .campaign-banner-actions { margin: 0 0 0 auto; gap: 4px; }
+.lp .campaign-banner-action,
+.lp .campaign-banner-dismiss { padding: 0 12px; font-size: 13px; }
+.lp .campaign-banner-action { color: var(--brand-brass-ink); }
+
+/* ---------- Buttons ---------- */
+.lp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14.5px;
+  line-height: 1;
+  text-align: center;
+  text-decoration: none;
+  border-radius: var(--radius-pill);
+  padding: 13px 22px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 140ms ease, background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+}
+.lp-btn:active { transform: translateY(1px); }
+.lp-btn-primary { background: var(--ink-primary); color: #FFFFFF; box-shadow: 0 4px 14px rgba(20, 22, 26, 0.16); }
+.lp .lp-btn-primary { color: #FFFFFF; }
+.lp-btn-primary:hover { background: #232730; box-shadow: 0 6px 18px rgba(20, 22, 26, 0.22); }
+.lp-btn-secondary { background: var(--bg-card); color: var(--ink-primary); border-color: var(--border-strong); }
+.lp-btn-secondary:hover { background: var(--bg-subtle); border-color: var(--ink-muted); }
+.lp-btn-sm { font-size: 13px; padding: 9px 16px; white-space: nowrap; }
+
+/* ---------- Section rhythm and grounds ---------- */
+.lp-section { padding: 56px 0; scroll-margin-top: var(--lp-header-h); }
+/* White band; the sections alternate white and alabaster grounds. */
+.lp-band { background: var(--bg-card); border-top: 1px solid var(--border-card); border-bottom: 1px solid var(--border-card); }
+/* Alabaster ground: covers the body glow so only the hero shows it. */
+.lp-ground { background: var(--bg-feed); }
+.lp-section-head { margin-bottom: 30px; }
+/* Keeps old /#readers links landing on the testimonials. */
+.lp-anchor-alias { display: block; height: 0; scroll-margin-top: var(--lp-header-h); }
+
+.lp-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brand-brass-ink);
+  margin-bottom: 10px;
+}
+.lp-eyebrow::before { content: ""; width: 14px; height: 2px; border-radius: 2px; background: var(--brand-brass); flex-shrink: 0; }
+
+.lp-title {
+  font-family: var(--font-display);
+  font-size: clamp(27px, 3.1vw, 37px);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.14;
+  color: var(--ink-primary);
+  margin-bottom: 12px;
+}
+.lp-sub { font-size: 16px; line-height: 1.58; color: var(--ink-secondary); max-width: 660px; }
+
+.lp-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--brand-brass); flex-shrink: 0; display: inline-block; }
+.lp-swatch-t1 { background: var(--t1-accent); }
+.lp-swatch-t2 { background: var(--t2-accent); }
+.lp-swatch-t3 { background: var(--t3-accent); }
+
+/* ---------- 1. Hero ---------- */
+.lp-hero { padding: 24px 0 26px; }
+.lp-hero-grid { display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr); gap: 44px; align-items: center; }
+.lp-hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  padding: 7px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  box-shadow: 0 2px 6px rgba(20, 22, 26, 0.03);
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ink-secondary);
+  margin-bottom: 14px;
+}
+.lp-hero-eyebrow-text { min-width: 0; }
+.lp-hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 4.3vw, 50px);
+  font-weight: 800;
+  letter-spacing: -0.032em;
+  line-height: 1.05;
+  color: var(--ink-primary);
+  margin-bottom: 14px;
+}
+.lp-hero-sub { font-size: 16.5px; line-height: 1.54; color: var(--ink-secondary); margin-bottom: 22px; max-width: 550px; }
+.lp-hero-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 11px; margin-bottom: 20px; }
+/* Filled from GET /api/membership; hidden when the request fails. */
+.lp-hero-note { margin: -8px 0 0; font-size: 16.5px; font-weight: 600; line-height: 1.4; color: var(--ink-secondary); text-wrap: balance; }
+/* Side by side, the copy column takes the preview's full height in three bands: the campaign hook at the
+   top edge, the headline and sub line in the middle, the buttons and the hero note at the bottom edge.
+   The two auto margins share the spare height, so the bands follow the card height; with the note
+   hidden, the buttons end the column at the card's bottom edge. */
+@media (min-width: 1025px) {
+  .lp-hero-grid { align-items: stretch; }
+  .lp-hero-copy { display: flex; flex-direction: column; align-items: flex-start; }
+  /* Troy, 2026-12-22: 25% larger than 20px, centred in the copy column, about a quarter inch lower. */
+  .lp-hero-eyebrow { font-size: 25px; padding: 12px 28px; margin: 24px 0 0; align-self: center; }
+  .lp-hero-title { margin-top: auto; }
+  .lp-hero-ctas { margin-top: auto; margin-bottom: 0; }
+  .lp-hero-ctas + .lp-hero-note { margin-top: 14px; }
+}
+
+/* Interactive preview stage: hosts a real feed card (.lesson-card from app.css) */
+.lp-stage { background: var(--bg-card); border: 1px solid var(--border-card); border-radius: 22px; padding: 13px; box-shadow: var(--lp-shadow-hero); min-width: 0; }
+.lp-stage-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+.lp-switcher, .lp-mode-toggle { display: inline-flex; background: var(--bg-feed); border: 1px solid var(--border-card); border-radius: var(--radius-pill); padding: 3px; gap: 2px; }
+.lp-tab {
+  border: none;
+  background: transparent;
+  border-radius: var(--radius-pill);
+  padding: 5px 10px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  transition: background-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
+}
+.lp-tab[aria-selected="true"] { background: var(--bg-card); color: var(--ink-primary); box-shadow: 0 1px 3px rgba(20, 22, 26, 0.08); }
+.lp-tab-dot { width: 6.5px; height: 6.5px; border-radius: 50%; flex-shrink: 0; }
+.lp-mode-btn {
+  border: none;
+  background: transparent;
+  border-radius: var(--radius-pill);
+  padding: 4px 9px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.lp-mode-btn[aria-pressed="true"] { background: var(--ink-primary); color: #FFFFFF; }
+/* The "Toggle" caption sits outside the pill, to its left, so it never reads as a third option. */
+.lp-mode-toggle { align-items: center; }
+.lp-mode-wrap { display: inline-flex; align-items: center; gap: 6px; }
+.lp-mode-label { font-size: 10.5px; font-weight: 600; line-height: 1.6; color: var(--ink-secondary); white-space: nowrap; }
+
+/* Compact the real feed card to the prototype's preview rhythm. */
+.lp-preview-card { box-shadow: none; border-radius: 16px; }
+/* The feed's card design (2026-12-26): the card's own space carries its type's light wash and the
+   verse, the Pearl, the prayer and the Next Step sit on white inside it. */
+.lp-preview-card { background: var(--card-wash, var(--bg-card)); }
+/* One height for all three cards: landing.js sets the article's min-height to the tallest card at the
+   current width, the body takes any spare space and the footer strip sits at the bottom of the box, so
+   Click for Scroll stays at the same place on every card. */
+.lp-preview-card { display: flex; flex-direction: column; }
+.lp-preview-card > * { flex-shrink: 0; }
+.lp-preview-card .card-body { flex: 1 0 auto; }
+.lp-preview-card .card-top-bar { padding: 9px 13px 8px; }
+.lp-preview-card .type-badge { font-size: 9.5px; padding: 3px 9px; letter-spacing: 0.06em; }
+.lp-preview-card .type-badge svg { width: 12px; height: 12px; }
+.lp-preview-card .ref-pill { font-size: 9.5px; letter-spacing: 0.05em; text-transform: uppercase; padding: 3px 8px; border-radius: var(--radius-pill); }
+.lp-preview-card .byline-row { padding: 0 13px 7px; gap: 8px; }
+.lp-preview-card .avatar-monogram { width: 22px; height: 22px; font-size: 9.5px; border-width: 1px; }
+.lp-preview-card .byline-text { font-size: 11.5px; }
+.lp-preview-card .byline-sub { display: inline; font-size: 11.5px; }
+.lp-preview-card .byline-sub::before { content: " · "; }
+.lp-preview-card .media-stage { width: auto; margin: 0 13px; border: 1px solid var(--border-card); border-radius: 11px; background: var(--bg-paper); }
+.lp-preview-card .card-body { padding: 11px 13px 10px; gap: 7px; }
+/* The body is two columns, as on the feed card: the headline and text, and the thumb column at the
+   right whose three icon buttons sit at the bottom, just above the footer, on every card. */
+.lp-card-row { display: flex; align-items: stretch; gap: 9px; flex: 1 0 auto; }
+.lp-preview-card .card-main { gap: 7px; }
+.lp-preview-card .thumb-column { gap: 8px; }
+.lp-preview-card .thumb-btn { width: 36px; height: 36px; min-width: 36px; padding: 0; background: var(--bg-card); }
+.lp-preview-card .thumb-btn svg { width: 16px; height: 16px; }
+.lp-preview-card .card-headline { font-size: 17.5px; margin-bottom: 1px; }
+.lp-preview-card .verse-strip { padding: 8px 11px; border-left-width: 3px; border-radius: 0 9px 9px 0; }
+.lp-preview-card .verse-text { font-size: 15px; line-height: 1.4; }
+/* The verse closes with its full citation, book chapter:verse (translation), kept to one compact line. */
+.lp-preview-card .verse-cite { margin-top: 2px; font-size: 9.5px; line-height: 1.3; letter-spacing: 0.05em; }
+.lp-preview-card .verse-compact { padding: 7px 10px; font-size: 14.5px; line-height: 1.4; border-radius: 9px; }
+.lp-preview-card .verse-compact .verse-compact-ref { font-size: 9.5px; }
+.lp-preview-card .prose-stack { font-size: 13px; line-height: 1.46; }
+.lp-preview-card .prose-stack p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+.lp-preview-card .pearl-box { padding: 8px 11px; gap: 2px; border-width: 1px; border-radius: 9px; }
+.lp-preview-card .pearl-header { font-size: 9.5px; }
+.lp-preview-card .pearl-header svg { width: 12px; height: 12px; }
+.lp-preview-card .pearl-text { font-size: 13px; line-height: 1.4; }
+.lp-preview-card .prayer-box { padding: 8px 11px; background: var(--bg-card); border: none; border-left: 3px solid var(--t3-accent); border-radius: 0 9px 9px 0; }
+.lp-preview-card .prayer-label { font-size: 9.5px; margin-bottom: 2px; }
+.lp-preview-card .prayer-text { font-size: 15px; line-height: 1.4; }
+.lp-preview-card .next-step-btn { padding: 8px 11px; gap: 9px; border-width: 1px; border-radius: 9px; align-items: center; }
+.lp-preview-card .step-check { width: 18px; height: 18px; border-radius: 5px; font-size: 11px; margin-top: 0; }
+.lp-preview-card .step-kicker { font-size: 9.5px; margin-bottom: 1px; }
+.lp-preview-card .step-copy { font-size: 12px; line-height: 1.35; }
+.lp-preview-card .verse-strip,
+.lp-preview-card .verse-compact,
+.lp-preview-card .pearl-box,
+.lp-preview-card .next-step-btn:not([aria-pressed="true"]) { background: var(--bg-card); }
+/* The card's footer strip, edge to edge in the card's wash: the Click for Scroll control centered. */
+.lp-preview-card .actions-bar { display: flex; justify-content: center; align-items: center; margin: auto -13px -10px; padding: 0 13px; background: var(--card-wash, var(--bg-card)); position: relative; z-index: 1; }
+.lp-scroll { display: flex; flex-direction: column; align-items: center; }
+.lp-scroll-prev, .lp-scroll-next {
+  min-width: 44px;
+  min-height: 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: var(--card-ink);
+  padding: 0 8px;
+  cursor: pointer;
+}
+.lp-scroll-prev svg, .lp-scroll-next svg { width: 16px; height: 16px; flex-shrink: 0; }
+/* Each target stays 44px, but the arrows hug the label so the three read as one control. */
+.lp-scroll-prev { justify-content: flex-end; padding-bottom: 2px; }
+.lp-scroll-next { justify-content: flex-start; padding-top: 2px; }
+.lp-scroll-label { font-size: 15px; font-weight: 700; line-height: 1.2; white-space: nowrap; }
+/* "Click for Scroll" is mouse language: phones (760px and below) read "Tap for next card" instead. */
+.lp-scroll-tap { display: none; }
+/* The card leaving during a slide: out of flow on top of the incoming card, clipped by the article. */
+.lp-preview-card { position: relative; }
+.lp-slide-out { position: absolute; top: 0; left: 0; right: 0; bottom: 0; margin: 0; border: 0; border-radius: 0; pointer-events: none; }
+/* The footer strip stays put during a slide (the cards pass under it); the leaving card's own copy hides. */
+.lp-slide-out .actions-bar { visibility: hidden; }
+/* The hidden probe landing.js measures the three cards in; removed before anything paints. */
+.lp-height-probe { position: absolute; top: 0; left: 0; visibility: hidden; pointer-events: none; }
+.lp-stage-note { font-size: 12px; color: var(--ink-muted); margin-top: 8px; }
+.lp-stage-note:empty { display: none; }
+
+/* ---------- 2. Testimonials (white band directly below the hero) ---------- */
+.lp-testimonials { padding: 52px 0 56px; position: relative; overflow: hidden; isolation: isolate; }
+/* Faint static watermark: four square photos filling the band edge to edge (2x2 on a phone),
+   behind the heading and quotes. Decorative and tied to no quote; never animated. */
+.lp-testimonials-bg { position: absolute; inset: 0; z-index: -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); pointer-events: none; opacity: 0.30; }
+.lp-testimonials-bg img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.lp-testimonials-head { margin-bottom: 28px; }
+/* The testimonials heading runs larger than the other section titles (Troy, 2026-12-22). */
+.lp-testimonials-head .lp-title { font-size: clamp(34px, 4.4vw, 52px); }
+/* A continuous marquee: the six quotes in one row drift right to left without stopping. The track
+   holds the six and an aria-hidden, inert copy; each set moves left by its own width (-100%) per cycle,
+   both in step, so the copy lands where the six began and the loop has no jump. Each set ends with
+   one gap of padding so both sets are the same width. The cards take their size from width, not
+   flex-basis: WebKit (every iPhone browser, and Safari) sizes a max-content flex row by its items'
+   max-content widths and ignores a flex-basis, so with flex-basis widths each set came out as wide as
+   its six quotes laid on one line (about 7,600px on a 390px phone, 1,600px of cards) and the row ran
+   empty for most of every cycle, which read as one pass and a stop. About three
+   cards show across above 760px and one and a third on a phone; a card takes about 30s to cross. The
+   row is one flex line, so every card has the height of the tallest quote and nothing below moves.
+   Only keyboard focus (:focus-visible) pauses it. A mouse hover does not (a page scrolling under a
+   resting pointer would stop the row), and neither does a tap. It animates transform alone, on the
+   compositor, and runs for every reader (no reduced-motion opt-out). */
+.lp-quotes { --lp-quote-gap: 18px; container-type: inline-size; overflow: hidden; border-radius: var(--radius-card); }
+.lp-quotes-track { display: flex; width: max-content; }
+.lp-quotes-set { display: flex; gap: var(--lp-quote-gap); padding-right: var(--lp-quote-gap); flex: 0 0 auto; animation: lp-quotes-marquee 45s linear infinite; will-change: transform; }
+.lp-quotes-set .lp-quote {
+  flex: 0 0 auto;
+  /* Fixed width first for browsers without container query units (iOS 15 and older), which drop the cqw line. */
+  width: 340px;
+  width: calc((100cqw - 2 * var(--lp-quote-gap)) / 3);
+}
+.lp-quote { background: var(--bg-subtle); border: 1px solid var(--border-card); border-radius: var(--radius-card); padding: 24px 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; box-shadow: var(--lp-shadow-flat); }
+.lp-quotes:focus-visible .lp-quotes-set { animation-play-state: paused; }
+@keyframes lp-quotes-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+}
+.lp-quote-mark { display: block; font-family: var(--font-serif); font-size: 34px; line-height: 0.7; color: var(--brand-brass); margin-bottom: 8px; }
+.lp-quote-body { font-family: var(--font-serif); font-size: 17.5px; line-height: 1.52; color: var(--ink-primary); }
+.lp-quote-author { display: flex; align-items: center; gap: 11px; padding-top: 14px; border-top: 1px solid var(--border-card); }
+.lp-author-badge { width: 34px; height: 34px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; flex-shrink: 0; }
+.lp-q1 .lp-author-badge { background: var(--t1-soft); color: var(--t1-ink); border: 1px solid var(--t1-border); }
+.lp-q2 .lp-author-badge { background: var(--t2-soft); color: var(--t2-ink); border: 1px solid var(--t2-border); }
+.lp-q3 .lp-author-badge { background: var(--t3-soft); color: var(--t3-ink); border: 1px solid var(--t3-border); }
+.lp-q4 .lp-author-badge { background: var(--t1-soft); color: var(--t1-ink); border: 1px solid var(--t1-border); }
+.lp-q5 .lp-author-badge { background: var(--t2-soft); color: var(--t2-ink); border: 1px solid var(--t2-border); }
+.lp-q6 .lp-author-badge { background: var(--t3-soft); color: var(--t3-ink); border: 1px solid var(--t3-border); }
+.lp-author-name { display: block; font-family: var(--font-display); font-size: 14.5px; font-weight: 700; color: var(--ink-primary); line-height: 1.2; }
+.lp-author-loc { display: block; font-size: 12.5px; color: var(--ink-muted); margin-top: 2px; }
+
+/* ---------- Minutes for Growth: the 2% chart ----------
+   Troy's direction, 2026-12-26. Each bar is its minutes times one scale (--lp-px-min), so the three
+   habits and the feed's daily time are drawn true to each other: the feed bar runs past the container and
+   off the page (the section clips it). The session is cobalt; the feed is charcoal, so it never reads as the grey mark behind the section. */
+.lp-minutes { margin: 0; --lp-px-min: 9px; }
+.lp-minutes-lead { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 16px; margin: 0 0 26px; }
+.lp-minutes-stat { font-family: var(--font-display); font-size: clamp(44px, 6vw, 68px); font-weight: 800; letter-spacing: -0.035em; line-height: 1; color: var(--t1-accent); }
+.lp-minutes-lead-text { font-family: var(--font-display); font-size: clamp(18px, 2.1vw, 23px); font-weight: 700; letter-spacing: -0.01em; line-height: 1.3; color: var(--ink-primary); max-width: 30ch; }
+.lp-minutes-chart { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 22px; }
+.lp-minutes-row { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 20px; align-items: center; }
+/* The session is a range, 3 to 5 minutes (Troy's direction, 2026-12-26: one 3 to 5 minute session, 3 to 6 cards;
+   the 10 minute Sunday letter is v2): the bar runs to 5 minutes, solid cobalt to 3 and a lighter cobalt from 3 to 5. */
+.lp-minutes-row[data-minutes="3-5"] { --lp-min: 5; --lp-bar: linear-gradient(90deg, var(--t1-accent) 60%, rgba(29, 95, 214, 0.38) 60%); --lp-ink: var(--t1-ink); }
+.lp-minutes-row[data-minutes="165"] { --lp-min: 165; --lp-bar: #3A3F47; --lp-ink: var(--ink-primary); }
+.lp-minutes-label { margin: 0; display: flex; flex-direction: column; text-align: right; }
+.lp-minutes-time { font-family: var(--font-display); font-size: 24px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.05; color: var(--lp-ink); white-space: nowrap; }
+.lp-minutes-when { font-family: var(--font-mono); font-size: 10.5px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-muted); margin-top: 3px; }
+.lp-minutes-track { display: flex; align-items: center; gap: 16px; min-width: 0; }
+.lp-minutes-bar { flex: none; display: block; height: 26px; width: calc(var(--lp-min) * var(--lp-px-min)); border-radius: 5px; background: var(--lp-bar); }
+.lp-minutes-text { margin: 0; font-size: 15px; line-height: 1.5; color: var(--ink-secondary); max-width: 60ch; }
+.lp-minutes-equiv { font-weight: 700; color: var(--ink-primary); }
+/* The feed: its bar fills the track and keeps going past the edge; its line sits under it. */
+.lp-minutes-feed { margin-top: 8px; }
+.lp-minutes-feed .lp-minutes-track { flex-direction: column; align-items: flex-start; gap: 8px; }
+.lp-minutes-feed .lp-minutes-bar { height: 34px; border-radius: 5px 0 0 5px; }
+.lp-minutes-source { margin-top: 26px; font-size: 12px; line-height: 1.5; color: var(--ink-muted); max-width: 90ch; }
+/* The bars grow in once the chart scrolls into view: landing.js arms it (is-armed) only with IntersectionObserver
+   and without Reduce Motion, so with no script or with Reduce Motion the bars are simply there. */
+.lp-minutes.is-armed .lp-minutes-bar { width: 0; }
+.lp-minutes.is-armed.is-in .lp-minutes-bar { width: calc(var(--lp-min) * var(--lp-px-min)); transition: width 900ms cubic-bezier(0.22, 1, 0.36, 1); }
+.lp-minutes.is-armed.is-in .lp-minutes-feed .lp-minutes-bar { transition-duration: 1600ms; transition-delay: 250ms; }
+
+/* ---------- The Jot & Tittle mark behind every section ----------
+   Troy's direction, 2026-12-26: the one large mark that sat behind Minutes for Growth now sits behind every
+   section, the same figure at the same opacity and pointing the same way, alternating sides from section to
+   section (lp-mark-left, lp-mark-right; hero left, Minutes for Growth right, and so on). The SVG is cropped
+   tight to the drawing (viewBox 412 298 254 320): top 0 puts its top point on the section's top border and a
+   height of 104% (at most 760px, so a stacked tablet section does not grow it huge) runs its bottom point just
+   past the bottom edge, clipped by overflow: hidden; -4% lets it bleed off its side. The section's container
+   sits above it; it is static, decorative, takes no space and no pointer events. */
+.lp-mark { position: relative; overflow: hidden; }
+.lp-mark > .lp-container { position: relative; z-index: 1; }
+.lp-mark::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  height: 104%;
+  max-height: 760px;
+  aspect-ratio: 254 / 320;
+  background: no-repeat center / contain url("../img/landing/jot-and-tittle-mark.svg");
+  opacity: 0.2;
+  pointer-events: none;
+  z-index: 0;
+}
+.lp-mark-right::after { right: -4%; }
+.lp-mark-left::after { left: -4%; }
+
+/* ---------- 5. How It Works ---------- */
+/* The hero's two columns: the copy and the features on the left, the card template scroll box
+   (the same .lp-stage and .lp-preview-card as the hero preview) on the right. */
+.lp-how-grid { display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr); gap: 44px; align-items: center; }
+.lp-how-copy .lp-sub { margin-bottom: 20px; }
+.lp-features { list-style: none; display: grid; gap: 11px; }
+.lp-features li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 11px; align-items: start; font-size: 15px; line-height: 1.5; color: var(--ink-secondary); }
+.lp-features strong { color: var(--ink-primary); font-weight: 700; }
+/* The checks take the three card colours in turn. */
+.lp-feature-mark { width: 22px; height: 22px; margin-top: 0.5px; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; background: var(--t1-soft); color: var(--t1-ink); border: 1px solid var(--t1-border); }
+.lp-features li:nth-child(3n + 2) .lp-feature-mark { background: var(--t2-soft); color: var(--t2-ink); border-color: var(--t2-border); }
+.lp-features li:nth-child(3n) .lp-feature-mark { background: var(--t3-soft); color: var(--t3-ink); border-color: var(--t3-border); }
+/* The template cards' drawn stage: the card's own colours in place of the art. */
+.lp-preview-card .lp-template-stage { background: radial-gradient(120% 100% at 50% 0%, var(--bg-card) 0%, var(--card-soft) 70%); }
+.lp-template-visual { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 12px 18px; text-align: center; }
+.lp-template-icon { width: 46px; height: 46px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: var(--card-accent); color: #FFFFFF; box-shadow: 0 6px 16px rgba(20, 22, 26, 0.12); margin-bottom: 4px; }
+.lp-template-icon svg { width: 22px; height: 22px; }
+.lp-template-label { font-family: var(--font-mono); font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--card-ink); }
+.lp-template-caption { font-family: var(--font-serif); font-style: italic; font-size: 16px; line-height: 1.35; color: var(--ink-primary); max-width: 340px; }
+
+/* ---------- 6. Featured Series (#track-01) ---------- */
+.lp-track-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 30px; flex-wrap: wrap; }
+.lp-series-grid { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.lp-series-grid > li { display: flex; }
+/* Each listing card takes the next card-type accent: Cobalt, Amber, Emerald. */
+.lp-series-grid > li:nth-child(3n + 1) { --lp-series-accent: var(--t1-accent); --lp-series-ink: var(--t1-ink); --lp-series-soft: var(--t1-soft); --lp-series-border: var(--t1-border); }
+.lp-series-grid > li:nth-child(3n + 2) { --lp-series-accent: var(--t2-accent); --lp-series-ink: var(--t2-ink); --lp-series-soft: var(--t2-soft); --lp-series-border: var(--t2-border); }
+.lp-series-grid > li:nth-child(3n + 3) { --lp-series-accent: var(--t3-accent); --lp-series-ink: var(--t3-ink); --lp-series-soft: var(--t3-soft); --lp-series-border: var(--t3-border); }
+.lp-series-card {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 22px 22px 20px;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-top: 4px solid var(--lp-series-accent);
+  border-radius: var(--radius-card);
+  box-shadow: var(--lp-shadow-card);
+  transition: transform 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+}
+.lp-series-card:focus-visible { outline: 3px solid var(--lp-series-accent); outline-offset: 3px; }
+.lp-series-counts { display: inline-flex; padding: 4px 10px; border-radius: var(--radius-pill); font-family: var(--font-mono); font-size: 10px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; background: var(--lp-series-soft); color: var(--lp-series-ink); border: 1px solid var(--lp-series-border); }
+.lp-series-name { font-family: var(--font-display); font-size: 21px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.22; color: var(--ink-primary); }
+.lp-series-overview { font-size: 14.5px; line-height: 1.56; color: var(--ink-secondary); }
+.lp-series-open { margin-top: auto; padding-top: 4px; font-size: 13.5px; font-weight: 600; color: var(--lp-series-ink); }
+.lp-series-open::after { content: " \2192"; }
+
+/* The overview dialog: a native modal <dialog>; the panel inside it is the hit area,
+   so a click on the dialog itself is a click on the backdrop. */
+.lp-series-dialog { margin: auto; padding: 0; border: 0; background: transparent; width: min(720px, calc(100vw - 32px)); max-height: min(82vh, 760px); max-height: min(82dvh, 760px); overflow: visible; color: var(--ink-primary); }
+.lp-series-dialog::backdrop { background: rgba(20, 22, 26, 0.42); }
+.lp-series-panel { display: flex; flex-direction: column; max-height: min(82vh, 760px); max-height: min(82dvh, 760px); background: var(--bg-card); border: 1px solid var(--border-card); border-top: 4px solid var(--lp-series-accent, var(--brand-brass)); border-radius: var(--radius-card); box-shadow: 0 24px 60px rgba(20, 22, 26, 0.22); overflow: hidden; }
+.lp-series-panel[data-accent="0"] { --lp-series-accent: var(--t1-accent); }
+.lp-series-panel[data-accent="1"] { --lp-series-accent: var(--t2-accent); }
+.lp-series-panel[data-accent="2"] { --lp-series-accent: var(--t3-accent); }
+.lp-series-panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 22px 24px 16px; border-bottom: 1px solid var(--border-card); }
+.lp-series-panel-head .lp-eyebrow { margin-bottom: 6px; }
+.lp-series-panel-title { font-family: var(--font-display); font-size: 24px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
+.lp-series-panel-meta { margin-top: 4px; font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-muted); }
+.lp-series-close { flex-shrink: 0; font: inherit; font-size: 13px; font-weight: 600; padding: 8px 14px; border-radius: var(--radius-pill); border: 1px solid var(--border-card); background: var(--bg-card); color: var(--ink-primary); cursor: pointer; }
+.lp-series-close:hover { background: var(--bg-subtle); border-color: var(--ink-muted); }
+.lp-series-panel-body:focus-visible { outline: 2px solid var(--lp-series-accent, var(--brand-brass)); outline-offset: -2px; }
+.lp-series-panel-body { overflow-y: auto; overscroll-behavior: contain; padding: 18px 24px 24px; display: flex; flex-direction: column; gap: 18px; }
+.lp-series-panel-body > p { font-size: 15px; line-height: 1.58; color: var(--ink-secondary); }
+.lp-series-topics { list-style: none; display: flex; flex-direction: column; gap: 16px; }
+.lp-series-topic-num { display: block; font-family: var(--font-mono); font-size: 10.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--brand-brass-ink); margin-bottom: 2px; }
+.lp-series-topic-title { font-family: var(--font-display); font-size: 16.5px; font-weight: 700; letter-spacing: -0.015em; line-height: 1.3; margin-bottom: 8px; }
+.lp-series-cards { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+/* The three cards of a topic follow the loop: Scripture (Cobalt), Commentator (Amber), Prayer (Emerald). */
+.lp-series-cards > li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; padding: 8px 12px; border-radius: 10px; background: var(--bg-subtle); border-left: 3px solid var(--t1-accent); font-size: 14px; line-height: 1.45; }
+.lp-series-cards > li:nth-child(3n + 2) { border-left-color: var(--t2-accent); }
+.lp-series-cards > li:nth-child(3n + 3) { border-left-color: var(--t3-accent); }
+.lp-series-card-ref { font-family: var(--font-mono); font-size: 11px; font-weight: 600; color: var(--ink-muted); white-space: nowrap; }
+
+.lp-faq-answer a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--border-strong); }
+.lp-faq-answer a:hover { color: var(--ink-primary); text-decoration-color: currentColor; }
+
+/* ---------- 8. Round 2 ---------- */
+/* The Round 2 preview sits inside the mailing-list card, below the form, as its bottom row. */
+.lp-round2-strip { background: var(--bg-subtle); border-top: 1px solid var(--border-card); padding: 24px 42px; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr); gap: 24px; align-items: center; box-shadow: var(--lp-shadow-flat); }
+.lp-round2-title { font-family: var(--font-display); font-size: 20px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; color: var(--ink-primary); margin-bottom: 6px; }
+.lp-round2-strip p { font-size: 14.5px; line-height: 1.54; color: var(--ink-secondary); }
+.lp-profile-pills { list-style: none; display: flex; flex-wrap: wrap; gap: 7px; justify-content: flex-end; }
+.lp-profile-pills li { background: var(--bg-feed); border: 1px solid var(--border-card); border-radius: var(--radius-pill); padding: 6px 12px; font-family: var(--font-mono); font-size: 10.5px; font-weight: 600; color: var(--ink-secondary); white-space: nowrap; }
+
+/* ---------- 9. Go Deeper ---------- */
+.lp-godeeper { padding: 48px 0; }
+.lp-godeeper-card { background: var(--bg-card); border: 1px solid var(--border-card); border-radius: 22px; overflow: hidden; box-shadow: var(--lp-shadow-hero); }
+/* The 3-color stripe: Cobalt, Amber, Emerald, one per card type. */
+.lp-godeeper-card::before { content: ""; display: block; height: 5px; background: linear-gradient(90deg, var(--t1-accent) 0%, var(--t2-accent) 50%, var(--t3-accent) 100%); }
+.lp-godeeper-grid { padding: 34px 42px; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 40px; align-items: center; }
+.lp-contact-line { margin-top: 16px; font-size: 15px; line-height: 1.55; color: var(--ink-secondary); }
+.lp-contact-line a { color: var(--ink-primary); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--border-strong); }
+.lp-form-box { background: var(--bg-subtle); border: 1px solid var(--border-card); border-radius: 16px; padding: 24px; min-width: 0; }
+.lp-form-box .drip-form { gap: 12px; }
+.lp-form-box .drip-input { background: var(--bg-card); height: 48px; font-size: 16px; }
+.lp-form-box .drip-submit { height: 48px; border-radius: var(--radius-pill); font-family: var(--font-display); font-size: 15px; }
+.lp-form-box .consent-text { font-size: 13.5px; line-height: 1.48; }
+.lp-field-label { display: block; font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: -4px; }
+.lp-form-micro { margin-top: 11px; font-size: 12.5px; line-height: 1.45; color: var(--ink-muted); text-align: center; }
+
+/* ---------- 9a. FAQ (native details, no script) ---------- */
+.lp-faq { padding: 48px 0 56px; }
+/* Question cards: three across, then two (a six-column grid: the first three span two, the last two span three).
+   Troy's direction, 2026-12-26: every card has the same complete 2px border in the brand bronze, and its
+   "Read the answer" line in the bronze of the section's eyebrow. With JavaScript the answer opens in #faqDialog. */
+.lp-faq-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
+.lp-faq-item { grid-column: span 2; --lp-faq-accent: var(--brand-brass-ink); background: var(--bg-card); border: 2px solid var(--brand-brass); border-radius: 14px; box-shadow: var(--lp-shadow-flat); transition: box-shadow 140ms ease, transform 140ms ease; }
+.lp-faq-item:nth-of-type(n + 4) { grid-column: span 3; }
+/* An /#origin link lands on the origin-story card below the sticky header. */
+.lp-faq-item { scroll-margin-top: var(--lp-header-h); }
+.lp-faq-item summary { list-style: none; cursor: pointer; min-height: 116px; padding: 18px 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; border-radius: 10px; }
+.lp-faq-item summary::-webkit-details-marker { display: none; }
+.lp-faq-item summary:focus-visible { outline: 2px solid var(--lp-faq-accent); outline-offset: 2px; }
+.lp-faq-q { font-family: var(--font-display); font-size: 17px; font-weight: 700; line-height: 1.3; color: var(--ink-primary); }
+.lp-faq-more { font-family: var(--font-mono); font-size: 10.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--lp-faq-accent); }
+.lp-faq-more::after { content: " \2192"; }
+.lp-faq-answer { padding: 0 20px 16px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.58; color: var(--ink-secondary); }
+.lp-faq-dialog { width: min(600px, calc(100vw - 32px)); }
+/* The answer dialog takes the cards' one bronze, whatever card opened it. */
+.lp-faq-dialog .lp-series-panel[data-accent] { --lp-series-accent: var(--brand-brass); }
+.lp-faq-dialog .lp-faq-answer { padding: 18px 24px 24px; font-size: 16px; gap: 12px; }
+
+/* ---------- Card hover (pointer devices only) ----------
+   The cards lift or tint under a hovering pointer. On a phone a tap sets :hover and it sticks after
+   the tap (a series card stays lifted behind its dialog), so these apply only where hover is real. */
+@media (hover: hover) {
+  .lp-series-card:hover { border-color: var(--lp-series-border); border-top-color: var(--lp-series-accent); box-shadow: 0 2px 4px rgba(20, 22, 26, 0.05), 0 12px 30px rgba(20, 22, 26, 0.08); }
+  .lp-faq-item:hover { box-shadow: var(--lp-shadow-card); transform: translateY(-1px); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .lp-series-card:hover { transform: translateY(-2px); }
+}
+
+/* ---------- Mobile "Start free" bar ----------
+   Sticky at the bottom inside .lp-sticky-scope (hero through Round 2), so it
+   settles above Go Deeper and never covers the form or the footer. Mobile only. */
+.lp-sticky-cta { display: none; }
+
+/* ---------- 10. Footer ---------- */
+/* Only the anchor verse, the contact email and the site name, then the translation notices (Troy, 2026-12-22).
+   White, so it alternates with the alabaster mailing-list band above it. */
+.lp-footer { background: var(--bg-card); border-top: 1px solid var(--border-card); padding: 32px 0 calc(32px + env(safe-area-inset-bottom)); }
+.lp-footer-bottom { display: flex; align-items: baseline; justify-content: space-between; gap: 12px 28px; flex-wrap: wrap; }
+.lp-anchor-verse { font-family: var(--font-serif); font-style: italic; font-size: 15px; line-height: 1.5; color: var(--ink-secondary); max-width: 740px; }
+.lp-anchor-ref { font-family: var(--font-mono); font-style: normal; font-size: 10.5px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--brand-brass-ink); margin-left: 6px; white-space: nowrap; }
+/* Copyright notices for the sample cards' translations (KJV needs none), on their own row. */
+.lp-translation-notices { flex-basis: 100%; }
+.lp-footer-meta { font-family: var(--font-mono); font-size: 11px; color: var(--ink-muted); overflow-wrap: anywhere; }
+.lp-footer-meta a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--border-strong); }
+.lp-footer-meta a:hover { color: var(--ink-primary); }
+
+/* ---------- Pricing page (/pricing) ----------
+   The one page with prices written in (Troy, 2026-12-22): two cards side by side on the
+   alabaster ground, stacked at 760px and below. The membership prices are struck through
+   while membership is free through January 2027. */
+/* A short page: the section takes the spare height so the white footer sits at the bottom. */
+.lp-pricing-page { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+.lp-pricing-page main { flex: 1 0 auto; }
+.lp-pricing { padding: 56px 0 64px; }
+.lp-pricing-head { max-width: 680px; margin: 0 auto 34px; text-align: center; }
+.lp-pricing-head .lp-sub { margin: 0 auto; }
+.lp-price-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; max-width: 880px; margin: 0 auto; align-items: stretch; }
+.lp-price-card { position: relative; display: flex; flex-direction: column; gap: 10px; background: var(--bg-card); border: 1px solid var(--border-card); border-top: 4px solid var(--t1-accent); border-radius: 18px; padding: 28px 28px 26px; box-shadow: var(--lp-shadow-card); }
+.lp-price-card-member { border-top-color: var(--t3-accent); box-shadow: var(--lp-shadow-hero); }
+.lp-price-name { font-family: var(--font-display); font-size: 21px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink-primary); }
+.lp-price-amount { display: flex; align-items: baseline; gap: 8px; margin-top: 4px; }
+.lp-price-figure { font-family: var(--font-display); font-size: 44px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; color: var(--ink-primary); }
+.lp-price-per { font-size: 16px; font-weight: 600; color: var(--ink-secondary); }
+.lp-price-struck { text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: var(--danger-ink); color: var(--ink-muted); }
+.lp-price-term { font-size: 15px; font-weight: 600; color: var(--ink-secondary); }
+.lp-price-copy { font-size: 15.5px; line-height: 1.55; color: var(--ink-secondary); }
+.lp-price-badge { align-self: flex-start; padding: 6px 12px; border-radius: var(--radius-pill); background: var(--t3-soft); border: 1px solid var(--t3-border); color: var(--t3-ink); font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.lp-price-cta { margin-top: auto; align-self: stretch; }
+.lp-price-card > .lp-price-copy { margin-bottom: 8px; }
+.lp-pricing-contact { text-align: center; margin-top: 28px; }
+
+/* ---------- Responsive ---------- */
+/* Below the one-line width the strip wraps: its actions sit left, under the text. */
+@media (max-width: 1180px) {
+  .lp .campaign-banner { padding-top: calc(8px + env(safe-area-inset-top)); padding-bottom: 6px; }
+  .lp .campaign-banner-actions { margin-left: 0; }
+}
+
+@media (max-width: 1024px) {
+  .lp-hero-grid,
+  .lp-how-grid,
+  .lp-round2-strip,
+  .lp-godeeper-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .lp-series-grid { grid-template-columns: minmax(0, 1fr); }
+  .lp-stage { max-width: 620px; width: 100%; justify-self: center; }
+  .lp-profile-pills { justify-content: flex-start; }
+}
+
+@media (max-width: 900px) {
+  .lp-nav-links { display: none; }
+}
+
+@media (max-width: 760px) {
+  .lp { --lp-header-h: 54px; }
+  .lp-pricing { padding: 32px 0 44px; }
+  .lp-pricing-head { margin-bottom: 24px; }
+  .lp-price-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .lp-price-card { padding: 22px 20px; }
+  .lp-price-figure { font-size: 38px; }
+  .lp-container { padding: 0 max(18px, env(safe-area-inset-right)) 0 max(18px, env(safe-area-inset-left)); }
+  .lp-nav-actions { gap: 10px; }
+  .lp-already-link.lp-already-nav { font-size: 12.5px; }
+  .lp-section { padding: 44px 0; }
+  .lp-nav { gap: 12px; }
+  .lp-brand-mark { width: 30px; height: 30px; }
+  .lp-brand-name { font-size: 15.5px; }
+  .lp-brand-sub { display: none; }
+  .lp .campaign-banner { padding-top: calc(10px + env(safe-area-inset-top)); padding-bottom: 6px; }
+  .lp-campaign-inner { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .lp .campaign-banner-heading { white-space: normal; }
+  .lp .campaign-banner-actions { margin: 4px 0 0; }
+
+  /* Tightened mobile above-the-fold hero */
+  .lp-hero { padding: 14px 0 22px; }
+  .lp-hero-grid { gap: 16px; }
+  .lp-hero-eyebrow { font-size: 16px; padding: 7px 14px; margin-bottom: 10px; }
+  .lp-hero-eyebrow-text { overflow: hidden; text-overflow: ellipsis; }
+  .lp-hero-title { font-size: 31px; line-height: 1.08; margin-bottom: 9px; }
+  .lp-hero-sub { font-size: 14.5px; line-height: 1.46; margin-bottom: 14px; }
+  .lp-hero-ctas { flex-direction: column; align-items: stretch; gap: 8px; margin-bottom: 12px; }
+  .lp-hero-ctas .lp-btn { width: 100%; }
+  .lp-hero-ctas .lp-btn-primary { padding: 13px 18px; font-size: 14.5px; }
+  .lp-hero-ctas .lp-btn-secondary { padding: 10px 16px; font-size: 13px; }
+
+  .lp-stage { padding: 10px; border-radius: 18px; }
+  /* Phones: the three tabs take the first row and Toggle / Still / 6s its own row below, right
+     aligned, so every target is at least 36px tall with 12px text and nothing collides at 320. */
+  .lp-stage-toolbar { flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+  .lp-switcher, .lp-mode-toggle { padding: 2px; }
+  .lp-switcher { flex: 1 1 100%; min-width: 0; justify-content: space-between; }
+  .lp-tab { flex: 1; justify-content: center; min-height: 36px; padding: 4px 2px; font-size: 12px; gap: 4px; }
+  .lp-mode-wrap { flex: 1 1 100%; justify-content: flex-end; gap: 8px; }
+  .lp-mode-btn { min-height: 36px; padding: 4px 14px; font-size: 12px; letter-spacing: 0.02em; }
+  .lp-mode-label { font-size: 12px; }
+  .lp-preview-card .type-badge, .lp-preview-card .ref-pill { font-size: 9px; padding: 3px 7px; }
+  .lp-preview-card .card-top-bar { flex-wrap: nowrap; }
+  .lp-scroll-click { display: none; }
+  .lp-scroll-tap { display: inline; }
+
+  .lp-testimonials { padding: 40px 0 44px; }
+  .lp-testimonials-bg { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); }
+  .lp-quotes { --lp-quote-gap: 14px; }
+  .lp-quotes-set { animation-duration: 75s; }
+  .lp-quotes-set .lp-quote { width: 280px; width: 72cqw; }
+  .lp-quote { padding: 20px 18px; }
+  .lp-quote-body { font-size: 16.5px; }
+
+  /* The stacked table makes the section several screens tall, so the mark leaves the height rule and
+     tucks into the top-right corner, smaller and lighter, as in Troy's reference. */
+  /* Phones: sections stack several screens tall, so the mark tucks into the section's top corner, smaller and lighter, still alternating. */
+  .lp-mark::after { top: -28px; height: auto; max-height: none; width: 220px; opacity: 0.12; }
+  .lp-mark-right::after { right: -14%; }
+  .lp-mark-left::after { left: -14%; }
+  .lp-minutes { --lp-px-min: 4px; }
+  .lp-minutes-lead { margin-bottom: 20px; }
+  .lp-minutes-chart { gap: 18px; }
+  .lp-minutes-row { grid-template-columns: 78px minmax(0, 1fr); gap: 12px; align-items: start; }
+  .lp-minutes-time { font-size: 19px; white-space: normal; }
+  .lp-minutes-when { font-size: 9.5px; }
+  .lp-minutes-track { flex-direction: column; align-items: flex-start; gap: 7px; padding-top: 2px; }
+  .lp-minutes-bar { height: 20px; border-radius: 4px; }
+  .lp-minutes-feed .lp-minutes-bar { height: 26px; border-radius: 4px 0 0 4px; }
+  .lp-minutes-text { font-size: 14px; }
+  .lp-series-panel-head { padding: 18px 18px 14px; }
+  .lp-series-panel-body { padding: 16px 18px 20px; }
+  .lp-series-panel-title { font-size: 21px; }
+  /* The bridge sections keep their desktop rhythm (the generic 44px above would override it). */
+  .lp-round2-strip { padding: 20px 18px; }
+  .lp-contact-line { font-size: 14.5px; }
+  .lp-godeeper { padding: 40px 0; }
+  .lp-godeeper-grid { padding: 26px 18px; }
+  .lp-form-box { padding: 18px 15px; }
+  .lp-faq { padding: 40px 0 44px; }
+  .lp-faq-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .lp-faq-item, .lp-faq-item:nth-of-type(n + 4) { grid-column: auto; }
+  .lp-faq-item summary { min-height: 0; padding: 14px 16px; gap: 8px; }
+  .lp-faq-q { font-size: 15.5px; }
+  .lp-faq-answer { padding: 0 16px 14px; font-size: 14.5px; }
+  .lp-faq-dialog .lp-faq-answer { padding: 16px 18px 20px; font-size: 15px; }
+
+  .lp-hero-note { margin: -2px 0 0; font-size: 15px; text-align: center; }
+  .lp-sticky-cta {
+    display: block;
+    position: sticky;
+    bottom: 0;
+    z-index: 30;
+    background: var(--bg-card);
+    border-top: 1px solid var(--border-card);
+    padding: 10px 18px calc(10px + env(safe-area-inset-bottom));
+  }
+  .lp-sticky-cta-btn { width: 100%; }
+}
+
+/* Below 384px the tab names keep the row by dropping their colour dots, and the mode row drops
+   its "Toggle" caption (the group keeps its aria-label). */
+@media (max-width: 383px) {
+  .lp-tab-dot { display: none; }
+  .lp-tab { gap: 0; }
+  .lp-mode-label { display: none; }
+  /* The type badge and the ref pill no longer fit side by side: the pill wraps under the badge. */
+  .lp-preview-card .card-top-bar { flex-wrap: wrap; row-gap: 6px; }
+}
+
+/* Phones: the header holds the mark and name, "Sign in" and the button on one row. */
+@media (max-width: 430px) {
+  .lp-brand, .lp-brand-name { white-space: nowrap; flex-shrink: 0; }
+  .lp-nav-actions .lp-btn-sm { padding: 8px 11px; font-size: 12px; }
+  .lp-nav, .lp-nav-actions { gap: 9px; }
+}
+
+@media (max-width: 360px) {
+  .lp-brand-name { font-size: 14px; }
+}
+
+/* Below 360px the campaign hook wraps at 14px instead of cutting off with an ellipsis. */
+@media (max-width: 359px) {
+  .lp-hero-eyebrow { font-size: 14px; white-space: normal; }
+}
+
+/* The narrowest phones keep the mark and drop the name so "Sign in" still fits. */
+@media (max-width: 339px) {
+  .lp-brand-text { display: none; }
+}
+
+/* Voice of Repentance strip above the header, on the pages served from voiceofrepentance.com. */
+.vor-strip { background: #2c2c2c; font-size: 13px; line-height: 1.4; }
+.vor-strip .lp-container { display: flex; align-items: center; min-height: 38px; }
+.vor-strip a { color: #f5f0e8; text-decoration: none; padding: 8px 0; }
+.vor-strip a:hover, .vor-strip a:focus-visible { text-decoration: underline; }

@@ -165,7 +165,7 @@ about themselves, not as a topic.
 any `finalTurn`. The build fails on a mismatch, on purpose.
 
 **4. Add it to `WALK_OPTIONS`** in `src/lib/paths.ts` so it appears in the signup
-selector, and make sure the value matches the Beehiiv `path` custom field.
+selector, and make sure the value matches the path `id`: the welcome email in the `crm` repo links to it.
 
 **5. Cover image.** Full-bleed art at 1400px wide, quality 82, real JPEG. Verify
 the format rather than trusting the extension:

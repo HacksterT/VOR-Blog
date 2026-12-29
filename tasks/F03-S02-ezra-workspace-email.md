@@ -8,6 +8,9 @@ priority: should-have
 
 # F03-S02: Migrate Ezra email to Google Workspace at voiceofrepentance.com
 
+> **Note, 2026-12-29.** Beehiiv was dropped. Email runs on Resend from the `crm` repo: one free
+> Sunday letter, Go Deeper (`crm/docs/tech-guide.md` 4c). Where this file says Beehiiv, that wins.
+
 **Feature:** F03 — Parking Lot
 **Captured from:** retiring `tasks/roadmap-site-improvements.md` (was item 4.2.1)
 **Priority:** Should-Have

@@ -65,6 +65,7 @@ Posts tagged `music` are systematically excluded from blog listings and shown on
 - `/story` — Chapter listing ordered by `chapter` number
 - `/story/[slug]` — Individual story chapter
 - `/provisions` — Free and purchased resources, from two lists at the top of the page file
+- `/jotandtittle`, `/jotandtittle/pricing` — Jot & Tittle landing and pricing pages, standalone (own CSS/JS in `public/jotandtittle/`); the app itself is jottittle.app
 - `/about`, `/selah` — Static pages
 
 ### Utilities

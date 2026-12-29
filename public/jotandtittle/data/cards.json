@@ -1,0 +1,150 @@
+{
+ "cards": [
+  {
+   "id": "tt-01",
+   "track": "wisdom-of-solomon",
+   "theme": "taming-the-tongue",
+   "card_type": "scripture_application",
+   "scripture_ref": "Proverbs 10:19",
+   "media_style": "editorial-cartoon",
+   "audio_mood": "light-ambient",
+   "tags": [
+    "type:scripture-application",
+    "track:wisdom-of-solomon",
+    "theme:taming-the-tongue",
+    "book:proverbs",
+    "outcome:becoming-wise",
+    "outcome:fewer-words",
+    "crossover:leadership"
+   ],
+   "themeId": "taming-the-tongue",
+   "order": 1,
+   "cardType": "scripture_application",
+   "cardTypeLabel": "Scripture + Application",
+   "reference": "Proverbs 10:19",
+   "referenceShort": "PROV 10:19",
+   "translation": "KJV",
+   "verseText": "In the multitude of words there wanteth not sin: but he that refraineth his lips is wise.",
+   "headline": "Why talking more almost always makes it worse",
+   "media": {
+    "still": "https://jottittle.app/media/wisdom-of-solomon/taming-the-tongue/tt-01/still-9742d12aafb7.webp",
+    "video": "https://jottittle.app/media/wisdom-of-solomon/taming-the-tongue/tt-01/loop-a34f3ff7d3d3.mp4",
+    "poster": "https://jottittle.app/media/wisdom-of-solomon/taming-the-tongue/tt-01/still-9742d12aafb7.webp",
+    "alt": "Editorial cartoon of an angry man spewing a burst of jagged red letters across a table while a calm man listens, his speech bubble reading: Let me listen first.",
+    "focalPoint": "50% 50%",
+    "durationSec": 6,
+    "hasAudio": true
+   },
+   "body": [
+    "Most of us do not sin with our first sentence. We sin with the fourth, fifth, and sixth, when we keep explaining to protect our image, fill an awkward pause, or win a room that already stopped listening.",
+    "Solomon does not call restraint timid. He calls it wisdom. Stopping while your pulse is up is rarer than eloquence: it is self-government."
+   ],
+   "nextHook": {
+    "nextCardType": "commentator_pearl",
+    "label": "Next · Commentator + Pearl",
+    "prompt": "The hidden pride of answering too fast",
+    "targetCardId": "tt-02"
+   },
+   "access": "free"
+  },
+  {
+   "id": "tt-02",
+   "track": "wisdom-of-solomon",
+   "theme": "taming-the-tongue",
+   "card_type": "commentator_pearl",
+   "scripture_ref": "Proverbs 18:13",
+   "media_style": "cinematic",
+   "audio_mood": "light-ambient",
+   "tags": [
+    "type:commentator-pearl",
+    "track:wisdom-of-solomon",
+    "theme:taming-the-tongue",
+    "book:proverbs",
+    "outcome:listening-first",
+    "crossover:leadership",
+    "author:charles-bridges",
+    "struggle:pride"
+   ],
+   "themeId": "taming-the-tongue",
+   "order": 2,
+   "cardType": "commentator_pearl",
+   "cardTypeLabel": "Commentator + Pearl",
+   "commentator": {
+    "initials": "CB",
+    "name": "Charles Bridges",
+    "year": "1846",
+    "work": "Exposition of the Book of Proverbs"
+   },
+   "reference": "Proverbs 18:13",
+   "referenceShort": "PROV 18:13",
+   "translation": "KJV",
+   "verseText": "He that answereth a matter before he heareth it, it is folly and shame unto him.",
+   "headline": "The hidden pride of answering too fast",
+   "quote": "The eager disputant prides himself on his acute judgment. He interrupts his opponent, and confutes arguments, or contradicts statements, before he has fairly heard them. This impatient spirit tells little for candor or humility, and only stamps a man's character with folly and shame.",
+   "pearl": "Interrupting feels like sharpness from the inside, but it is usually just pride in your own verdict before you have the facts.",
+   "media": {
+    "still": "https://jottittle.app/media/wisdom-of-solomon/taming-the-tongue/tt-02/still-fd08851d142d.webp",
+    "video": "https://jottittle.app/media/wisdom-of-solomon/taming-the-tongue/tt-02/loop-dfc6486030c5.mp4",
+    "poster": "https://jottittle.app/media/wisdom-of-solomon/taming-the-tongue/tt-02/still-fd08851d142d.webp",
+    "alt": "Cinematic still of two men face to face in a book-lined study, one leaning in to cut the other off mid-sentence",
+    "focalPoint": "50% 50%",
+    "durationSec": 6,
+    "hasAudio": true
+   },
+   "nextHook": {
+    "nextCardType": "prayer_next_step",
+    "label": "Next · Prayer + Next Step",
+    "prompt": "Dying to the need to strike back",
+    "targetCardId": "tt-03"
+   },
+   "access": "free"
+  },
+  {
+   "id": "tt-03",
+   "track": "wisdom-of-solomon",
+   "theme": "taming-the-tongue",
+   "card_type": "prayer_next_step",
+   "scripture_ref": "Proverbs 15:1",
+   "media_style": "cinematic",
+   "audio_mood": "calm-ambient",
+   "tags": [
+    "type:prayer-next-step",
+    "track:wisdom-of-solomon",
+    "theme:taming-the-tongue",
+    "book:proverbs",
+    "outcome:soft-answer",
+    "outcome:self-control",
+    "crossover:relationships",
+    "struggle:anger"
+   ],
+   "themeId": "taming-the-tongue",
+   "order": 3,
+   "cardType": "prayer_next_step",
+   "cardTypeLabel": "Prayer + Next Step",
+   "reference": "Proverbs 15:1",
+   "referenceShort": "PROV 15:1",
+   "translation": "KJV",
+   "verseText": "A soft answer turneth away wrath: but grievous words stir up anger.",
+   "headline": "Dying to the need to strike back",
+   "prayerLabel": "Pray This Before You Reply",
+   "prayer": "Lord, You see how fast my pride rises when someone speaks sharply to me. Put to death my appetite for the clever comeback. Give me a calm voice that tells the truth without trying to draw blood, and guard my tongue until my heart is quiet. Amen.",
+   "nextStep": "Try this today: Pause three full seconds before replying to the next frustrating message or comment.",
+   "media": {
+    "still": "https://jottittle.app/media/wisdom-of-solomon/taming-the-tongue/tt-03/still-6e34fe0fd994.webp",
+    "video": "https://jottittle.app/media/wisdom-of-solomon/taming-the-tongue/tt-03/loop-1bbaaa5914a1.mp4",
+    "poster": "https://jottittle.app/media/wisdom-of-solomon/taming-the-tongue/tt-03/still-6e34fe0fd994.webp",
+    "alt": "Cinematic still of a teenage son shouting in a bright kitchen doorway while his mother turns toward him calmly, coffee mug in hand",
+    "focalPoint": "50% 50%",
+    "durationSec": 6,
+    "hasAudio": true
+   },
+   "nextHook": {
+    "nextCardType": "go_deeper",
+    "label": "End of Sample · Go Deeper",
+    "prompt": "Get one quiet Sunday study on Taming the Tongue",
+    "targetCardId": "go-deeper"
+   },
+   "access": "free"
+  }
+ ]
+}
