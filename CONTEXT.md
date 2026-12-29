@@ -1,6 +1,6 @@
 ---
 project: vor-blog
-updated: 2026-12-03
+updated: 2026-12-29
 description: "Voice of Repentance — Troy Sybert's ministry site, a trail homepage, one Read page of free readings, songs, and paid provisions. Astro + Tailwind on Cloudflare Pages."
 path: /Users/hackstert/Projects/web-sites/VOR-blog/CONTEXT.md
 ---
@@ -9,7 +9,7 @@ path: /Users/hackstert/Projects/web-sites/VOR-blog/CONTEXT.md
 
 Voice of Repentance (VOR) is Troy Sybert's personal ministry site at `www.voiceofrepentance.com`. Free readings live on one page, `/read`; songs on `/music`; paid resources on `/provisions`. The August 2026 "paths" (named four-week walks) were removed on 2026-12-29 because they confused readers; their intro essays are in git history (`src/content/paths/`, before that date).
 
-The site also hosts a "My Story" autobiographical section, a Selah landing page for the Christian-trained AI assistant in private pilot, an "AI in Ministry" hub, an "Am I Saved?" survey lead magnet, music releases, and the book page. There is deliberately **no archive page** — content without a path is not reachable by browsing, which is a forcing function on content strategy, not an oversight.
+The site also hosts a "My Story" autobiographical section, a Selah landing page for the Christian-trained AI assistant in private pilot, an "AI in Ministry" hub, an "Am I Saved?" survey lead magnet, music releases, and the book page. Every published reading is listed on `/read`.
 
 ## Architecture
 
@@ -23,7 +23,7 @@ The site also hosts a "My Story" autobiographical section, a Selah landing page 
 - **Layouts:** `BaseLayout.astro` (HTML shell, OG/Twitter meta, canonical, RSS autodiscovery); `PostLayout.astro` (post body, back link to its list, "Next" link below)
 - **Components:** `JotPromo.astro`, `WalkForm.astro`, `Header.astro`, `Footer.astro`, plus the pre-redesign `PostCard.astro`, `SectionHeading.astro`, `Hero.astro`, `YouTubeEmbed.astro`
 - **Pages & routing:**
-  - `/provisions` — free and purchased resources
+  - `/provisions` — paid resources only: Jot & Tittle and the book
   - `/` — trail hero (doubles as the main menu), featured reading and song (`src/data/featured.ts`), Jot & Tittle panel, the letter, Troy
   - `/read` — every free reading, newest first
   - `/walk` — Go Deeper signup: first name and email
