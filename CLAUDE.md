@@ -50,7 +50,9 @@ Posts tagged `music` are systematically excluded from blog listings and shown on
 
 **`src/components/PostCard.astro`** — Card component. Props: `title`, `date`, `description`, `slug`, `tags?`, `coverImage?`, `isNew?`, `readingMinutes?`. Has a `data-tags` attribute used by client-side tag filtering JS.
 
-**`src/components/Header.astro`** — Sticky nav with mobile hamburger menu.
+**`src/components/TrailHero.astro`** — Homepage hero and main menu in one: a painted trail with five clickable signposts. The homepage passes `hideHeader` to `BaseLayout`, so it has no header bar.
+
+**`src/components/Header.astro`** — Sticky nav with mobile hamburger menu, on every page except the homepage. Header and hero both read `src/data/trail.ts`; change destinations there.
 
 ### Pages & Routing
 
@@ -62,6 +64,7 @@ Posts tagged `music` are systematically excluded from blog listings and shown on
 - `/listen/[slug]` — Dedicated listen pages for individual music releases; these import components directly (not generated from the content collection)
 - `/story` — Chapter listing ordered by `chapter` number
 - `/story/[slug]` — Individual story chapter
+- `/provisions` — Free and purchased resources, from two lists at the top of the page file
 - `/about`, `/selah` — Static pages
 
 ### Utilities

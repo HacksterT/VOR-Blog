@@ -1,0 +1,88 @@
+---
+import Img from '../components/Img.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+// Add a resource by adding an entry. An empty list hides its section.
+interface Resource {
+  title: string;
+  kind: string;
+  body: string;
+  href: string;
+  cta: string;
+  image?: string;
+}
+
+const free: Resource[] = [
+  {
+    title: 'Am I Saved?',
+    kind: 'Assessment',
+    body: 'Eight honest questions and a clear-eyed assessment. About five minutes.',
+    href: '/am-i-saved',
+    cta: 'Begin',
+    image: '/images/site/path03-lamp.jpg',
+  },
+  {
+    title: 'The paths',
+    kind: 'Readings',
+    body: 'Four walks through the things that actually wear a believer down. Pick the one that sounds like you.',
+    href: '/paths',
+    cta: 'Choose a path',
+    image: '/images/site/path01-cage.jpg',
+  },
+];
+
+const purchase: Resource[] = [
+  {
+    title: 'Journey2Health: The Battle Within',
+    kind: 'Book',
+    body: 'Galatians 5 read by a physician: the works of the flesh, the fruit of the Spirit, and what each one does in the body.',
+    href: '/book',
+    cta: 'About the book',
+    image: '/images/book/Cover4.jpg',
+  },
+];
+
+const sections = [
+  { kicker: 'Free', heading: 'Take what you need', items: free },
+  { kicker: 'For purchase', heading: 'For the longer road', items: purchase },
+].filter((s) => s.items.length > 0);
+---
+
+<BaseLayout
+  title="Provisions"
+  description="Free and purchased resources for spiritual growth from Voice of Repentance."
+>
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20">
+    <span class="kicker">Provisions</span>
+    <h1 class="mt-4 text-4xl sm:text-5xl font-heading font-semibold leading-tight sm:leading-none text-vor-charcoal">
+      Something for the road
+    </h1>
+    <p class="mt-5 text-lg sm:text-xl leading-relaxed sm:leading-7 text-vor-charcoal-light measure" style="text-wrap:pretty">
+      Resources for spiritual growth. Some are free and some are for purchase, and each one is marked.
+    </p>
+
+    {sections.map((s) => (
+      <div class="hairline mt-14 pt-12">
+        <span class="kicker">{s.kicker}</span>
+        <h2 class="mt-3 text-3xl font-heading font-semibold text-vor-charcoal">{s.heading}</h2>
+        <div class="mt-10 flex flex-col gap-12">
+          {s.items.map((r) => (
+            <article class="grid gap-6 sm:grid-cols-[minmax(0,13rem)_1fr] items-start">
+              {r.image && (
+                <a href={r.href} class="plate no-underline" tabindex="-1" aria-hidden="true">
+                  <Img sizes="(min-width: 640px) 190px, calc(100vw - 50px)" src={r.image} alt="" loading="lazy" />
+                </a>
+              )}
+              <div class="flex flex-col gap-3">
+                <span class="kicker kicker-muted">{r.kind}</span>
+                <h3 class="text-2xl font-heading font-semibold leading-tight text-vor-charcoal">{r.title}</h3>
+                <p class="text-lg leading-relaxed text-vor-charcoal-light measure" style="text-wrap:pretty">{r.body}</p>
+                <a href={r.href} class="btn-line self-start mt-2">{r.cta}</a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    ))}
+  </section>
+</BaseLayout>

@@ -1,0 +1,302 @@
+---
+// Homepage hero and main menu in one: the narrow road, with a signpost per destination.
+// Edit destinations in src/data/trail.ts. Every sign is a plain server-rendered link, so
+// the menu works without JavaScript; the script only adds footprints and lanterns.
+import Img from './Img.astro';
+import { TRAIL_STOPS } from '../data/trail';
+
+const last = TRAIL_STOPS.length - 1;
+const TRAIL = 'M370 1050 L393 1041 L417 1034 L442 1028 L468 1022 L495 1016 L521 1010 L547 1004 L573 996 L599 989 L625 981 L651 973 L677 965 L702 956 L727 946 L750 935 L772 923 L793 909 L812 894 L832 879 L851 864 L870 849 L890 836 L910 824 L931 813 L952 802 L973 791 L995 782 L1016 774 L1038 768 L1060 765 L1082 764 L1105 765 L1129 768 L1152 773 L1175 779 L1198 787 L1220 795 L1240 805 L1259 817 L1278 831 L1296 846 L1313 861 L1331 877 L1350 892 L1370 905 L1391 918 L1413 931 L1435 945 L1458 957 L1481 968 L1504 977 L1528 983 L1552 986 L1578 986 L1604 983 L1630 978 L1657 972 L1682 964 L1707 955 L1730 945 L1752 934 L1772 921 L1792 906 L1811 890 L1829 874 L1846 858 L1862 842 L1877 828 L1891 813 L1903 799 L1914 784 L1925 770 L1936 756 L1947 742 L1960 730 L1974 718 L1988 707 L2003 697 L2018 687 L2033 677 L2048 668 L2063 659 L2077 651 L2092 643 L2108 635 L2123 628 L2138 621 L2152 614 L2164 607 L2175 600 L2184 593 L2192 586 L2199 578 L2204 571 L2209 564 L2212 557 L2214 551 L2215 545 L2214 540 L2212 534 L2209 529 L2204 524 L2199 520 L2195 516 L2190 512 L2185 508 L2179 505 L2173 502 L2167 499 L2165 498';
+---
+
+<section class="trail">
+  <div class="scene">
+    <Img
+      src="/images/site/two-roads-hero.jpg"
+      sizes="100vw"
+      fetchpriority="high"
+      alt="Two roads part in a snowy wood at dusk. The wide one bends away into the brush; the narrow one climbs toward the setting sun."
+    />
+    <svg viewBox="0 0 2400 1200" aria-hidden="true">
+      <path data-trail fill="none" d={TRAIL}></path>
+      <g data-steps></g>
+    </svg>
+  </div>
+
+  <div class="title">
+    <p class="kicker">Voice of Repentance</p>
+    <h1>Repentance is a direction.</h1>
+  </div>
+
+  <nav aria-label="Main">
+    {TRAIL_STOPS.map((s, i) => (
+      <a class="stop" href={s.href} data-t={s.t} style={`--x:${s.x};--y:${s.y};--size:${s.size}`}>
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <defs>
+            <radialGradient id={`lantern-${i}`}>
+              <stop offset="0" stop-color="#ffe08a" stop-opacity=".95" />
+              <stop offset=".4" stop-color="#ffb84d" stop-opacity=".45" />
+              <stop offset="1" stop-color="#ffb84d" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <path d="M98 193 L20 212 L30 216 L108 196Z" fill="#46539a" opacity=".5" />
+          <path d="M92 18 L108 16 L109 195 L91 195Z" fill="#5d4a72" />
+          <path d="M102 17 L108 16 L109 195 L103 195Z" fill="#f4b06c" />
+          <path d="M89 20 Q100 6 111 18 Q100 23 89 20Z" fill="#fdf8f0" />
+          <path
+            d={i === last ? 'M12 44 L188 40 L190 92 L10 95Z' : 'M8 45 L166 41 L196 67 L168 93 L10 95Z'}
+            fill="#6d4a4f" stroke="#33274a" stroke-width="2.5" stroke-linejoin="round"
+          />
+          <path d="M16 57 Q80 52 160 55 M14 84 Q70 88 162 83 M120 48 Q150 50 172 60" stroke="#93656a" stroke-width="2" fill="none" />
+          <path
+            d={i === last
+              ? 'M9 46 Q20 30 50 36 T110 32 T165 33 Q188 30 191 42 Q150 47 100 46 T9 46Z'
+              : 'M5 47 Q16 31 48 37 T105 33 T150 33 Q166 31 172 44 Q130 47 90 47 T5 47Z'}
+            fill="#fdf8f0"
+          />
+          <text x={i === last ? 100 : 91} y="79">{s.label}</text>
+          <circle class="glow" cx="42" cy="129" r="62" fill={`url(#lantern-${i})`} />
+          <path d="M42 94 V108 M33 114 Q42 100 51 114" stroke="#33274a" stroke-width="2.5" fill="none" />
+          <rect class="pane" x="33" y="116" width="18" height="24" />
+          <path d="M30 113 H54 V118 H30Z M31 139 H53 V145 H31Z M41 118 H43 V139 H41Z" fill="#33274a" />
+          <path d="M74 197 Q86 184 100 188 Q116 183 128 197 Q100 203 74 197Z" fill="#eef0f7" />
+        </svg>
+        <span class="sr-only">{s.label}: </span>
+        <span class="note">{s.note}</span>
+      </a>
+    ))}
+  </nav>
+</section>
+
+<style>
+  .trail {
+    position: relative;
+    container-type: inline-size;
+    overflow: hidden;
+    background: #dfe4f1;
+    border-bottom: 1px solid #e8e0d0;
+  }
+  .scene {
+    position: relative;
+    aspect-ratio: 2 / 1;
+  }
+  .scene > :global(img),
+  .scene > svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .title {
+    position: absolute;
+    left: 18%;
+    top: 2.2cqw;
+  }
+  .title .kicker {
+    color: #ffe0a8;
+    font-size: max(0.6875rem, 0.85cqw);
+  }
+  .title h1 {
+    margin-top: 0.5cqw;
+    color: #fff;
+    font-size: 3.3cqw;
+    line-height: 1.05;
+    text-shadow: 0 1px 14px rgb(29 39 71 / 0.55);
+  }
+
+  nav {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .stop {
+    position: absolute;
+    left: calc(var(--x) * 1%);
+    top: calc(var(--y) * 1%);
+    width: calc(var(--size) * 11cqw);
+    transform: translate(-50%, -97%);
+    pointer-events: auto;
+    text-decoration: none;
+  }
+  .stop svg {
+    display: block;
+    width: 100%;
+    overflow: visible;
+    transform-origin: 50% 97%;
+    transition: transform 250ms ease;
+  }
+  .stop:hover svg,
+  .stop:focus-visible svg {
+    transform: scale(1.07);
+  }
+  .stop:focus-visible {
+    outline: 3px solid #1d2747;
+    outline-offset: 4px;
+  }
+  .stop text {
+    font: 700 27px 'Source Serif 4', Georgia, serif;
+    fill: #fff3da;
+    text-anchor: middle;
+  }
+  .glow {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 500ms ease;
+  }
+  .pane {
+    fill: #51476b;
+    transition: fill 500ms ease;
+  }
+  .lit .glow {
+    opacity: 1;
+  }
+  .lit .pane {
+    fill: #ffd873;
+  }
+  .note {
+    position: absolute;
+    bottom: 90%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: 15rem;
+    padding: 0.4rem 0.7rem;
+    background: #1d2747;
+    color: #fff6e4;
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-size: 0.875rem;
+    line-height: 1.35;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 200ms ease;
+  }
+  .stop:hover .note,
+  .stop:focus-visible .note {
+    opacity: 1;
+  }
+  .stop:hover,
+  .stop:focus-visible {
+    z-index: 1;
+  }
+  [data-steps] :global(path) {
+    fill: #4b3a62;
+    opacity: 0;
+    transition: opacity 250ms ease;
+  }
+  [data-steps] :global(path.on) {
+    opacity: 0.8;
+  }
+
+  /* Phones and small tablets: the scene is too short to tap, so the signs stand below it. */
+  @media (max-width: 900px) {
+    .title {
+      position: static;
+      padding: 1.75rem 1rem 0;
+      text-align: center;
+    }
+    .title .kicker {
+      color: #5d4a72;
+    }
+    .title h1 {
+      margin-top: 0.5rem;
+      color: #33274a;
+      font-size: clamp(1.75rem, 7.5cqw, 2.75rem);
+      text-shadow: none;
+    }
+    nav {
+      position: static;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.5rem 1.25rem;
+      padding: 1.5rem 0.75rem 2.25rem;
+    }
+    .stop {
+      position: relative;
+      left: auto;
+      top: auto;
+      width: 9.25rem;
+      transform: none;
+    }
+    .note {
+      position: static;
+      display: block;
+      width: auto;
+      transform: none;
+      padding: 0.4rem 0 0;
+      background: none;
+      color: #33274a;
+      text-align: center;
+      opacity: 1;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .trail *,
+    [data-steps] :global(path) {
+      transition: none !important;
+    }
+  }
+</style>
+
+<script>
+  const trail = document.querySelector<SVGPathElement>('[data-trail]');
+  const group = document.querySelector<SVGGElement>('[data-steps]');
+  const stops = Array.from(document.querySelectorAll<HTMLAnchorElement>('.stop'));
+  const steps: [number, SVGPathElement][] = [];
+
+  // Lay footprints along the trail, smaller as the road climbs away.
+  if (trail && group) {
+    const len = trail.getTotalLength();
+    for (let d = 30, i = 0; d < len * 0.95; i++) {
+      const p = trail.getPointAtLength(d);
+      const q = trail.getPointAtLength(d + 3);
+      const z = Math.max(0.35, (p.y - 380) / 560);
+      const side = (i % 2 ? 1 : -1) * 9 * z;
+      const a = Math.atan2(q.y - p.y, q.x - p.x);
+      const el = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      el.setAttribute('d', 'M-10 0 Q-10 -4 -6 -4 L-3 -3.5 Q4 -7 10 -4 Q13 0 10 4 Q4 6 -3 3.5 L-6 4 Q-10 4 -10 0Z');
+      el.setAttribute(
+        'transform',
+        `translate(${p.x - Math.sin(a) * side} ${p.y + Math.cos(a) * side * 0.7}) rotate(${(a * 180) / Math.PI}) scale(${z * 1.15})`,
+      );
+      group.append(el);
+      steps.push([d / len, el]);
+      d += 27 * z + 4;
+    }
+  }
+
+  // Signs already visited keep their lantern lit, in this browser only.
+  const KEY = 'vor-trail-visited';
+  let seen: string[] = [];
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY) ?? '[]');
+    if (Array.isArray(saved)) seen = saved;
+  } catch {}
+
+  const hrefOf = (a: HTMLAnchorElement) => a.getAttribute('href') ?? '';
+  function walk(t: number) {
+    for (const [d, el] of steps) {
+      el.style.transitionDelay = d <= t ? `${d * 900}ms` : '0ms';
+      el.classList.toggle('on', d <= t);
+    }
+    for (const a of stops) a.classList.toggle('lit', Number(a.dataset.t) <= t || seen.includes(hrefOf(a)));
+  }
+
+  for (const a of stops) {
+    const go = () => walk(Number(a.dataset.t));
+    const rest = () => walk(0);
+    a.addEventListener('mouseenter', go);
+    a.addEventListener('focus', go);
+    a.addEventListener('mouseleave', rest);
+    a.addEventListener('blur', rest);
+    a.addEventListener('click', () => {
+      if (!seen.includes(hrefOf(a))) seen.push(hrefOf(a));
+      try {
+        localStorage.setItem(KEY, JSON.stringify(seen));
+      } catch {}
+    });
+  }
+  walk(0);
+</script>

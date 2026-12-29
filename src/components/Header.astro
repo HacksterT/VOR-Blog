@@ -1,15 +1,7 @@
 ---
-const pathname = Astro.url.pathname;
+import { TRAIL_STOPS as navLinks } from '../data/trail';
 
-const navLinks: { href: string; label: string; alsoActive?: string[] }[] = [
-  { href: '/start-here', label: 'Start Here' },
-  { href: '/this-week', label: 'This Week' },
-  { href: '/paths', label: 'Paths' },
-  { href: '/special-series', label: 'Special Series', alsoActive: ['/ai-ministry'] },
-  { href: '/music', label: 'Music' },
-  { href: '/book', label: 'The Book' },
-  { href: '/about', label: 'About Us' },
-];
+const pathname = Astro.url.pathname;
 
 function isActive(href: string, alsoActive: string[] = []): boolean {
   if (href === '/') return pathname === '/';
