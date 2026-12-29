@@ -18,6 +18,6 @@ Mark 9:24 (KJV)
 
 If the honest answer turns out to be no, that is not the disaster you think it is. It is God leading you one step further into His grace.
 
-**Today:** Say the question to God out loud, in one sentence: "My righteousness is not sufficient, I need you."
+**Today:** Say the question to God out loud, in one sentence: "My righteousness is not sufficient, will You help?"
 
 Go further: [Am I Saved? Eight honest questions](/am-i-saved), 5 minutes.
