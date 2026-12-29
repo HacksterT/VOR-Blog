@@ -1,7 +1,6 @@
 ---
 import Img from '../components/Img.astro';
 import BaseLayout from './BaseLayout.astro';
-import type { PathNav } from '../lib/paths';
 
 interface Props {
   title: string;
@@ -11,16 +10,21 @@ interface Props {
   tags?: string[];
   coverImage?: string;
   readingMinutes?: number;
-  /** Where this turn sits in its path. Absent only for posts no path has claimed yet. */
-  pathNav?: PathNav;
+  /** The list this post belongs to: readings or songs. */
+  back: { href: string; label: string };
+  /** The next post in that list. Absent on the last one. */
+  next?: { href: string; title: string };
+  /** "Part 1 of 3" for a post in a series. */
+  part?: string;
 }
 
-const { title, date, description, subtitle, tags = [], coverImage, readingMinutes, pathNav } = Astro.props;
+const { title, date, description, subtitle, tags = [], coverImage, readingMinutes, back, next, part } = Astro.props;
 
 const formattedDate = date.toLocaleDateString('en-US', {
   year: 'numeric',
   month: 'long',
   day: 'numeric',
+  timeZone: 'UTC',
 });
 ---
 
@@ -34,21 +38,12 @@ const formattedDate = date.toLocaleDateString('en-US', {
   </Fragment>
 
   <article class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
-    <!-- Back to the path, not to an archive -->
-    {pathNav ? (
-      <a href={pathNav.href} class="kicker kicker-muted no-underline hover:text-vor-gold-dark">
-        &larr; Path {pathNav.number} · {pathNav.title}
-      </a>
-    ) : (
-      <a href="/paths" class="kicker kicker-muted no-underline hover:text-vor-gold-dark">
-        &larr; All paths
-      </a>
-    )}
+    <a href={back.href} class="text-sm font-heading text-vor-charcoal-light no-underline hover:text-vor-gold-dark">
+      &larr; {back.label}
+    </a>
 
     <header class="mt-8 mb-10">
-      {pathNav && (
-        <p class="kicker">Path {pathNav.number} · Week {pathNav.week} of {pathNav.total}</p>
-      )}
+      {part && <p class="kicker">{part}</p>}
       <h1 class="mt-4 text-3xl sm:text-4xl md:text-5xl font-heading font-semibold text-vor-charcoal leading-tight sm:leading-10 md:leading-none">
         {title}
       </h1>
@@ -80,43 +75,17 @@ const formattedDate = date.toLocaleDateString('en-US', {
       <slot />
     </div>
 
-    <!-- Next turn in the path -->
-    {pathNav && (
-      <nav class="hairline mt-16 pt-10" aria-label={'Path ' + pathNav.number + ' navigation'}>
-        {pathNav.next ? (
-          <a href={pathNav.next.href} class="group block no-underline">
-            <span class="kicker">Next turn &mdash; week {pathNav.next.week} of {pathNav.total}</span>
-            <span class="mt-3 block text-2xl sm:text-3xl font-heading font-semibold leading-tight sm:leading-9 text-vor-charcoal group-hover:text-vor-gold-dark transition-colors">
-              {pathNav.next.title}
-            </span>
-          </a>
-        ) : (
-          <div>
-            <span class="kicker">That is the end of Path {pathNav.number}</span>
-            <p class="mt-3 text-lg leading-relaxed text-vor-charcoal-light measure" style="text-wrap:pretty">
-              Walking it once does not finish it. Sit with the whole path for a week
-              before you go looking for the next thing.
-            </p>
-            <div class="mt-7 flex flex-wrap gap-4">
-              <a href={pathNav.href} class="btn-quiet">Back to Path {pathNav.number}</a>
-              <a href="/paths" class="btn-line">Choose another path</a>
-            </div>
-          </div>
-        )}
-
-        {pathNav.alsoIn.length > 0 && (
-          <p class="mt-10 text-sm text-vor-muted">
-            This turn also does work in{' '}
-            {pathNav.alsoIn.map((p, i) => (
-              <>
-                {i > 0 && ', '}
-                <a href={p.href}>Path {p.number} &mdash; {p.title}</a>
-              </>
-            ))}.
-          </p>
-        )}
-      </nav>
-    )}
+    <nav class="hairline mt-16 pt-10" aria-label="More">
+      {next && (
+        <a href={next.href} class="group block no-underline">
+          <span class="text-sm font-heading font-medium text-vor-gold-dark">Next</span>
+          <span class="mt-2 block text-2xl sm:text-3xl font-heading font-semibold leading-tight sm:leading-9 text-vor-charcoal group-hover:text-vor-gold-dark transition-colors">
+            {next.title}
+          </span>
+        </a>
+      )}
+      <a href={back.href} class:list={['btn-line', next && 'mt-7']}>{back.label}</a>
+    </nav>
 
     {tags.length > 0 && (
       <div class="hairline mt-14 pt-8 flex flex-wrap gap-2 items-center">

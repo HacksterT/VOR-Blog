@@ -15,8 +15,8 @@ is what stands between a mistake and production, so it is deliberately strict.
 When it throws, it is telling you something is actually wrong. Fix the content,
 never the check.
 
-**2. Do not promise what the site cannot deliver.** Every guard in `src/lib/paths.ts`
-exists because a previous version of this site told a reader something untrue: a
+**2. Do not promise what the site cannot deliver.** These rules
+exist because a previous version of this site told a reader something untrue: a
 path that listed an unpublished post, a rhythm that promised a song every Sunday
 with one song for four Sundays, a survey described as private that posted answers
 to a server. The guards are cheap. Broken trust is not.
@@ -99,14 +99,14 @@ cards point at the landing page instead of the blog post.
 
 ## Adding an essay
 
-**1. Create `src/content/blog/<slug>.md`.** The slug is the URL and the id every
-path uses to reference it, so choose it once and do not rename it.
+**1. Create `src/content/blog/<slug>.md`.** The slug is the URL and the
+id other files use, so choose it once and do not rename it.
 
 ```markdown
 ---
 title: "The Title"
 date: 2026-08-05
-description: "Shown on cards, in search results, and in the path week list."
+description: "Shown on cards, in search results, and on /read."
 subtitle: "Optional. A second line under the title on the post page."
 tags: ["repentance", "grace"]
 coverImage: "/images/blog/<slug>.png"
@@ -115,94 +115,22 @@ draft: false
 ```
 
 **2. Do not tag it `music`.** That tag is reserved and will route the essay to
-`/music` and out of the paths.
+`/music` and off `/read`.
 
-**3. Publish by completed cycle.** Essays accumulate as drafts until a path's
-four turns are done, then the path ships together. Do not drip a half-formed
-turn to fill a Wednesday.
+**3. That is all.** It appears at the top of `/read` and, unless `src/data/featured.ts`
+names something else, on the homepage. The Sunday letter picks it up too: a new essay
+goes first for two weeks (`crm` repo, `newsletter/order.yaml` pairs songs with readings).
 
-**4. An essay with no path is invisible.** There is no archive page and there
-will not be one. A published essay that no path lists is reachable only by
-direct link. Either add it to a path or leave it `draft: true` until a path
-exists for it.
-
----
-
-## Adding a path
-
-**1. Create `src/content/paths/<slug>.md`.**
-
-```markdown
----
-title: "When the thing keeps happening"
-number: "05"
-order: 5
-forWhom: "One sentence, first person, in the reader's own voice."
-coverImage: "/images/site/path05-name.jpg"
-turns:
-  - first-essay-slug
-  - second-essay-slug
-  - third-essay-slug
-  - fourth-essay-slug
-sundaySits:
-  - first-song-slug
-  - second-song-slug
-  - third-song-slug
-  - fourth-song-slug
-draft: false
----
-
-Roughly 150 words of prose. What this path is, what it will cost to read,
-and what it will not give you.
-```
-
-**2. `forWhom` is the most load-bearing sentence you will write.** It is quoted
-on `/start-here`, it is how a visitor self-selects, and per §5b it is the basis
-for the YouTube teaching title. Write it as the sentence the person would say
-about themselves, not as a topic.
-
-**3. `sundaySits` must have exactly one entry per week.** Weeks means turns plus
-any `finalTurn`. The build fails on a mismatch, on purpose.
-
-**4. Add it to `WALK_OPTIONS`** in `src/lib/paths.ts` so it appears in the signup
-selector, and make sure the value matches the path `id`: the welcome email in the `crm` repo links to it.
-
-**5. Cover image.** Full-bleed art at 1400px wide, quality 82, real JPEG. Verify
-the format rather than trusting the extension:
-
-```bash
-node -e 'require("sharp")(process.argv[1]).metadata().then(m=>console.log(m.format,m.width))' \
-  public/images/site/path05-name.jpg
-```
-
-The four original path covers shipped as PNG data with a `.jpg` extension at
-4 to 9MB each. Browsers sniff the content so nothing looked broken, which is
-exactly why it went unnoticed.
+For a series, give each part the same `series` and a `seriesPart` number.
 
 ---
 
 ## What the build will tell you
 
-All three are deliberate. None should be worked around.
+These are deliberate. Do not work around them.
 
-**A path lists an unpublished post**
-
-```
-Path "same-thing-again" lists turn "wired-to-fail", which is not a published
-post in src/content/blog. Fix the id or unset draft on the post.
-```
-
-Turn ids are filenames without `.md`. Either the id is wrong or the post is
-still a draft.
-
-**A Sunday sit is missing or unknown**
-
-```
-Path "look-away" lists Sunday sit "no-such-song" for week 2, which is not a
-published post in src/content/blog.
-
-Path "look-away" has 3 weeks but 2 sundaySits.
-```
+**`src/data/featured.ts` names something that is not published.** Fix the file name or
+unset `draft` on the post.
 
 **A schema violation** names the file and field directly. Usually a missing
 `description` or a `date` that is not a date.
@@ -213,27 +141,13 @@ Path "look-away" has 3 weeks but 2 sundaySits.
 
 | Thing | Where it comes from |
 | --- | --- |
-| `/this-week` | most recently dated turn across all paths |
 | Latest release banner on `/music` | newest post tagged `music` |
 | Reading time | word count of the real post body, 200wpm |
-| Path length and total minutes | summed from the actual turns |
 | Collection counts on `/music` | published posts, not the generated list |
-| "Week N of M" on a post page | the path that lists it, lowest `order` wins |
-| Prev/next turn | position within the path |
+| "Next" on a post | the next item in `/read` or `/music` order |
 | Sitemap and RSS | every non-draft post |
 
 If one of these is wrong, the content is wrong. Do not hand-correct the display.
-
----
-
-## A post in two paths
-
-Allowed and already happening. The lower `order` path is primary and supplies
-the "Week N of M" kicker; the others render as an "Also here" note. Nothing to
-configure.
-
-Reuse is a cost, though. When it climbs the paths start to feel like the same
-four essays reshuffled. Write essays before adding paths.
 
 ---
 
@@ -246,11 +160,9 @@ npm run dev       # look at what you changed
 
 Worth a look after content changes:
 
-- The path page, if you touched a path. Every week should show a Wednesday turn
-  and a Sunday song.
+- `/read`, if you added a reading. It should be first.
 - `/music`, if you added a song. It should be the latest release, and its
   collection chip count should have gone up by one.
-- `/start-here`, if you added a path. Four quoted sentences become five.
 
 Cloudflare Pages deploys `main` automatically. Production takes a minute or two,
 and briefly serves the old build on some edge nodes while it propagates, so a
@@ -265,11 +177,8 @@ page now, but a stale edge node will happily return the previous version with a
 
 Recorded so they are not relitigated:
 
-- **No archive page.** Content without a path is not browsable. This is a
-  forcing function on the content strategy.
-- **Nothing costs money, and the site does not say so.** The constraint holds.
-  The copy asserting it was removed on 2026-08-03 because a site with no prices
-  does not need to announce it. Keep the constraint, do not restore the claim.
+- **One list of readings.** `/read` shows them all. No paths and no week numbers.
+- **Readings are free; paid things live on `/provisions`.** Say plainly what each one costs.
 - **Every content photograph goes through `.plate`.** The homepage hero is the
   only full-bleed image on the site.
 - **Say what is true about the survey.** `/am-i-saved` posts name, email, and

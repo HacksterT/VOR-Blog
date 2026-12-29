@@ -1,9 +1,17 @@
 # Apex to www redirect
 https://voiceofrepentance.com/* https://www.voiceofrepentance.com/:splat 301
 
-# The blog index is retired -- there is no archive. Post URLs are untouched.
-/blog /paths 301
-/blog/ /paths 301
+# /read is the list of readings. Post URLs are untouched.
+/blog /read 301
+/blog/ /read 301
+
+# The paths became one Read page on 2026-12-29. Old links and emails still point here.
+/paths /read 301
+/paths/* /read 301
+/start-here /read 301
+/start-here/ /read 301
+/this-week /read 301
+/this-week/ /read 301
 
 # /contact merged into the Troy page (redesign-paths.md 5.8 step 5). One contact
 # surface, routed by reason; leader inquiries tag `speaking`.

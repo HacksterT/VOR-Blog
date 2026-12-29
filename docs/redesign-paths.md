@@ -1,5 +1,8 @@
 # VOR Redesign — Paths, Content Gaps, and Build Instructions
 
+> **Superseded 2026-12-29.** The paths were removed: readers found them confusing. All readings
+> are on `/read`, paid resources on `/provisions`. Kept as design history.
+
 **Status:** Design approved (direction `2a` — Paths + The Weekly Turn)
 **Last updated:** 2026-08-02
 **Where this goes:** `docs/redesign-paths.md` in the VOR-blog repo, on the `redesign` branch.

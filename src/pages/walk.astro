@@ -15,16 +15,15 @@ import WalkForm from '../components/WalkForm.astro';
           One letter, every Sunday
         </h1>
         <p class="mt-6 text-lg sm:text-xl leading-relaxed sm:leading-7 text-vor-charcoal-light measure" style="text-wrap:pretty">
-          Go Deeper takes one theme a week and stays with it. Pick a path when you sign
-          up and I will send you straight to the beginning of it, so you have somewhere
-          to start before the first letter arrives.
+          Go Deeper takes one theme a week and stays with it. It is free, and it comes to
+          your inbox on Sunday.
         </p>
 
         <div class="mt-12 flex flex-col border-t border-vor-sand">
           <div class="border-b border-vor-sand py-6 grid gap-3 sm:grid-cols-[8rem_1fr] items-baseline">
             <span class="kicker">A reading</span>
             <p class="text-base leading-relaxed text-vor-charcoal-light">
-              One theme, opened up. Ten to fifteen minutes, with the rest of it here on the site.
+              One theme, opened up in a few minutes, with the rest of it here on the site.
             </p>
           </div>
           <div class="border-b border-vor-sand py-6 grid gap-3 sm:grid-cols-[8rem_1fr] items-baseline">
@@ -67,14 +66,3 @@ import WalkForm from '../components/WalkForm.astro';
     </div>
   </section>
 </BaseLayout>
-
-<script>
-  // Honour /walk?path=same-thing-again coming from a path page.
-  const wanted = new URLSearchParams(location.search).get('path');
-  if (wanted) {
-    const select = document.getElementById('walk-page-form-path') as HTMLSelectElement | null;
-    if (select && Array.from(select.options).some((o) => o.value === wanted)) {
-      select.value = wanted;
-    }
-  }
-</script>

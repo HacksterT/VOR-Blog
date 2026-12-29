@@ -2,161 +2,75 @@
 import Img from '../components/Img.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import TrailHero from '../components/TrailHero.astro';
-import PathCard from '../components/PathCard.astro';
-import { getResolvedPaths, getCurrentReading, getStandaloneEssays } from '../lib/paths';
+import JotPromo from '../components/JotPromo.astro';
+import { featured, getReadings, getSongs } from '../lib/readings';
+import { songHref } from '../data/musicCollections';
+import { FEATURED_READING, FEATURED_SONG } from '../data/featured';
 
-const paths = await getResolvedPaths();
-const current = await getCurrentReading();
-const alsoWritten = await getStandaloneEssays();
+const reading = featured(await getReadings(), FEATURED_READING);
+const song = featured(await getSongs(), FEATURED_SONG);
+
+const picks = [
+  { ...reading, label: `Featured reading · ${reading.minutes} min`, cta: 'Read it', all: { href: '/read', label: 'All readings' } },
+  { ...song, href: songHref(song.id), title: song.title.split(' | ')[0], label: 'Featured song', cta: 'Listen', all: { href: '/music', label: 'All songs' } },
+];
 ---
 
 <BaseLayout
   title="Voice of Repentance"
-  description="A collection of paths through the things that actually wear a believer down, walked one week at a time."
+  description="Readings, songs and resources for spiritual growth from Voice of Repentance. Repentance is a direction."
   ogImage="/images/site/two-roads-hero.jpg"
   hideHeader
 >
   <!-- Hero and main menu: the one full-bleed image on the site -->
   <TrailHero />
 
-  <!-- This week's reading -->
-  {current && (
-    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20 border-b border-vor-sand">
-      <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] items-start">
-        <div>
-          <span class="kicker">This week&rsquo;s reading</span>
-          <p class="kicker kicker-muted mt-3">
-            {current.path
-              ? `Path ${current.path.number} · Week ${current.path.week} of ${current.path.weeks} · ${current.minutes} min`
-              : `${current.minutes} min`}
-          </p>
-          <h2 class="mt-4 text-3xl sm:text-4xl font-heading font-semibold leading-tight sm:leading-10 text-vor-charcoal">
-            <a href={current.href} class="no-underline text-vor-charcoal hover:text-vor-gold-dark">
-              {current.title}
-            </a>
-          </h2>
-          <p class="mt-4 text-lg leading-relaxed text-vor-charcoal-light measure" style="text-wrap:pretty">
-            {current.description}
-          </p>
-          <div class="mt-7 flex flex-wrap gap-4">
-            <a href={current.href} class="btn-line">Read it</a>
-            {current.path ? (
-              <a href={current.path.href} class="btn-quiet">Start this path from week 1</a>
-            ) : (
-              <a href="/paths#also-written" class="btn-quiet">Also written</a>
-            )}
-          </div>
-        </div>
-        {current.coverImage && (
-          <a href={current.href} class="plate no-underline">
-            <Img sizes="(min-width: 1024px) 334px, (min-width: 640px) calc(100vw - 66px), calc(100vw - 50px)" src={current.coverImage} alt="" loading="lazy" style="aspect-ratio:4/3;object-fit:cover" />
+  <!-- One reading and one song: chosen in src/data/featured.ts -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20 grid gap-14 md:grid-cols-2 md:gap-12">
+    {picks.map((p) => (
+      <article class="flex flex-col">
+        {p.coverImage && (
+          <a href={p.href} class="plate no-underline" tabindex="-1" aria-hidden="true">
+            <Img sizes="(min-width: 1024px) 500px, (min-width: 768px) 45vw, calc(100vw - 50px)" src={p.coverImage} alt="" loading="lazy" style="aspect-ratio:16/9;object-fit:cover" />
           </a>
         )}
-      </div>
-    </section>
-  )}
-
-  <!-- The four paths -->
-  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20 border-b border-vor-sand">
-    <div class="flex flex-wrap items-end justify-between gap-4">
-      <div>
-        <span class="kicker">The paths</span>
-        <h2 class="mt-3 text-3xl sm:text-4xl font-heading font-semibold text-vor-charcoal">
-          Pick the one that sounds like you
+        <p class="mt-6 text-sm font-heading font-medium text-vor-gold-dark">{p.label}</p>
+        <h2 class="mt-2 text-2xl sm:text-3xl font-heading font-semibold leading-tight sm:leading-9 text-vor-charcoal" style="text-wrap:balance">
+          <a href={p.href} class="no-underline text-vor-charcoal hover:text-vor-gold-dark">{p.title}</a>
         </h2>
-      </div>
-      <a href="/start-here" class="text-sm font-heading text-vor-gold-dark hover:text-vor-gold no-underline">
-        Not sure which &rarr;
-      </a>
-    </div>
+        <p class="mt-3 mb-6 text-lg leading-relaxed text-vor-charcoal-light" style="text-wrap:pretty">{p.description}</p>
+        <div class="mt-auto flex flex-wrap items-center gap-x-6 gap-y-3">
+          <a href={p.href} class="btn-line">{p.cta}</a>
+          <a href={p.all.href} class="font-heading text-sm text-vor-charcoal-light underline underline-offset-4 hover:text-vor-gold-dark">{p.all.label}</a>
+        </div>
+      </article>
+    ))}
+  </section>
 
-    <div class="mt-12 flex flex-col gap-14">
-      {paths.map((path) => <PathCard path={path} />)}
-    </div>
+  <div class="max-w-6xl mx-auto sm:px-6 lg:px-8">
+    <JotPromo />
+  </div>
 
-    {alsoWritten.length > 0 && (
-      <p class="mt-12 text-base text-vor-charcoal-light">
-        <a href="/paths#also-written" class="font-heading text-vor-gold-dark hover:text-vor-gold no-underline">
-          Also written
-        </a>
-        &nbsp;&middot; essays that sit beside the paths
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 md:pt-20 grid gap-12 md:grid-cols-2">
+    <div>
+      <h2 class="text-2xl font-heading font-semibold text-vor-charcoal">One letter, every Sunday</h2>
+      <p class="mt-3 text-lg leading-relaxed text-vor-charcoal-light" style="text-wrap:pretty">
+        Go Deeper is free: one theme, a reading, a song, and a question to carry into the week.
+        Every reply reaches me.
       </p>
-    )}
-  </section>
-
-  <!-- The Sunday letter -->
-  <section class="bg-vor-warm border-b border-vor-sand">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20">
-      <span class="kicker">Go Deeper</span>
-      <h2 class="mt-3 text-3xl sm:text-4xl font-heading font-semibold text-vor-charcoal">
-        One letter, every Sunday
-      </h2>
-
-      <div class="mt-12 grid gap-10 sm:grid-cols-3 items-stretch">
-        <div class="border-t border-vor-gold pt-5">
-          <h3 class="text-xl font-heading font-semibold text-vor-charcoal">A reading</h3>
-          <p class="mt-2 text-base leading-relaxed text-vor-charcoal-light">
-            One theme, opened up. Ten to fifteen minutes, with the rest of it here on the site.
-          </p>
-        </div>
-        <div class="border-t border-vor-gold pt-5">
-          <h3 class="text-xl font-heading font-semibold text-vor-charcoal">A song and a question</h3>
-          <p class="mt-2 text-base leading-relaxed text-vor-charcoal-light">
-            Nothing to finish. Something to sit with, and one question to carry into the week.
-          </p>
-        </div>
-        <div class="border-t border-vor-gold pt-5">
-          <h3 class="text-xl font-heading font-semibold text-vor-charcoal">A reply</h3>
-          <p class="mt-2 text-base leading-relaxed text-vor-charcoal-light">
-            Every letter comes from me and every reply reaches me. What you write is never quoted or published.
-          </p>
-        </div>
-      </div>
-      <a href="/walk" class="btn-line mt-12">Get the letter</a>
+      <a href="/walk" class="btn-line mt-6">Get the letter</a>
     </div>
-  </section>
-
-  <!-- The book -->
-  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20 border-b border-vor-sand">
-    <div class="grid gap-10 sm:grid-cols-[minmax(0,14rem)_1fr] items-start">
-      <a href="/book" class="plate no-underline">
-        <Img sizes="(min-width: 640px) 206px, calc(100vw - 50px)" src="/images/book/Cover4.jpg" alt="Journey2Health: The Battle Within" loading="lazy" />
-      </a>
+    <div class="grid grid-cols-[6rem_1fr] gap-6 items-start">
+      <span class="plate">
+        <Img sizes="80px" src="/images/site/Dr__Sybert_photo.jpg" alt="Troy Sybert" loading="lazy" style="aspect-ratio:1/1;object-fit:cover" />
+      </span>
       <div>
-        <span class="kicker">The book</span>
-        <h2 class="mt-3 text-3xl font-heading font-semibold text-vor-charcoal">
-          Journey2Health: The Battle Within
-        </h2>
-        <p class="mt-4 text-lg leading-relaxed text-vor-charcoal-light measure" style="text-wrap:pretty">
-          Thirty years of exam rooms, read against Galatians 5. The argument is that
-          &ldquo;the flesh&rdquo; is not a metaphor &mdash; that what Paul describes has a
-          physiology, and that this changes what you should expect of your own willpower.
+        <h2 class="text-2xl font-heading font-semibold text-vor-charcoal">Troy Sybert</h2>
+        <p class="mt-3 text-lg leading-relaxed text-vor-charcoal-light" style="text-wrap:pretty">
+          Nearly thirty years of medicine taught me that people rarely change until the thing
+          they ignored becomes an emergency. I have seen it in myself.
         </p>
-        <a href="/book" class="btn-line mt-7">About the book</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Troy -->
-  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20">
-    <div class="grid gap-10 sm:grid-cols-[minmax(0,12rem)_1fr] items-start">
-      <a href="/about" class="plate no-underline">
-        <Img sizes="(min-width: 640px) 174px, calc(100vw - 50px)" src="/images/site/Dr__Sybert_photo.jpg" alt="Troy Sybert" loading="lazy" style="aspect-ratio:1/1;object-fit:cover" />
-      </a>
-      <div>
-        <span class="kicker">Who writes this</span>
-        <h2 class="mt-3 text-3xl font-heading font-semibold text-vor-charcoal">Troy Sybert</h2>
-        <p class="mt-4 text-lg leading-relaxed text-vor-charcoal-light measure" style="text-wrap:pretty">
-          Nearly thirty years of medicine taught me that people rarely change until the
-          thing they ignored becomes an emergency. I see the same pattern now when I open
-          my Bible, and I have seen it in myself. What is here does not come from being
-          better or more disciplined than you. It comes from finally understanding I could
-          not get where I was going without surrender.
-        </p>
-        <div class="mt-7 flex flex-wrap gap-4">
-          <a href="/about" class="btn-line">Read more</a>
-          <a href="/about#contact" class="btn-quiet">Write to me</a>
-        </div>
+        <a href="/about" class="btn-line mt-6">Read more</a>
       </div>
     </div>
   </section>

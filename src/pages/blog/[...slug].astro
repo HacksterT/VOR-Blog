@@ -2,20 +2,30 @@
 import PostLayout from '../../layouts/PostLayout.astro';
 import { getCollection, render } from 'astro:content';
 import { readingTime } from '../../utils/readingTime';
-import { getPathNavIndex } from '../../lib/paths';
+import { getReadings, getSongs, isSong } from '../../lib/readings';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog', ({ data }) => !data.draft);
-  const pathNavIndex = await getPathNavIndex();
-  return posts.map((post) => ({
-    params: { slug: post.id },
-    props: { post, pathNav: pathNavIndex.get(post.id) ?? null },
-  }));
+  const readings = await getReadings();
+  const songs = await getSongs();
+  return posts.map((post) => {
+    const list = isSong(post) ? songs : readings;
+    const at = list.findIndex((item) => item.id === post.id);
+    return {
+      params: { slug: post.id },
+      props: {
+        post,
+        back: isSong(post) ? { href: '/music', label: 'All songs' } : { href: '/read', label: 'All readings' },
+        part: list[at]?.part,
+        // Song titles carry search keywords after a bar.
+        next: list[at + 1] && at >= 0 ? { href: list[at + 1].href, title: list[at + 1].title.split(' | ')[0] } : undefined,
+      },
+    };
+  });
 }
 
-const { post, pathNav } = Astro.props;
+const { post, back, next, part } = Astro.props;
 const { Content } = await render(post);
-const minutes = readingTime(post.body ?? '');
 ---
 
 <PostLayout
@@ -25,8 +35,10 @@ const minutes = readingTime(post.body ?? '');
   subtitle={post.data.subtitle}
   tags={post.data.tags}
   coverImage={post.data.coverImage}
-  readingMinutes={minutes}
-  pathNav={pathNav ?? undefined}
+  readingMinutes={readingTime(post.body ?? '')}
+  back={back}
+  next={next}
+  part={part}
 >
   <Content />
 </PostLayout>

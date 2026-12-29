@@ -56,15 +56,15 @@ Posts tagged `music` are systematically excluded from blog listings and shown on
 
 ### Pages & Routing
 
-- `/` — Homepage: blog carousel, music carousel, browse-by-topic, story/about teasers
-- `/blog` — Blog listing (excludes `music` tag), multi-select tag filter + Load More
-- `/blog/[...slug]` — Individual post; computes `prevPost`, `nextPost`, `relatedPosts`, and `readingMinutes` at build time in `getStaticPaths`
+- `/` — Trail hero, one featured reading, one featured song (`src/data/featured.ts`), the Jot & Tittle panel (`JotPromo.astro`), then the letter and Troy
+- `/read` — Every free reading, newest first (`src/lib/readings.ts`). `/blog`, `/paths/*`, `/start-here` and `/this-week` redirect here
+- `/blog/[...slug]` — Individual reading or song, with a link to the next one in its list
 - `/blog/tags/[tag]` — Posts filtered by tag (static generation)
 - `/music` — Music listing (only `music`-tagged posts), tag filter + Load More
 - `/listen/[slug]` — Dedicated listen pages for individual music releases; these import components directly (not generated from the content collection)
 - `/story` — Chapter listing ordered by `chapter` number
 - `/story/[slug]` — Individual story chapter
-- `/provisions` — Free and purchased resources, from two lists at the top of the page file
+- `/provisions` — Paid resources only: Jot & Tittle and the book
 - `/jotandtittle`, `/jotandtittle/pricing` — Jot & Tittle landing and pricing pages, standalone (own CSS/JS in `public/jotandtittle/`); the app itself is jottittle.app
 - `/about`, `/selah` — Static pages
 

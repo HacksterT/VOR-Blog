@@ -1,0 +1,157 @@
+---
+// The Jot & Tittle panel, on the homepage and in Provisions. The prices also appear on
+// /jotandtittle and /jotandtittle/pricing: change them together.
+import Img from './Img.astro';
+
+interface Props {
+  /** Adds the price lines (Provisions). */
+  prices?: boolean;
+}
+const { prices = false } = Astro.props;
+---
+
+<section class:list={['jot', prices && 'tall']} aria-labelledby="jot-title">
+  <div class="words">
+    <p class="label">Jot &amp; Tittle &middot; the app</p>
+    <h2 id="jot-title">Redeem your scroll in 2027.</h2>
+    <p class="body">
+      Trade three to five minutes of empty scrolling for Scripture, a word from a trusted
+      teacher, and a prayer that ends in something to do today.
+    </p>
+    {prices && (
+      <dl>
+        <div><dt>Through January 31</dt><dd>Every card free. An account, no credit card.</dd></div>
+        <div><dt>From February 1</dt><dd>$5.99 a month or $39.99 a year.</dd></div>
+        <div><dt>Always</dt><dd>A free account with a set of cards to read.</dd></div>
+      </dl>
+    )}
+    <div class="actions">
+      <a class="go" href="https://jottittle.app/onboarding">Start reading free</a>
+      <a class="more" href="/jotandtittle">See how it works</a>
+    </div>
+  </div>
+  <a class="phone" href="/jotandtittle" tabindex="-1" aria-hidden="true">
+    <Img src="/images/site/jot-and-tittle-card.jpg" sizes="320px" alt="" loading="lazy" />
+  </a>
+</section>
+
+<style>
+  .jot {
+    display: grid;
+    gap: 2.5rem;
+    align-items: end;
+    overflow: hidden;
+    padding: 2.5rem 1.5rem 0;
+    background: linear-gradient(160deg, #2a3866, #1d2747 60%);
+    color: #f1ecf6;
+  }
+  .words {
+    align-self: center;
+  }
+  .label {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #ffd38a;
+  }
+  h2 {
+    margin-top: 0.75rem;
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-size: clamp(2rem, 4.4vw, 3.25rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: #fff;
+    text-wrap: balance;
+  }
+  .body {
+    max-width: 34rem;
+    margin-top: 1.1rem;
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+  dl {
+    max-width: 34rem;
+    margin-top: 1.75rem;
+    border-top: 1px solid rgb(255 255 255 / 0.2);
+  }
+  dl div {
+    display: grid;
+    gap: 0.15rem 1.25rem;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid rgb(255 255 255 / 0.2);
+  }
+  dt {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-weight: 600;
+    color: #ffd38a;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem 1.5rem;
+    align-items: center;
+    margin-top: 2rem;
+  }
+  .actions a {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-weight: 600;
+  }
+  .go {
+    padding: 0.85rem 1.5rem;
+    background: #ffc86b;
+    color: #1d2747;
+    text-decoration: none;
+  }
+  .go:hover {
+    background: #ffd994;
+  }
+  .more {
+    padding: 0.85rem 0;
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+  .jot a:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+  }
+  .phone {
+    display: block;
+    width: 15rem;
+    margin: 0 auto;
+    padding: 0.6rem 0.6rem 0;
+    background: #0f1630;
+    border-radius: 1.9rem 1.9rem 0 0;
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.16);
+  }
+  .phone :global(img) {
+    display: block;
+    width: 100%;
+    border-radius: 1.4rem 1.4rem 0 0;
+  }
+  @media (min-width: 640px) {
+    dl div {
+      grid-template-columns: 10.5rem 1fr;
+    }
+  }
+  @media (min-width: 900px) {
+    .jot {
+      grid-template-columns: minmax(0, 1fr) 17rem;
+      gap: 4rem;
+      padding: 4rem 4.5rem 0 4rem;
+    }
+    .words {
+      padding-bottom: 4rem;
+    }
+    .phone {
+      width: 17rem;
+    }
+    .tall {
+      grid-template-columns: minmax(0, 1fr) 21rem;
+    }
+    .tall .phone {
+      width: 21rem;
+    }
+  }
+</style>

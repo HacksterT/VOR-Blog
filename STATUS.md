@@ -1,7 +1,7 @@
 ---
 project: vor-blog
 status: active
-phase: Paths redesign shipped — §5.8 steps 7-8 next
+phase: One Read page, paid Provisions, trail homepage (2026-12-29)
 next_step: "Publishing the three /ai-ministry *-series drafts is a separate content decision. Dead links are fixed: the hub hides unpublished essays."
 blockers:
   - "Analytics platform decision (Plausible recommended) — blocks Phase 1 of prd-marketing-prep"
