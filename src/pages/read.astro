@@ -22,7 +22,7 @@ const meta = (r: typeof first) =>
     </p>
 
     {shorts.length > 0 && (
-      <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-label="One-minute reads">
+      <ul class="mt-10 grid gap-4 md:grid-cols-3" aria-label="One-minute reads">
         {shorts.map((s) => (
           <li>
             <a href={s.href} class="group flex h-full flex-col bg-vor-warm border border-vor-sand p-6 no-underline hover:border-vor-gold-dark transition-colors">

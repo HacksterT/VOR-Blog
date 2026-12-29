@@ -3,8 +3,8 @@ title: "You Know the Rules Better Than Most"
 date: 2026-12-29
 description: "I am worn out from trying to be good, and I do not know what else to try."
 tags: ["short", "grace", "legalism"]
-coverImage: "/images/site/path01-cage.jpg"
-seriesPart: 2
+coverImage: "/images/blog/filthy-rags-receipt.jpg"
+seriesPart: 1
 draft: false
 ---
 
@@ -18,6 +18,6 @@ Ezekiel 36:26 (KJV)
 
 There is no better system. There is a different kind of heart, and it is given rather than built.
 
-**Today:** catch yourself adding to the tally once. Tell God who you were keeping it for.
+**Today:** If you catch yourself adding to the tally, share with God for whom the tally was meant.
 
 Go further: [When the Rules Feel Like a Cage](/blog/when-the-rules-feel-like-a-cage), 8 minutes.

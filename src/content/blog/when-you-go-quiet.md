@@ -4,7 +4,7 @@ date: 2026-12-29
 description: "I do not know how to stay honest about what is true without becoming cruel."
 tags: ["short", "truth-telling", "conviction"]
 coverImage: "/images/site/path04-away.jpg"
-seriesPart: 4
+seriesPart: 3
 draft: false
 ---
 
@@ -18,6 +18,6 @@ Ephesians 4:15 (KJV)
 
 Truth and love are in the same sentence. Dropping either one is not kindness.
 
-**Today:** name one thing you know is true and have stopped saying. Ask God whether your silence is wisdom or fear.
+**Today:** Name one thing you know is true and have stopped saying. Ask God whether your silence is wisdom or fear.
 
 Go further: [The Wrong Question](/blog/the-wrong-question), the first of three readings, 5 minutes.

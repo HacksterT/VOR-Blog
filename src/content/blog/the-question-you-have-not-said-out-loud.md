@@ -1,10 +1,10 @@
 ---
 title: "The Question You Have Not Said Out Loud"
 date: 2026-12-29
-description: "I have been in church for years and I still do not know if it is mine."
+description: "I have been in church for years, and I still am not sure."
 tags: ["short", "assurance", "faith"]
 coverImage: "/images/site/path03-lamp.jpg"
-seriesPart: 3
+seriesPart: 2
 draft: false
 ---
 
@@ -16,8 +16,8 @@ Nobody here is going to shame you for asking. The question is a better sign than
 
 Mark 9:24 (KJV)
 
-If the honest answer turns out to be no, that is not the disaster you are afraid of. It is the first true thing, and everything else follows from it.
+If the honest answer turns out to be no, that is not the disaster you think it is. It is God leading you one step further into His grace.
 
-**Today:** say the question to God out loud, in one sentence. Do not tidy it up.
+**Today:** Say the question to God out loud, in one sentence: "My righteousness is not sufficient, I need you."
 
 Go further: [Am I Saved? Eight honest questions](/am-i-saved), 5 minutes.
