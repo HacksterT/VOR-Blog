@@ -26,6 +26,9 @@ tags barely separate one song from another, so neither helps someone who types "
   missed a real one). DeepSeek cost about $2.60 per 10,000 searches, typically a third of a second.
   `SEARCH_MODEL` on the Pages project switches models
   without a code change. Only hosts with zero data retention are used.
+- **Three results, readings preferred.** Always three when the search is about anything the site
+  speaks to, none when it is unrelated. A song, the app or the book leads only when it is plainly
+  the most direct match. Fillers stay on grace, weariness and comfort, never an unrelated topic.
 - **Everything / Readings / Songs picker.** Filters the catalog before the model sees it. The app, the
   book and Am I Saved? appear only under Everything.
 - **It lives in this repo,** as a Pages Function (`functions/api/search.ts`). The crm repo is not involved.

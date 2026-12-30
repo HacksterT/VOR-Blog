@@ -70,11 +70,11 @@ export function keywordSearch(q: string, catalog: CatalogEntry[]): string[] {
     ];
     let score = 0;
     for (const t of terms) score += Math.max(0, ...fields.map(([w, set]) => (set.has(t) ? w : 0)));
-    return { id: e.id, score: score - (e.paid ? 0.5 : 0), i };
+    return { id: e.id, score: score && score + (e.kind === 'reading' ? 0.5 : 0) - (e.paid ? 0.5 : 0), i };
   });
   const best = Math.max(...scored.map((s) => s.score));
   return scored
-    .filter((s) => s.score >= 1 && s.score >= best * 0.6)
+    .filter((s) => s.score >= 1.5 && s.score >= best * 0.3)
     .sort((a, b) => b.score - a.score || a.i - b.i)
     .slice(0, MAX_RESULTS)
     .map((s) => s.id);
