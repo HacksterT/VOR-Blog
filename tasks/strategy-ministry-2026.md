@@ -103,7 +103,7 @@ Real work with no date, tracked so it is not lost.
 
 | Status | Task | What it means |
 | --- | --- | --- |
-| ⬜ | Decide what happens to `/ai-ministry` | It links three `draft: true` posts, so those links 404 in production today. Publish the three or rework the page |
+| ⬜ | Publish the three `/ai-ministry` essays, or drop them | **Decided 2026-12-30:** the page is the speaking and consulting offer, linked from `/provisions` and the homepage. The three posts are still `draft: true` and hidden. When published they get their own section for church leaders on `/read` |
 | ⬜ | Pass a `description` prop from `blog/tags/[tag].astro` | Five-minute crawl-gap fix. `prd-marketing-prep.md` §2.3 |
 | ⬜ | Decide whether the footer's first column needs a line | It is the site name and social icons since the cost line was removed |
 

@@ -23,6 +23,8 @@ const CASES = [
   ['Romans 7', ['wired-to-fail', 'turning-not-arriving']],
   ['my teenager ignores every punishment i try', ['carrots-sticks-and-the-heart-of-stone']],
   ['i need to tell my friend something hard', ['when-you-go-quiet']],
+  ['should our church be using chatgpt', ['ai-ministry']],
+  ['looking for a speaker on AI for our pastors conference', ['ai-ministry']],
   // Not in any search section, so these show whether meaning is being read.
   ['i sit in the pew and feel numb', ['when-the-rules-feel-like-a-cage', 'youre-still-holding-on', 'the-question-you-have-not-said-out-loud']],
   ['i yelled at my wife again', ['jt-wisdom-of-solomon', 'turning-not-arriving', 'wired-to-fail']],

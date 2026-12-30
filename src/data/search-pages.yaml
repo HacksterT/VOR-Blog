@@ -57,3 +57,11 @@
   about: "Troy's book on Galatians 5: what sin and the fruit of the Spirit do to the body, from a physician."
   for: ["book", "faith and medicine", "chronic stress", "emotions and illness", "something longer to read"]
   verses: ["Galatians 5:19-23"]
+
+- id: ai-ministry
+  title: "Examining AI in the Church"
+  href: /ai-ministry
+  label: "Speaking and consulting"
+  paid: true
+  about: "Troy speaks to ministry leaders and works with churches deciding whether to use AI, which tools to trust, and where to leave it alone."
+  for: ["should our church use AI", "ChatGPT", "artificial intelligence", "using AI to write sermons", "AI policy for our church", "speaker for our conference", "invite Troy to speak", "consultant"]

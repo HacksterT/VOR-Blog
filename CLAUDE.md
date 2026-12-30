@@ -64,7 +64,8 @@ Posts tagged `music` are systematically excluded from blog listings and shown on
 - `/listen/[slug]` — Dedicated listen pages for individual music releases; these import components directly (not generated from the content collection)
 - `/story` — Chapter listing ordered by `chapter` number
 - `/story/[slug]` — Individual story chapter
-- `/provisions` — Paid resources only: Jot & Tittle and the book
+- `/provisions` — Paid resources only: Jot & Tittle, the book, and speaking and consulting on AI
+- `/ai-ministry` — The speaking and consulting offer with its inquiry form. Essays tagged `ai-ministry` appear below it once published; none are yet
 - `/jotandtittle`, `/jotandtittle/pricing` — Jot & Tittle landing and pricing pages, standalone (own CSS/JS in `public/jotandtittle/`); the app itself is jottittle.app
 - `/about`, `/selah` — Static pages
 

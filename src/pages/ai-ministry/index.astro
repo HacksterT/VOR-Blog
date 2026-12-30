@@ -93,7 +93,7 @@ const hasEssays = liveTracks.length > 0;
 
 <BaseLayout
   title="Examining AI in the Church"
-  description="Field notes from a physician building AI for ministry. For ministers and leaders making decisions on behalf of the congregations they serve."
+  description="Speaking, advising and consulting on AI in the church, from a physician building AI for ministry. For leaders deciding on behalf of the congregations they serve."
 >
 
   <!-- Hero / Masthead -->
@@ -108,154 +108,37 @@ const hasEssays = liveTracks.length > 0;
     </div>
     <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28">
       <span class="inline-block px-3 py-1 text-xs font-heading font-semibold uppercase tracking-widest text-vor-gold-dark bg-white/90 border border-vor-sand rounded-full mb-6">
-        A Series for Ministry Leaders
+        For Churches and Ministry Leaders
       </span>
       <h1 class="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-vor-charcoal mb-6 leading-tight md:leading-none md:whitespace-nowrap">
         Examining AI in the Church
       </h1>
       <p class="max-w-2xl text-xl md:text-2xl text-vor-charcoal-light font-body leading-relaxed md:leading-8">
-        Field notes from a physician building AI for ministry. For ministers and leaders
-        making decisions on behalf of the congregations they serve.
+        Speaking and counsel from a physician building AI for ministry. For ministers and
+        leaders making decisions on behalf of the congregations they serve.
       </p>
     </div>
   </section>
 
-  <!-- Positioning -->
-  <section class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
-    <p class="text-vor-charcoal-light text-lg leading-relaxed">
-      Ministers and church leaders are getting a lot of first opinions about AI right now,
-      mostly from people selling something. I am a believer of more than forty years, a
-      physician, and a clinical informaticist, and I am building AI for ministry myself.
-      {hasEssays
-        ? liveTracks.map((t) => t.sentence).join(' ') + (liveTracks.length > 1 ? ' Pick the one that fits where you are.' : '')
-        : 'The work here is meant to run along three tracks. The theological track is for leaders sitting with the question of whether AI should be used in religion at all. The landscape track surveys what is actually happening across the church-AI space -- the surveys, the trends, the data worth tracking. The practical track is for leaders who have decided to engage and now need to evaluate tools, vendors, and deployment well.'}
-    </p>
-  </section>
-
-  <!-- Track-tabbed flagship: omitted while no essays are published. -->
-  {hasEssays ? (
-  <section class="bg-white border-y border-vor-sand">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
-
-      {liveTracks.length > 1 && (
-        <div role="tablist" aria-label="Series tracks" class="flex flex-col sm:flex-row gap-3 mb-10">
-          {liveTracks.map((t, i) => (
-            <button
-              type="button"
-              role="tab"
-              id={`tab-${t.key}`}
-              aria-controls={`panel-${t.key}`}
-              aria-selected={i === 0 ? 'true' : 'false'}
-              data-track={t.key}
-              class="track-tab flex-1 px-6 py-5 text-left rounded-lg border-2 border-vor-sand bg-vor-warm transition-all"
-            >
-              <div class="flex items-baseline justify-between gap-3">
-                <span class="font-heading font-semibold text-vor-charcoal text-lg">{t.label}</span>
-                <span class="text-xs font-heading text-vor-muted whitespace-nowrap">
-                  {t.posts.length + (t.posts.length === 1 ? ' essay' : ' essays')}
-                </span>
-              </div>
-              <p class="mt-2 text-sm text-vor-charcoal-light leading-relaxed">{t.question}</p>
-            </button>
-          ))}
-        </div>
-      )}
-
-      <div class="track-panels">
-        {liveTracks.map((t, i) => (
-          <div
-            role="tabpanel"
-            id={`panel-${t.key}`}
-            aria-labelledby={`tab-${t.key}`}
-            data-track={t.key}
-            data-active={i === 0 ? 'true' : 'false'}
-            class="track-panel"
-          >
-            {t.flagship && (
-              <div class="bg-vor-warm border border-vor-sand rounded-lg p-6 md:p-10 mb-10">
-                <span class="inline-block px-3 py-1 text-xs font-heading font-semibold uppercase tracking-widest text-vor-gold-dark bg-white border border-vor-sand rounded-full mb-6">
-                  Start Here
-                </span>
-                <div class="grid md:grid-cols-[1fr_auto] gap-8 md:gap-12 items-start">
-                  <div>
-                    <h2 class="text-3xl md:text-4xl font-heading font-bold text-vor-charcoal mb-4 leading-tight md:leading-10">
-                      {t.flagship.data.title}
-                    </h2>
-                    {t.flagship.data.subtitle && (
-                      <p class="text-vor-muted font-heading text-sm uppercase tracking-wide mb-4">
-                        {t.flagship.data.subtitle}
-                      </p>
-                    )}
-                    <p class="text-vor-charcoal-light text-lg leading-relaxed mb-6">
-                      {t.flagship.data.description}
-                    </p>
-                    <a
-                      href={`/blog/${t.flagship.id}`}
-                      class="inline-flex items-center px-6 py-3 text-sm font-heading font-semibold uppercase tracking-wide text-white bg-vor-charcoal rounded-lg hover:bg-vor-charcoal-light transition-colors no-underline"
-                    >
-                      Read the Essay
-                      <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-                      </svg>
-                    </a>
-                  </div>
-                  <div class="hidden md:flex flex-col items-center justify-center text-center px-6 py-4 border-l border-vor-sand min-w-[140px]">
-                    <p class="font-heading font-bold text-vor-gold-dark text-2xl">{t.flagshipMinutes}</p>
-                    <p class="text-xs font-heading text-vor-muted uppercase tracking-wider mt-1">min read</p>
-                    <p class="text-xs font-heading text-vor-muted mt-3">Starting Point</p>
-                  </div>
-                </div>
-              </div>
-            )}
-
-            <div>
-              <h3 class="text-xl md:text-2xl font-heading font-bold text-vor-charcoal mb-2">{t.heading}</h3>
-              <p class="text-vor-charcoal-light leading-relaxed mb-6 max-w-2xl">{t.blurb}</p>
-              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {t.posts.map((post) => (
-                  <PostCard
-                    title={post.data.title}
-                    date={post.data.date}
-                    description={post.data.description}
-                    slug={post.id}
-                    tags={post.data.tags}
-                    coverImage={post.data.coverImage}
-                    readingMinutes={readingTime(post.body ?? '')}
-                  />
-                ))}
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
-
-    </div>
-  </section>
-  ) : (
-  <section class="bg-white border-y border-vor-sand">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
-      <p class="text-vor-charcoal-light text-lg leading-relaxed">
-        The essays for this series are not published yet. The three tracks are how the
-        work is shaped, not a list of pages you can read today.
-        <a href="#inquiry" class="underline">Write to Troy</a> if you want to be told
-        when they are.
-      </p>
-    </div>
-  </section>
-  )}
-
-  <!-- Speaking & Advising -->
+  <!-- The offer comes first; the essays below back it up -->
   <section id="inquiry" class="bg-vor-warm border-y border-vor-sand scroll-mt-24">
     <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
       <h2 class="text-3xl md:text-4xl font-heading font-bold text-vor-charcoal mb-4">
         Speaking, Advising, Consulting
       </h2>
-      <p class="text-vor-charcoal-light text-lg leading-relaxed mb-8">
-        I speak to ministry leaders, denominational gatherings, and conferences on AI in the church.
-        I also work directly with churches and ministry organizations evaluating AI tools or
-        considering custom AI initiatives. If your community is wrestling with these questions,
-        reach out below.
-      </p>
+      <div class="text-vor-charcoal-light text-lg leading-relaxed mb-8 stack-4">
+        <p>
+          Ministers and church leaders are getting a lot of first opinions about AI right now.
+          I am a believer of more than forty years, a physician, and a clinical informaticist,
+          and I am building AI for ministry myself.
+        </p>
+        <p>
+          I speak to ministry leaders, denominational gatherings, and conferences on AI in the church.
+          I also work directly with churches and ministry organizations evaluating AI tools or
+          considering custom AI initiatives. If your community is wrestling with these questions,
+          write to me here.
+        </p>
+      </div>
 
       <form id="ai-ministry-form" class="stack-5">
         <div class="grid md:grid-cols-2 gap-5">
@@ -366,6 +249,112 @@ const hasEssays = liveTracks.length > 0;
       </div>
     </div>
   </section>
+
+  <!-- Track-tabbed flagship: omitted while no essays are published. -->
+  {hasEssays && (
+  <section class="bg-white border-y border-vor-sand">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+
+      <h2 class="text-3xl md:text-4xl font-heading font-bold text-vor-charcoal mb-4">The essays</h2>
+      <p class="text-vor-charcoal-light text-lg leading-relaxed mb-10 max-w-3xl">
+        {liveTracks.map((t) => t.sentence).join(' ') + (liveTracks.length > 1 ? ' Pick the one that fits where you are.' : '')}
+      </p>
+
+      {liveTracks.length > 1 && (
+        <div role="tablist" aria-label="Series tracks" class="flex flex-col sm:flex-row gap-3 mb-10">
+          {liveTracks.map((t, i) => (
+            <button
+              type="button"
+              role="tab"
+              id={`tab-${t.key}`}
+              aria-controls={`panel-${t.key}`}
+              aria-selected={i === 0 ? 'true' : 'false'}
+              data-track={t.key}
+              class="track-tab flex-1 px-6 py-5 text-left rounded-lg border-2 border-vor-sand bg-vor-warm transition-all"
+            >
+              <div class="flex items-baseline justify-between gap-3">
+                <span class="font-heading font-semibold text-vor-charcoal text-lg">{t.label}</span>
+                <span class="text-xs font-heading text-vor-muted whitespace-nowrap">
+                  {t.posts.length + (t.posts.length === 1 ? ' essay' : ' essays')}
+                </span>
+              </div>
+              <p class="mt-2 text-sm text-vor-charcoal-light leading-relaxed">{t.question}</p>
+            </button>
+          ))}
+        </div>
+      )}
+
+      <div class="track-panels">
+        {liveTracks.map((t, i) => (
+          <div
+            role="tabpanel"
+            id={`panel-${t.key}`}
+            aria-labelledby={`tab-${t.key}`}
+            data-track={t.key}
+            data-active={i === 0 ? 'true' : 'false'}
+            class="track-panel"
+          >
+            {t.flagship && (
+              <div class="bg-vor-warm border border-vor-sand rounded-lg p-6 md:p-10 mb-10">
+                <span class="inline-block px-3 py-1 text-xs font-heading font-semibold uppercase tracking-widest text-vor-gold-dark bg-white border border-vor-sand rounded-full mb-6">
+                  Start Here
+                </span>
+                <div class="grid md:grid-cols-[1fr_auto] gap-8 md:gap-12 items-start">
+                  <div>
+                    <h2 class="text-3xl md:text-4xl font-heading font-bold text-vor-charcoal mb-4 leading-tight md:leading-10">
+                      {t.flagship.data.title}
+                    </h2>
+                    {t.flagship.data.subtitle && (
+                      <p class="text-vor-muted font-heading text-sm uppercase tracking-wide mb-4">
+                        {t.flagship.data.subtitle}
+                      </p>
+                    )}
+                    <p class="text-vor-charcoal-light text-lg leading-relaxed mb-6">
+                      {t.flagship.data.description}
+                    </p>
+                    <a
+                      href={`/blog/${t.flagship.id}`}
+                      class="inline-flex items-center px-6 py-3 text-sm font-heading font-semibold uppercase tracking-wide text-white bg-vor-charcoal rounded-lg hover:bg-vor-charcoal-light transition-colors no-underline"
+                    >
+                      Read the Essay
+                      <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                      </svg>
+                    </a>
+                  </div>
+                  <div class="hidden md:flex flex-col items-center justify-center text-center px-6 py-4 border-l border-vor-sand min-w-[140px]">
+                    <p class="font-heading font-bold text-vor-gold-dark text-2xl">{t.flagshipMinutes}</p>
+                    <p class="text-xs font-heading text-vor-muted uppercase tracking-wider mt-1">min read</p>
+                    <p class="text-xs font-heading text-vor-muted mt-3">Starting Point</p>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            <div>
+              <h3 class="text-xl md:text-2xl font-heading font-bold text-vor-charcoal mb-2">{t.heading}</h3>
+              <p class="text-vor-charcoal-light leading-relaxed mb-6 max-w-2xl">{t.blurb}</p>
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {t.posts.map((post) => (
+                  <PostCard
+                    title={post.data.title}
+                    date={post.data.date}
+                    description={post.data.description}
+                    slug={post.id}
+                    tags={post.data.tags}
+                    coverImage={post.data.coverImage}
+                    readingMinutes={readingTime(post.body ?? '')}
+                  />
+                ))}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+    </div>
+  </section>
+  )}
 
   <!-- About Troy (brief) -->
   <section class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">

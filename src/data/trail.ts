@@ -14,7 +14,7 @@ export interface TrailStop {
 export const TRAIL_STOPS: TrailStop[] = [
   { label: 'Begin', href: '/am-i-saved', note: 'Am I saved? Eight honest questions', x: 26, y: 78.5, size: 1, t: 0.09 },
   { label: 'Read', href: '/read', note: 'Every reading, free', alsoActive: ['/blog'], x: 38.5, y: 64, size: 0.95, t: 0.28 },
-  { label: 'Provisions', href: '/provisions', note: 'The app and the book', alsoActive: ['/book', '/jotandtittle'], x: 60.5, y: 74, size: 1, t: 0.53 },
+  { label: 'Provisions', href: '/provisions', note: 'The app and the book', alsoActive: ['/book', '/jotandtittle', '/ai-ministry'], x: 60.5, y: 74, size: 1, t: 0.53 },
   { label: 'Listen', href: '/music', note: 'Original songs', alsoActive: ['/listen'], x: 73.5, y: 70.5, size: 0.95, t: 0.72 },
   { label: 'Gather', href: '/walk', note: 'One letter, every Sunday', x: 89.3, y: 46.5, size: 0.8, t: 0.95 },
 ];
