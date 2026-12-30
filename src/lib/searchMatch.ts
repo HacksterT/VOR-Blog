@@ -13,6 +13,10 @@ export interface CatalogEntry {
   verses: string[];
 }
 
+/** The picker under the search box. Anything else means everything. */
+export const ofKind = (catalog: CatalogEntry[], kind: unknown) =>
+  kind === 'reading' || kind === 'song' ? catalog.filter((e) => e.kind === kind) : catalog;
+
 export const MAX_QUERY = 200;
 export const MAX_RESULTS = 3;
 

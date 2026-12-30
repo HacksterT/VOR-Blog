@@ -1,8 +1,8 @@
-// POST /api/search {q} -> { crisis, ids, by }
+// POST /api/search {q, kind?: 'reading' | 'song'} -> { crisis, ids, by }
 // A Cloudflare Pages Function. The model only picks ids from the catalog; anything
 // else it says is thrown away. If it is slow, down, out of credit or not set up,
 // plain word matching answers instead. Search text is never logged or stored here.
-import { isCrisis, keywordSearch, MAX_QUERY, MAX_RESULTS, type CatalogEntry } from '../../src/lib/searchMatch';
+import { isCrisis, keywordSearch, MAX_QUERY, MAX_RESULTS, ofKind, type CatalogEntry } from '../../src/lib/searchMatch';
 
 interface Env {
   ASSETS: { fetch(url: URL | string): Promise<Response> };
@@ -91,8 +91,10 @@ export async function onRequestPost({ request, env }: { request: Request; env: E
   if (request.headers.get('Origin') !== new URL(request.url).origin) return reply({ error: 'Not allowed' }, 403);
 
   let q = '';
+  let kind: unknown;
   try {
-    const body = (await request.json()) as { q?: unknown };
+    const body = (await request.json()) as { q?: unknown; kind?: unknown };
+    kind = body.kind;
     if (typeof body.q === 'string') q = body.q.trim().slice(0, MAX_QUERY);
   } catch {
     // handled below
@@ -100,7 +102,8 @@ export async function onRequestPost({ request, env }: { request: Request; env: E
   if (!q) return reply({ error: 'Type something to search for' }, 400);
   if (isCrisis(q)) return reply({ crisis: true, ids: [], by: 'rule' });
 
-  const catalog = (await (await env.ASSETS.fetch(new URL('/search-catalog.json', request.url))).json()) as CatalogEntry[];
+  const all = (await (await env.ASSETS.fetch(new URL('/search-catalog.json', request.url))).json()) as CatalogEntry[];
+  const catalog = ofKind(all, kind);
 
   if (env.OPENROUTER_API_KEY && (await underLimit(request))) {
     try {
