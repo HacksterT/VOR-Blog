@@ -217,6 +217,9 @@ path. The old AI-in-Ministry dropdown stays gone. The "Walk with me" header
 button had already been dropped on 2026-08-03; the About item now reads
 "About Us." Footer still carries both Special series and AI in ministry.
 
+**Updated 2026-12-30:** `/special-series` is gone and redirects to `/ai-ministry`,
+which is now the speaking and consulting offer, linked from `/provisions` and the homepage.
+
 ### 5.5 Email
 
 > **Superseded 2026-12-29.** Beehiiv was dropped. Email runs on Resend from the `crm` repo:

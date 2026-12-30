@@ -13,6 +13,10 @@ https://voiceofrepentance.com/* https://www.voiceofrepentance.com/:splat 301
 /this-week /read 301
 /this-week/ /read 301
 
+# Special series was an index with one entry, the AI in Ministry page.
+/special-series /ai-ministry 301
+/special-series/ /ai-ministry 301
+
 # /contact merged into the Troy page (redesign-paths.md 5.8 step 5). One contact
 # surface, routed by reason; leader inquiries tag `speaking`.
 /contact /about#contact 301
