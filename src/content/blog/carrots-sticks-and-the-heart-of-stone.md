@@ -56,7 +56,7 @@ Read that as a leadership strategy and it is breathtaking. The God who authored 
 
 That is intrinsic motivation stated three thousand years before Pink named it. Autonomy, mastery, and purpose are just the human-scale mechanics of a law written within rather than imposed without.
 
-At Monarch I mapped all three deliberately. Autonomy did not mean turning physicians loose; it meant real two-way communication, tactical and mapped out, so that clinicians were shaping the decisions instead of receiving them. Mastery meant recognizing that I had taken subject-matter experts and dropped them into a soup of acronyms and accreditation rules that no one taught them in medical school, and then giving them the support to feel like experts again. And purpose meant governance: putting the disengaged provider back at the table, connecting them to the mission, closing the loops so their voice actually moved something.
+In one organization I worked, I mapped all three deliberately. Autonomy did not mean turning physicians loose; it meant real two-way communication, tactical and mapped out, so that clinicians were shaping the decisions instead of receiving them. Mastery meant recognizing that I had taken subject-matter experts and dropped them into a soup of acronyms and accreditation rules that no one taught them in medical school, and then giving them the support to feel like experts again. And purpose meant governance: putting the disengaged provider back at the table, connecting them to the mission, closing the loops so their voice actually moved something.
 
 That third leg is the one that holds the stool up. For the physician, the north star is the patient. For the believer, the north star is Christ. Purpose is not decoration on top of the other two. It is the thing that makes the turning worth it.
 
@@ -84,7 +84,7 @@ The clearest sign that a heart has actually changed, rather than merely being co
 
 "Every healthy tree bears good fruit." (Matthew 7:17)
 
-You can measure this. When I started at Monarch, the psychiatrists were scattered and the same physician problems recurred endlessly. Within months, the physicians had built their own self-governance. They monitored each other. Issues that used to grind on for months resolved in about a week, because the doctors themselves were now holding the standard. Their performance climbed, and I was not standing over them enforcing it.
+You can measure this. When I started there, the psychiatrists were scattered and the same physician problems recurred endlessly. Within months, the physicians had built their own self-governance. They monitored each other. Issues that used to grind on for months resolved in about a week, because the doctors themselves were now holding the standard. Their performance climbed, and I was not standing over them enforcing it.
 
 That is not compliance. Compliance evaporates the moment the incentive is removed. This was fruit. It kept producing because it was growing out of something internal. The note got signed not because I threatened the bonus but because the physician had been reconnected to why the note mattered in the first place. The behavior followed the heart, exactly the order Jesus said it would.
 
