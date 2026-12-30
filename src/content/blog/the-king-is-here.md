@@ -5,6 +5,9 @@ description: "Experience the presence of God through “The King is Here” — 
 tags: ["music", "worship", "faith"]
 coverImage: "/images/music/the-king-is-here.jpg"
 draft: false
+search:
+  about: "Modern worship about the presence of God."
+  for: ["worship music", "praise", "God's presence"]
 ---
 Experience the presence of God through “The King is Here” — a powerful modern worship anthem featuring steady rhythm, warm piano, soaring guitars, and dynamic layered vocals. This song is a heartfelt declaration of awe, faith, and unshakable love.
 

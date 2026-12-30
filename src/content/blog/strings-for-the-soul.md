@@ -5,6 +5,9 @@ description: "Let your soul exhale with Strings for the Soul—a 60-minute instr
 tags: ["music", "instrumental", "faith"]
 coverImage: "/images/music/strings-for-the-soul.jpg"
 draft: false
+search:
+  about: "An hour of calm instrumental hymns."
+  for: ["something calm to fall asleep to", "background music", "music for prayer", "study music", "instrumental", "relax"]
 ---
 Let your soul exhale with Strings for the Soul—a 60-minute instrumental journey through timeless hymns and soothing melodies. Featuring acoustic arrangements with cello, viola, guitar, and more, this peaceful compilation is set to a gentle backdrop of blooming flower fields.
 

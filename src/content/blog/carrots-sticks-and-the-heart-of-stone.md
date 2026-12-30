@@ -6,6 +6,10 @@ subtitle: "What twenty years of changing physician behavior taught me about the 
 tags: ["repentance", "legalism", "intrinsic motivation", "physician leadership", "new covenant", "sanctification"]
 coverImage: "/images/blog/carrots-sticks-and-the-heart-of-stone.jpg"
 draft: false
+search:
+  about: "A physician leader on why rewards and punishments do not really change people, and why religious rules fail the same way. Lasting change needs a new heart."
+  for: ["my kid won't listen no matter what rules I make", "how do I get someone to change", "raised on rules", "leading people", "parenting by punishment", "motivation", "legalism"]
+  verses: ["Ezekiel 36:26", "Jeremiah 31:33", "2 Corinthians 3:6", "Romans 2:4", "Luke 6:45", "Matthew 7:17"]
 ---
 
 For twenty years I have watched the same argument play out in every organization I have ever walked into.

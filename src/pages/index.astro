@@ -2,6 +2,7 @@
 import Img from '../components/Img.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import TrailHero from '../components/TrailHero.astro';
+import SiteSearch from '../components/SiteSearch.astro';
 import JotPromo from '../components/JotPromo.astro';
 import { featured, getReadings, getSongs } from '../lib/readings';
 import { songHref } from '../data/musicCollections';
@@ -25,8 +26,10 @@ const picks = [
   <!-- Hero and main menu: the one full-bleed image on the site -->
   <TrailHero />
 
+  <SiteSearch />
+
   <!-- One reading and one song: chosen in src/data/featured.ts -->
-  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20 grid gap-14 md:grid-cols-2 md:gap-12">
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16 md:pt-14 md:pb-20 grid gap-14 md:grid-cols-2 md:gap-12">
     {picks.map((p) => (
       <article class="flex flex-col">
         {p.coverImage && (

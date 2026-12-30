@@ -5,6 +5,9 @@ description: "\"His Grace Calls\" is a thunderous Christian power anthem that me
 tags: ["music", "worship", "redemption", "grace"]
 coverImage: "/images/music/his-grace-calls.jpg"
 draft: false
+search:
+  about: "A big power anthem about grace in the darkest night."
+  for: ["dark night", "going through a storm", "epic worship"]
 ---
 "His Grace Calls" is a thunderous Christian power anthem that merges emotional lyricism with epic instrumentation and multi-layered vocals. With themes drawn from Scripture and the message of redemption, this song proclaims the unstoppable force of God's grace through storm and silence.
 

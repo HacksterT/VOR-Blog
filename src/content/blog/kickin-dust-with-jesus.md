@@ -5,6 +5,9 @@ description: "Kickin’ Dust with Jesus is a high-octane blend of country rock, 
 tags: ["music", "worship", "redemption", "grace", "faith"]
 coverImage: "/images/music/kickin-dust-with-jesus.jpg"
 draft: false
+search:
+  about: "High-energy country rock with joy in it."
+  for: ["fun Christian music", "driving music", "joy"]
 ---
 Kickin’ Dust with Jesus is a high-octane blend of country rock, southern gospel, and gritty faith. This feel-good anthem follows a redemption story carved into dirt roads and revival tents—where grace meets grit and Jesus rides shotgun.
 

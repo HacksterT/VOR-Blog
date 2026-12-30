@@ -6,6 +6,10 @@ subtitle: "The daily 180. Why the Christian life is not about arriving but about
 tags: ["repentance", "devotional", "sanctification", "surrender"]
 coverImage: "/images/blog/the-one-who-crawled-off.jpg"
 draft: false
+search:
+  about: "After being saved, the old temptations were still there. Repentance is a daily direction, not a single moment you finish."
+  for: ["got saved and nothing changed", "I feel like a fraud", "same sins as before", "new Christian", "discouraged that I have not changed", "starting over every day", "still angry"]
+  verses: ["2 Corinthians 5:17", "Romans 12:1-2", "Romans 7:18", "Acts 3:19"]
 ---
 
 Most of us remember the moment we turned to God. The altar. The prayer. The tears. The relief.

@@ -56,7 +56,7 @@ Posts tagged `music` are systematically excluded from blog listings and shown on
 
 ### Pages & Routing
 
-- `/` — Trail hero, one featured reading, one featured song (`src/data/featured.ts`), the Jot & Tittle panel (`JotPromo.astro`), then the letter and Troy
+- `/` — Trail hero, search box, one featured reading, one featured song (`src/data/featured.ts`), the Jot & Tittle panel (`JotPromo.astro`), then the letter and Troy
 - `/read` — Every free reading, newest first (`src/lib/readings.ts`). `/blog`, `/paths/*`, `/start-here` and `/this-week` redirect here
 - `/blog/[...slug]` — Individual reading or song, with a link to the next one in its list
 - `/blog/tags/[tag]` — Posts filtered by tag (static generation)
@@ -67,6 +67,10 @@ Posts tagged `music` are systematically excluded from blog listings and shown on
 - `/provisions` — Paid resources only: Jot & Tittle and the book
 - `/jotandtittle`, `/jotandtittle/pricing` — Jot & Tittle landing and pricing pages, standalone (own CSS/JS in `public/jotandtittle/`); the app itself is jottittle.app
 - `/about`, `/selah` — Static pages
+
+### Site search
+
+Homepage box (`SiteSearch.astro`) -> `POST /api/search` (`functions/api/search.ts`, a Cloudflare Pages Function, the only server code here) -> an OpenRouter model that returns ids from `/search-catalog.json`. That catalog is built from each post's `search:` front matter plus `src/data/search-pages.yaml`. `src/lib/searchMatch.ts` holds the word-matching fallback and the fixed crisis rule. `OPENROUTER_API_KEY` is a secret on the Pages project; optional `SEARCH_MODEL` changes the model. `astro dev` has no function, so it uses the fallback. Test with `node scripts/search-check.mjs [url]`. Decisions: `tasks/F05-site-search.md`.
 
 ### Utilities
 

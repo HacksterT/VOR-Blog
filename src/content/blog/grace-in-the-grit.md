@@ -5,6 +5,9 @@ description: "“Grace in the Grit” is the heart of the album—an authentic a
 tags: ["music", "worship", "redemption", "grace", "hope", "recovery"]
 coverImage: "/images/music/grace-in-the-grit.jpg"
 draft: false
+search:
+  about: "A song for the weary and worn. God meets people in the mess while they are still fighting."
+  for: ["exhausted", "hard season", "barely hanging on", "life is a mess"]
 ---
 “Grace in the Grit” is the heart of the album—an authentic anthem for the weary, the worn, and the ones still fighting. Born from real-life battles and backroad faith, this title track captures the power of God’s presence in our mess, not just our moments of strength. With gritty vocals, country-soul rhythms, and honest lyrics, it reminds us that grace doesn’t wait for perfection—it meets us right in the dirt.
 

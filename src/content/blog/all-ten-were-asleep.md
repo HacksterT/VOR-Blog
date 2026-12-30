@@ -6,6 +6,10 @@ subtitle: "The parable nobody preaches honestly -- because it indicts everyone i
 tags: ["repentance", "watchfulness", "end times", "false security", "conviction"]
 coverImage: "/images/blog/all-ten-were-asleep-cover.png"
 draft: false
+search:
+  about: "The parable of the ten virgins and the signs of the times. Nobody can borrow another person's faith, so be ready and not just religious."
+  for: ["are we in the last days", "end times", "rapture", "second coming of Jesus", "signs of the times", "am I ready"]
+  verses: ["Matthew 24:37-39", "Matthew 25"]
 ---
 
 There are signs everywhere. And most of us are not paying attention.

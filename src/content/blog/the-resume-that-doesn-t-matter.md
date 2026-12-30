@@ -6,6 +6,10 @@ subtitle: "When your obedience becomes the thing you worship"
 tags: ["repentance", "identity", "legalism", "self-righteousness", "knowing Christ"]
 coverImage: "/images/blog/the-resume-that-doesn-t-matter-cover.png"
 draft: false
+search:
+  about: "Clean living, church background and religious credentials cannot save anyone. What counts is knowing Christ."
+  for: ["I was raised in church", "I'm a good person", "pride in being good", "strict religious upbringing", "church feels like an institution"]
+  verses: ["Philippians 3:8"]
 ---
 
 I grew up with a list.

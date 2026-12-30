@@ -6,6 +6,10 @@ subtitle: "Book 1 of the Journey2Health series -- an overview"
 tags: ["book", "journey2health", "health", "repentance", "fruit of the spirit"]
 coverImage: "/images/book/Cover4.jpg"
 draft: false
+search:
+  about: "A free overview of the book. How the works of the flesh and the fruit of the Spirit show up in the body."
+  for: ["faith and health", "does sin affect your health", "stress and the body", "anger and my health", "fruit of the Spirit"]
+  verses: ["Galatians 5:19-23", "Galatians 6:7-8", "Proverbs 14:30", "John 15:5"]
 ---
 
 I was a freshman in high school when I made the football team. I had started working out with the guys. I was on my way to becoming the kicker. Then the minister of my church asked my parents to pull me off the team. Organized sports, in his view, was not aligned with the life of faith. My parents agreed.

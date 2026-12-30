@@ -5,6 +5,9 @@ description: "Experience Surrender to Love, the official theme song for The Voic
 tags: ["music", "worship", "grace", "surrender", "faith"]
 coverImage: "/images/music/surrender-to-love.jpg"
 draft: false
+search:
+  about: "The ministry's theme song, about laying burdens down."
+  for: ["letting go of control", "carrying too much", "peace", "surrender"]
 ---
 Experience Surrender to Love, the official theme song for The Voice of Repentance—a Christian worship song about surrendering to God’s love, finding peace, and laying down your burdens. With lyrics that call you to let His way guide you, this song is a heartfelt invitation to spiritual transformation and eternal release. Perfect for worship, reflection, or moments of repentance.  Subscribe to our channel for more Christian music, worship songs, and teachings on repentance.
 

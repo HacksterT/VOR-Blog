@@ -1,0 +1,131 @@
+---
+// The homepage search box. Sends the search to /api/search (functions/api/search.ts),
+// which returns catalog ids; titles and links always come from our own catalog.
+---
+
+<section class="site-search max-w-3xl mx-auto px-4 sm:px-6 pt-12 md:pt-16" aria-label="Search this site">
+  <form id="site-search" role="search" novalidate>
+    <label for="site-search-q" class="block text-center text-2xl sm:text-3xl font-heading font-semibold text-vor-charcoal" style="text-wrap:balance">
+      Looking for something on this site?
+    </label>
+    <div class="mt-6 flex flex-col sm:flex-row gap-3">
+      <input class="field-input flex-1" type="search" id="site-search-q" name="q" maxlength="200" autocomplete="off" enterkeyhint="search"
+        placeholder="Say it in your own words" aria-describedby="site-search-note" />
+      <button type="submit" class="btn-line justify-center">Search</button>
+    </div>
+    <p id="site-search-note" class="mt-3 text-center text-sm text-vor-charcoal-light">
+      Your search is matched by software and isn&rsquo;t saved.
+    </p>
+  </form>
+
+  <div id="site-search-out" class="mt-6" aria-live="polite"></div>
+
+  <template id="site-search-hit">
+    <li>
+      <a class="hit block py-5 no-underline">
+        <span data-label class="block text-sm font-heading font-medium text-vor-gold-dark"></span>
+        <span data-title class="mt-1 block text-xl font-heading font-semibold text-vor-charcoal"></span>
+        <span data-about class="mt-1 block text-base leading-relaxed text-vor-charcoal-light"></span>
+      </a>
+    </li>
+  </template>
+
+  <template id="site-search-none">
+    <p class="text-center text-lg text-vor-charcoal-light">
+      I don&rsquo;t have anything on that yet. Try other words, look through
+      <a href="/read" class="underline underline-offset-4">all the readings</a>, or
+      <a href="/about#contact" class="underline underline-offset-4">write to me</a>.
+    </p>
+  </template>
+
+  <template id="site-search-crisis">
+    <div class="crisis p-6">
+      <p class="text-xl font-heading font-semibold text-vor-charcoal">Please talk to someone right now.</p>
+      <p class="mt-2 text-lg leading-relaxed text-vor-charcoal">
+        If you are thinking about ending your life or hurting yourself, call or text
+        <a href="tel:988" class="font-semibold underline underline-offset-4">988</a>.
+        It is free and open day and night in the US. If you are in danger this minute, call
+        <a href="tel:911" class="font-semibold underline underline-offset-4">911</a>.
+        Outside the US, call your local emergency number.
+      </p>
+    </div>
+  </template>
+</section>
+
+<style is:global>
+  .site-search li + li { border-top: 1px solid var(--color-vor-sand, #e5dccb); }
+  .site-search .hit:hover [data-title] { text-decoration: underline; text-underline-offset: 4px; }
+  .site-search .crisis { border: 2px solid var(--color-vor-gold-dark, #8a6a2b); background: #fff; }
+</style>
+
+<script>
+  import { isCrisis, keywordSearch, type CatalogEntry } from '../lib/searchMatch';
+
+  const form = document.getElementById('site-search') as HTMLFormElement;
+  const input = document.getElementById('site-search-q') as HTMLInputElement;
+  const out = document.getElementById('site-search-out')!;
+  const tpl = (name: string) =>
+    (document.getElementById('site-search-' + name) as HTMLTemplateElement).content.cloneNode(true) as DocumentFragment;
+
+  let catalog: Promise<CatalogEntry[]> | undefined;
+  const loadCatalog = () =>
+    (catalog ??= fetch('/search-catalog.json').then((r) => {
+      if (!r.ok) throw new Error('catalog');
+      return r.json();
+    }).catch((e) => { catalog = undefined; throw e; }));
+  input.addEventListener('focus', () => void loadCatalog().catch(() => {}), { once: true });
+
+  function message(text: string) {
+    const p = document.createElement('p');
+    p.className = 'text-center text-lg text-vor-charcoal-light';
+    p.textContent = text;
+    out.replaceChildren(p);
+  }
+
+  function show(ids: string[], entries: CatalogEntry[]) {
+    const hits = ids.flatMap((id) => entries.find((e) => e.id === id) ?? []);
+    if (!hits.length) return out.replaceChildren(tpl('none'));
+    const list = document.createElement('ul');
+    for (const e of hits) {
+      const row = tpl('hit');
+      row.querySelector('a')!.href = e.href;
+      row.querySelector('[data-label]')!.textContent = e.label;
+      row.querySelector('[data-title]')!.textContent = e.title;
+      row.querySelector('[data-about]')!.textContent = e.about;
+      list.append(row);
+    }
+    out.replaceChildren(list);
+  }
+
+  let latest = 0;
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const q = input.value.trim();
+    if (!q) return input.focus();
+    const mine = ++latest;
+    if (isCrisis(q)) return out.replaceChildren(tpl('crisis'));
+
+    message('Looking…');
+    try {
+      const entries = await loadCatalog();
+      let answer: { crisis: boolean; ids: string[] };
+      try {
+        const res = await fetch('/api/search', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ q }),
+          signal: AbortSignal.timeout(9000),
+        });
+        if (!res.ok) throw new Error('search');
+        answer = await res.json();
+      } catch {
+        answer = { crisis: false, ids: keywordSearch(q, entries) };
+      }
+      if (mine !== latest) return;
+      if (answer.crisis) out.replaceChildren(tpl('crisis'));
+      else show(answer.ids, entries);
+    } catch {
+      if (mine === latest) message('Search isn’t working right now. Please try again in a minute.');
+    }
+  });
+</script>

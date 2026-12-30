@@ -5,6 +5,9 @@ description: "The companion to Fighting Shadows—sung from the first-person per
 tags: ["music", "worship", "redemption", "recovery", "mercy"]
 coverImage: "/images/music/outstretched_hands.png"
 draft: false
+search:
+  about: "Christ's answer to Fighting Shadows. His hands are held out to save, not to shame."
+  for: ["ashamed", "God could never forgive me", "I've gone too far"]
 ---
 
 Outstretched Hands is the second in a powerful two-part musical dialogue for those who are hurting. Sung from the first-person perspective of Christ, this song is a gentle, unflinching reminder that no matter how far we fall, His hands remain outstretched—not to shame, but to save.

@@ -6,6 +6,10 @@ tags: ["short", "grace", "legalism"]
 coverImage: "/images/blog/filthy-rags-receipt.jpg"
 seriesPart: 1
 draft: false
+search:
+  about: "One minute. The private tally of good works that never settles the account, and a new heart that is given and not built."
+  for: ["worn out from trying", "never good enough", "keeping score with God", "performing for God"]
+  verses: ["Ezekiel 36:26"]
 ---
 
 You know them better than most people in the room. You have kept them for years, in public, and you are tired in a way a vacation does not fix.

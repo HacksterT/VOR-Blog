@@ -5,6 +5,9 @@ description: "Welcome to the Grace in the Grit series—where rugged faith meets
 tags: ["music", "worship", "redemption", "grace", "faith"]
 coverImage: "/images/music/the-kingdoms-alive.jpg"
 draft: false
+search:
+  about: "Southern country rock about revival outside church walls, scars included."
+  for: ["revival", "broken home", "don't fit in at church", "rebel"]
 ---
 Welcome to the Grace in the Grit series—where rugged faith meets real life.
 

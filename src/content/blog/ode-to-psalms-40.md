@@ -5,6 +5,10 @@ description: "Ode to Psalms 40 is a heartfelt worship anthem inspired by Psalm 4
 tags: ["music", "worship", "grace", "psalms"]
 coverImage: "/images/music/ode-to-psalms-40.jpg"
 draft: false
+search:
+  about: "A song about God lifting someone out of a dark place."
+  for: ["feeling low", "in a pit", "depressed", "rescue"]
+  verses: ["Psalm 40"]
 ---
 Ode to Psalms 40 is a heartfelt worship anthem inspired by Psalm 40. It captures the powerful moment when God reaches into our darkest places, lifts us up, and places us on solid ground. With rising melodies and deeply rooted lyrics, this song speaks to the soul that has been rescued and restored by divine grace.
 

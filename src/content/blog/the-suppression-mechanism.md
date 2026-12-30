@@ -8,6 +8,10 @@ coverImage: "/images/blog/the-suppression-mechanism-cover.png"
 draft: false
 series: "Pronouns"
 seriesPart: 2
+search:
+  about: "Part 2 of 3. A closer study of how Romans 1 says people push down what they know is true."
+  for: ["Romans 1 study", "why do people deny God", "idolatry", "truth and culture"]
+  verses: ["Romans 1:18-32"]
 ---
 
 In Part 1, we briefly looked at what Romans 1 says is happening in our culture. The suppression of plain truth. The trade -- swapping God's design for the creature's version.  I want to go a little deeper into Romans 1 so you understand the underlying concepts at play.

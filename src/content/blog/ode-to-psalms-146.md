@@ -5,6 +5,10 @@ description: "This powerful worship anthem draws its inspiration from Psalm 146,
 tags: ["music", "worship", "hope", "psalms", "faith"]
 coverImage: "/images/music/ode-to-psalms-146.jpg"
 draft: false
+search:
+  about: "Put hope in God and not in people."
+  for: ["people let me down", "leaders disappointed me", "politics", "who can I trust"]
+  verses: ["Psalm 146"]
 ---
 This powerful worship anthem draws its inspiration from Psalm 146, declaring the eternal faithfulness of God and the futility of placing hope in man. With rich scriptural lyrics, stirring melodies, and a heartfelt chorus, "Our Hope Is in the Lord Alone" is part of the Echoes of the Psalms collection—original songs born from timeless truths. Let every heart arise in praise!
 

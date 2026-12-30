@@ -6,6 +6,10 @@ subtitle: "Week 1: Why behavior change fails, why more rules will not save you, 
 tags: ["repentance", "legalism", "grace", "sanctification", "shame", "flesh", "surrender"]
 coverImage: "/images/site/path02-return.jpg"
 draft: false
+search:
+  about: "It is eleven at night and it happened again. How craving, habit and relapse work in the body, why willpower loses, why that is no excuse, and why hating yourself is not humility."
+  for: ["I did it again", "I keep messing up the same way", "sick of myself", "can't stop looking at porn", "lust", "addiction", "relapse", "drinking too much", "quit smoking", "overeating", "no willpower", "broken promises to quit"]
+  verses: ["Romans 7:19", "Romans 5:8", "Romans 10:9", "Galatians 3:3", "Philippians 1:6", "Ezekiel 36:26"]
 ---
 
 It is eleven at night and you did it again.

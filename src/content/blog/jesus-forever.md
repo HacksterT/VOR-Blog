@@ -5,6 +5,9 @@ description: "Let your soul find peace with \"Jesus Forever,\" a heartfelt worsh
 tags: ["music", "worship", "grace", "hope", "faith"]
 coverImage: "/images/music/jesus-forever.jpg"
 draft: false
+search:
+  about: "Worship for fear and uncertainty."
+  for: ["anxious", "worried", "afraid of the future", "need peace"]
 ---
 Let your soul find peace with "Jesus Forever," a heartfelt worship anthem celebrating the power, grace, and comforting presence of Jesus Christ. Whether you're facing storms of fear, valleys of doubt, or nights filled with uncertainty, this song is a powerful reminder that hope awakens through His promise. Perfect for moments of reflection, prayer, or worship, let the lyrics speak life, peace, and victory over your circumstances.
 

@@ -5,6 +5,9 @@ description: "An energetic, hope-driven Christian anthem blending smooth R&B mel
 tags: ["music", "worship", "grace", "hope", "faith"]
 coverImage: "/images/music/i-rise-again.jpg"
 draft: false
+search:
+  about: "Upbeat R&B about falling hard and getting back up."
+  for: ["comeback", "get back up", "motivation", "workout music", "I failed"]
 ---
 An energetic, hope-driven Christian anthem blending smooth R&B melodies with gritty, motivational rap verses. "I Rise Again" tells the story of falling hard but getting up stronger through the power of God’s grace. With a powerful chorus, spoken intro, and a bold declaration of faith, this track is made to inspire anyone who's walked through fire and lived to praise. Perfect for workouts, morning drives, or anyone needing a reminder that they’re never out of God’s reach.
 

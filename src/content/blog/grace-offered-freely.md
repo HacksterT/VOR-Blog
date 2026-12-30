@@ -5,6 +5,10 @@ description: "Grace cannot be earned, but it is not cheap. The gift is free; rec
 tags: ["grace", "repentance", "discipleship", "faith"]
 coverImage: "/images/blog/grace-offered-freely.jpg"
 draft: false
+search:
+  about: "Grace cannot be earned, but receiving it means following Jesus. Cheap grace and costly grace, with Bonhoeffer."
+  for: ["do I have to earn forgiveness", "can I be saved and keep sinning", "what does it cost to follow Jesus", "faith without works", "discipleship", "Bonhoeffer"]
+  verses: ["Ephesians 2:8", "Matthew 16:24", "John 12:24", "James 2:17"]
 ---
 
 Grace is offered freely, but acceptance costs you.

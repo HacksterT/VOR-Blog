@@ -1,0 +1,59 @@
+# Pages the site search should find that are not posts in src/content/blog.
+# Posts carry their own `search:` section; this file is only for everything else.
+# id: any unique name. label: the small line shown on the result.
+
+- id: am-i-saved
+  title: "Am I Saved?"
+  href: /am-i-saved
+  label: "Eight questions"
+  about: "Eight honest questions about where you stand with God, with an assessment by email if you want it. Covers trusting good works and whether it is too late."
+  for: ["is it too late for me", "do good people go to heaven", "will I go to heaven", "afraid to die", "how do I know I'm saved", "how do I get saved"]
+
+- id: walk
+  title: "Go Deeper, the Sunday letter"
+  href: /walk
+  label: "Free letter"
+  about: "A free letter every Sunday: one theme, a reading, a song and a question for the week."
+  for: ["newsletter", "email list", "weekly devotional", "sign up", "subscribe"]
+
+- id: about
+  title: "Troy Sybert"
+  href: /about
+  label: "About"
+  about: "Who runs this site, and a form to write to him."
+  for: ["who is behind this", "contact", "speaking", "talk to someone", "ask a question", "prayer request"]
+
+- id: jt-wisdom-of-solomon
+  title: "Jot & Tittle: The Wisdom of Solomon"
+  href: /jotandtittle
+  label: "App · free account"
+  paid: true
+  about: "Short Scripture cards from Proverbs on speech: talking too much, answering too fast, striking back."
+  for: ["I can't stop running my mouth", "gossip", "losing my temper with words", "I always have to respond", "arguing"]
+  verses: ["Proverbs 10:19", "Proverbs 18:13", "Proverbs 15:1"]
+
+- id: jt-purpose-of-the-church
+  title: "Jot & Tittle: The Purpose of the Church"
+  href: /jotandtittle
+  label: "App · free account"
+  paid: true
+  about: "Short cards on what church is for: a body and not a building, carrying each other's burdens, unity, and finding a biblical church."
+  for: ["how do I find a good church", "do I need to go to church", "quit going to church", "hurt by the church"]
+
+- id: jt-yielding-the-center
+  title: "Jot & Tittle: Yielding the Center"
+  href: /jotandtittle
+  label: "App · free account"
+  paid: true
+  about: "Short cards on denying self, the prodigal son and his older brother, and living by the Spirit instead of willpower."
+  for: ["deny yourself", "prodigal son", "keeping score", "humility", "always need to be in control", "selfish"]
+  verses: ["Luke 15", "Romans 6", "Romans 8", "Galatians 5", "Philippians 2"]
+
+- id: book
+  title: "The Battle Within: Flesh to Fruit"
+  href: /book
+  label: "Book · paid"
+  paid: true
+  about: "Troy's book on Galatians 5: what sin and the fruit of the Spirit do to the body, from a physician."
+  for: ["book", "faith and medicine", "chronic stress", "emotions and illness", "something longer to read"]
+  verses: ["Galatians 5:19-23"]

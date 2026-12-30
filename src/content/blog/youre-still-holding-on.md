@@ -5,6 +5,9 @@ description: "“You’re Still Holding On” is a lush indie-pop worship ballad
 tags: ["music", "worship"]
 coverImage: "/images/music/youre-still-holding-on.jpg"
 draft: false
+search:
+  about: "A quiet song for silence, doubt and spiritual exhaustion. God does not let go."
+  for: ["God feels far away", "God is silent", "God isn't answering", "can't sleep", "spiritually dry", "lonely"]
 ---
 “You’re Still Holding On” is a lush indie-pop worship ballad filled with emotional storytelling, soft acoustic textures, ambient synths, and heartfelt vocals. This song was written as a quiet anthem for anyone walking through silence, doubt, or spiritual exhaustion—reminding us that even when we let go, God never does.
 

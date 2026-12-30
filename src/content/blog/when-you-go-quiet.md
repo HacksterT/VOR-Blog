@@ -6,6 +6,10 @@ tags: ["short", "truth-telling", "conviction"]
 coverImage: "/images/blog/finger-to-lips.jpg"
 seriesPart: 3
 draft: false
+search:
+  about: "One minute. Staying silent about what is true, and not knowing whether that is wisdom or fear."
+  for: ["afraid to speak up", "how to tell someone the truth", "avoiding a hard conversation", "honest without being cruel"]
+  verses: ["Ephesians 4:15"]
 ---
 
 You have noticed yourself going quiet in rooms where you used to speak. You are no longer sure whether that is wisdom or something else.

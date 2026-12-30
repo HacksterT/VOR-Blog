@@ -5,6 +5,9 @@ description: "This is more than a song—it's a personal prayer, so God knows I 
 tags: ["music", "grace", "hope", "surrender"]
 coverImage: "/images/music/i-need-you-still.jpg"
 draft: false
+search:
+  about: "A prayer about detours, delays and wasted years that turned out to be mercy."
+  for: ["wasted years", "regret my past", "waiting on God", "feel lost about my direction"]
 ---
 This is more than a song—it's a personal prayer, so God knows I cannot make it without Him.
 

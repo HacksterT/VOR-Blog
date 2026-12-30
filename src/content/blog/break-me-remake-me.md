@@ -5,6 +5,10 @@ description: "“Break Me, Remake Me” is a soulful gospel-infused anthem blend
 tags: ["music", "worship", "grace", "mercy", "surrender", "psalms"]
 coverImage: "/images/music/break-me-remake-me.jpg"
 draft: false
+search:
+  about: "A gospel and R&B prayer for mercy and cleansing."
+  for: ["guilt", "I want to be made clean", "confession", "sorry for what I did"]
+  verses: ["Psalm 51"]
 ---
 “Break Me, Remake Me” is a soulful gospel-infused anthem blending the power of classic church choir harmonies with the raw emotion of faith-driven R&B. Echoing the spirit of Psalm 51, this song is a plea for mercy, a cry for cleansing, and a declaration of divine restoration.
 

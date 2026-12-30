@@ -5,6 +5,9 @@ description: "\"Love Found Me First\" is a high-energy, faith-forward Christian 
 tags: ["music", "worship", "grace", "mercy", "testimony", "faith"]
 coverImage: "/images/music/love-found-me-first.jpg"
 draft: false
+search:
+  about: "Upbeat Christian hip hop about grace that came first."
+  for: ["Christian rap", "hip hop", "music for teenagers", "happy"]
 ---
 "Love Found Me First" is a high-energy, faith-forward Christian hip hop track that brings the bounce with a message of grace. Part of the Just Plain Fun playlist, this song celebrates the radical truth that God shows up before we even know we need Him. Real lyrics, undeniable rhythm, and a powerful hook — it’s joy, truth, and testimony all rolled into one.
 

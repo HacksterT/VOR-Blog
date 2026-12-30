@@ -5,6 +5,9 @@ description: "Guiding Light Groove is a vibrant, upbeat blend of jazzy rock and 
 tags: ["music", "faith"]
 coverImage: "/images/music/guiding-light.jpg"
 draft: false
+search:
+  about: "Upbeat jazz and funk about walking with God through dark paths."
+  for: ["need direction", "jazz", "upbeat worship"]
 ---
 Guiding Light Groove is a vibrant, upbeat blend of jazzy rock and soulful funk wrapped in a message of spiritual strength. Set against a psychedelic sonic backdrop, this track moves with syncopated rhythms, soaring guitar riffs, sax solos, and a steady pulse that uplifts both heart and soul.
 

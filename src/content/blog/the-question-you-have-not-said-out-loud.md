@@ -6,6 +6,10 @@ tags: ["short", "assurance", "faith"]
 coverImage: "/images/blog/prayer-request-card.jpg"
 seriesPart: 2
 draft: false
+search:
+  about: "One minute. Years of serving and singing in church without being sure the faith is really yours."
+  for: ["I feel like a fraud at church", "am I really a Christian", "doubting my salvation", "secret doubts", "I believe but I doubt"]
+  verses: ["Mark 9:24"]
 ---
 
 You have learned to keep the conversation away from the places it could come up. You have served. You have given. You know the words to the songs. And you do not know whether any of it is yours.

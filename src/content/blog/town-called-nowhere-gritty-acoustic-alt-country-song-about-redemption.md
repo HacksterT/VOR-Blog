@@ -6,6 +6,9 @@ subtitle: "A gritty, acoustic-driven alt-country song about wandering, pride, an
 tags: ["music", "worship"]
 coverImage: "/images/music/town_called_nowhere_gritty_acoustic_alt_country_song_about_redemption.png"
 draft: false
+search:
+  about: "Acoustic alt-country about pride, wandering and being redeemed."
+  for: ["running from God", "stubborn", "country music", "prodigal"]
 ---
 
 "Town Called Nowhere" is a gritty, acoustic-driven alt-country song about wandering, pride, and the quiet moment when grace finally breaks through.

@@ -5,6 +5,9 @@ description: "Welcome to the Voice of Repentance channel. This is more than a fi
 tags: ["music", "redemption", "hope", "surrender", "recovery"]
 coverImage: "/images/music/intro-fighting-shadows.jpg"
 draft: false
+search:
+  about: "Fighting Shadows with a spoken testimony first, for the one who thinks it is too late."
+  for: ["testimony", "is it too late for me", "story behind the song"]
 ---
 Welcome to the Voice of Repentance channel. This is more than a first video—it’s the beginning of a mission.
 

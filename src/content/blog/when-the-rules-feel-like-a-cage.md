@@ -6,6 +6,10 @@ subtitle: "The standard never moved. The method did. Why repentance is the only 
 tags: ["repentance", "legalism", "holiness", "new covenant", "sanctification", "grace"]
 coverImage: "/images/blog/door-was-never-locked.jpg"
 draft: false
+search:
+  about: "For the exhausted Christian who does everything right and feels nothing. Obedience under pressure is not the same as a changed heart, and holiness still matters."
+  for: ["tired of trying to be good", "burned out on religion", "going through the motions", "faith feels like a cage", "I resent church", "I feel nothing when I pray"]
+  verses: ["Jeremiah 31:33", "Ezekiel 36:26", "2 Corinthians 3:6", "Romans 2:4", "Romans 6:1-2"]
 ---
 
 Maybe you know the feeling.

@@ -5,6 +5,10 @@ description: "“Your Light, My Path” is a heartfelt Christian worship ballad 
 tags: ["music", "worship", "psalms", "faith", "salvation"]
 coverImage: "/images/music/your-light-my-path.jpg"
 draft: false
+search:
+  about: "An English and Hindi acoustic ballad."
+  for: ["guidance", "Hindi", "Scripture song", "what should I do next"]
+  verses: ["Psalm 119:105"]
 ---
 “Your Light, My Path” is a heartfelt Christian worship ballad blending English and Hindi lyrics to proclaim unwavering faith in Jesus. Rooted in Psalm 119:105 — "Your word is a lamp to my feet and a light to my path" — this song captures the intimate promise that Christ walks with us through storms, darkness, and uncertainty.
 

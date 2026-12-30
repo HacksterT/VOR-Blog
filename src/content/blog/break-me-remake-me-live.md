@@ -5,6 +5,8 @@ description: "Break Me, Remake Me (Live!) captures the electric spirit of worshi
 tags: ["music", "worship", "redemption", "grace", "mercy", "psalms"]
 coverImage: "/images/music/break-me-remake-me-live.jpg"
 draft: false
+search:
+  hide: true
 ---
 Break Me, Remake Me (Live!) captures the electric spirit of worship on fire. Performed with passionate vocals, vibrant choir backing, and a rhythm section that grooves with conviction, this faith-driven anthem comes alive with every shout, harmony, and heartfelt cry from the stage.
 

@@ -130,6 +130,29 @@ For a series, give each part the same `series` and a `seriesPart` number.
 
 ---
 
+## The search section
+
+The homepage search only knows what a post says about itself. Add this to the front matter of
+every reading and song:
+
+```yaml
+search:
+  about: "Why willpower loses to craving, and what to do after a relapse."
+  for: ["I did it again", "can't stop drinking", "sick of myself"]
+  verses: ["Romans 7:19"]
+```
+
+- `about`: one or two plain sentences. Visitors see this on the result.
+- `for`: what a person who needs it would actually type. This matters most. Five to ten.
+- `verses`: optional.
+- `hide: true` leaves a post out, for example a second version of the same song.
+
+Leave it out and the post is still found by its title and description; the build lists it under
+`[search]`. Pages that are not posts go in `src/data/search-pages.yaml`. After several changes,
+run `node scripts/search-check.mjs` against the live site.
+
+---
+
 ## What the build will tell you
 
 These are deliberate. Do not work around them.

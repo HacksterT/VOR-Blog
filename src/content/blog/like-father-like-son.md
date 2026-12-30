@@ -5,6 +5,9 @@ description: "This Father’s Day, I’m sharing something deeply personal—“
 tags: ["music", "worship", "hope", "recovery"]
 coverImage: "/images/music/like-father-like-son.jpg"
 draft: false
+search:
+  about: "A tribute to dads and sons, and to the Father who stays."
+  for: ["my dad", "my dad died", "Father's Day", "fathers and sons", "absent father"]
 ---
 This Father’s Day, I’m sharing something deeply personal—“Like Father, Like Son.” It’s more than just a song. It’s my heart on tape.
 

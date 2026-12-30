@@ -5,6 +5,9 @@ description: "\"You Found Me\" is a powerful worship anthem about redemption, me
 tags: ["music", "worship", "redemption", "grace", "hope", "mercy"]
 coverImage: "/images/music/you-found-me.jpg"
 draft: false
+search:
+  about: "No distance is too far for grace. A song about being lost and then found."
+  for: ["coming back to God", "I walked away", "lost"]
 ---
 "You Found Me" is a powerful worship anthem about redemption, mercy, and the relentless love of Jesus Christ. Born from moments of wandering, brokenness, and surrender, this song is a heartfelt declaration that no distance is too far for His grace to reach.
 

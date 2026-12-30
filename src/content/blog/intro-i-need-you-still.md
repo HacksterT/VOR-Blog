@@ -5,6 +5,8 @@ description: "This is the second video in my ongoing reflection series—where m
 tags: ["music", "worship", "mercy", "testimony", "faith"]
 coverImage: "/images/music/intro-i-need-you-still.jpg"
 draft: false
+search:
+  hide: true
 ---
 This is the second video in my ongoing reflection series—where music meets testimony, and faith gets personal.
 

@@ -5,6 +5,9 @@ description: "A worship anthem born out of real pain, real struggle, and real gr
 tags: ["music", "worship", "redemption", "recovery", "testimony"]
 coverImage: "/images/music/fighting_shadows_thumbnail.png"
 draft: false
+search:
+  about: "A song for anyone losing the fight with addiction, shame, fear or regret. Written after losing a brother."
+  for: ["my son is an addict", "my brother died", "someone I love is addicted", "grief and loss", "recovery", "overdose"]
 ---
 
 Fighting Shadows is a worship anthem born out of real pain, real struggle, and real grace. It was written for anyone who's ever looked in the mirror and felt like they were losing the fight—to addiction, shame, fear, or regret.

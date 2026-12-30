@@ -5,6 +5,9 @@ description: "\"Boundless Love\" is a tender country-flavored Christian worship 
 tags: ["music", "worship", "grace", "mercy"]
 coverImage: "/images/music/boundless-love.jpg"
 draft: false
+search:
+  about: "Tender country worship about God's endless mercy."
+  for: ["does God love me", "comfort", "feel unloved"]
 ---
 "Boundless Love" is a tender country-flavored Christian worship ballad celebrating the never-ending mercy and presence of God. With heartfelt lyrics and a peaceful acoustic backdrop, this song journeys through storms, valleys, and quiet nights to proclaim one truth: God’s love has no limits.
 

@@ -5,6 +5,9 @@ description: "He’s My Champion is a bold, groove-infused anthem that fuses jaz
 tags: ["music", "worship", "grace", "salvation"]
 coverImage: "/images/music/hes-my-champion.jpg"
 draft: false
+search:
+  about: "Jazz rock gospel about freedom and being forgiven."
+  for: ["celebrate", "victory", "set free"]
 ---
 He’s My Champion is a bold, groove-infused anthem that fuses jazz, rock, and gospel soul into a declaration of freedom and victory. With explosive choruses and a driving rhythm section, the song captures what it feels like to truly live for the first time—unshackled, forgiven, and alive in Christ.
 

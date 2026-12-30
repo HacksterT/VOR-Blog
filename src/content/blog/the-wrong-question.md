@@ -8,6 +8,10 @@ coverImage: "/images/blog/the-wrong-question-cover.png"
 draft: false
 series: "Pronouns"
 seriesPart: 1
+search:
+  about: "Part 1 of 3. Christians argue about pronouns and gender words. Romans 1 asks something deeper about truth and worship."
+  for: ["coworker wants me to use different pronouns", "gender", "transgender", "what do I say at work", "Romans 1"]
+  verses: ["Romans 1:18-32", "Genesis 1:27"]
 ---
 
 There is a question that keeps coming up in Christian circles. How should we respond when society pushes something that goes against what the Bible teaches? Take pronouns as an example. Culture says you must call people whatever they want to be called, even if it does not match how God made them. So what do you do?

@@ -5,6 +5,10 @@ description: "Discover this heartfelt and upbeat worship song inspired by Psalm 
 tags: ["music", "worship", "grace", "psalms", "faith"]
 coverImage: "/images/music/ode-to-psalms-91.jpg"
 draft: false
+search:
+  about: "A song of refuge and protection."
+  for: ["afraid", "protection", "danger", "spiritual warfare"]
+  verses: ["Psalm 91"]
 ---
 Discover this heartfelt and upbeat worship song inspired by Psalm 91, celebrating God’s protection, refuge, and unshakable faithfulness. “He covers me with wings of grace” — a reminder that no matter the storms, we are safe under His shadow.
 
