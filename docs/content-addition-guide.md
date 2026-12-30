@@ -37,6 +37,10 @@ description: "One or two sentences. Shown on cards and in the latest-release ban
 tags: ["music", "worship", "grace"]
 coverImage: "/images/music/<slug>.jpg"
 draft: false
+search:
+  about: "One or two plain sentences on what it covers."
+  for: ["what a person would type", "another way they would say it"]
+  verses: ["Romans 7:19"]
 ---
 
 A paragraph in your own words.
@@ -83,7 +87,9 @@ s(f).resize({width:1400,withoutEnlargement:true})
 YouTube playlist it belongs to. A song in no collection still appears under
 "All songs" but is unreachable by browsing.
 
-**5. Build.**
+**5. Fill in the `search:` section** (see [Making it findable](#making-it-findable)).
+
+**6. Build.**
 
 Nothing else is needed. The latest-release banner on `/music` is computed from
 the newest music post, and collection counts are computed from what is actually
@@ -111,13 +117,19 @@ subtitle: "Optional. A second line under the title on the post page."
 tags: ["repentance", "grace"]
 coverImage: "/images/blog/<slug>.png"
 draft: false
+search:
+  about: "One or two plain sentences on what it covers."
+  for: ["what a person would type", "another way they would say it"]
+  verses: ["Romans 7:19"]
 ---
 ```
 
 **2. Do not tag it `music`.** That tag is reserved and will route the essay to
 `/music` and off `/read`.
 
-**3. That is all.** It appears at the top of `/read` and, unless `src/data/featured.ts`
+**3. Fill in the `search:` section** (see [Making it findable](#making-it-findable)).
+
+**4. That is all.** It appears at the top of `/read` and, unless `src/data/featured.ts`
 names something else, on the homepage. The Sunday letter picks it up too: a new essay
 goes first for two weeks (`crm` repo, `newsletter/order.yaml` pairs songs with readings).
 
@@ -130,10 +142,21 @@ For a series, give each part the same `series` and a `seriesPart` number.
 
 ---
 
-## The search section
+## Making it findable
 
-The homepage search only knows what a post says about itself. Add this to the front matter of
-every reading and song:
+Anything new on the site has to be put where the homepage search can see it:
+
+| New material | What to do |
+| --- | --- |
+| Reading, one-minute read, or song | Add a `search:` section to its front matter |
+| Jot & Tittle series, book, letter, or any page that is not a post | Add an entry to `src/data/search-pages.yaml` |
+| Second version of a song already listed | `search:` with `hide: true` |
+| My Story chapter | Nothing yet. Chapters are not in search |
+
+The catalog the search reads, `/search-catalog.json`, is rebuilt from these on every deploy.
+Never edit it. Drafts stay out until they are published.
+
+The section:
 
 ```yaml
 search:
@@ -143,13 +166,20 @@ search:
 ```
 
 - `about`: one or two plain sentences. Visitors see this on the result.
-- `for`: what a person who needs it would actually type. This matters most. Five to ten.
+- `for`: what a person who needs it would actually type, in their words and not ours. This
+  matters most. Five to ten. "I feel like a fraud at church" finds people; "assurance of
+  salvation" does not.
 - `verses`: optional.
 - `hide: true` leaves a post out, for example a second version of the same song.
 
 Leave it out and the post is still found by its title and description; the build lists it under
 `[search]`. Pages that are not posts go in `src/data/search-pages.yaml`. After several changes,
-run `node scripts/search-check.mjs` against the live site.
+run `node scripts/search-check.mjs` against the live site. Add a line to its `CASES` list for
+anything important you want to stay findable. It runs more searches than one visitor is allowed
+in ten minutes, so a few at the end may be answered by word matching.
+
+For an entry in `src/data/search-pages.yaml`, copy one that is there. Set `paid: true` on
+anything sold, so it is offered only when it clearly fits, and say so in `label`.
 
 ---
 

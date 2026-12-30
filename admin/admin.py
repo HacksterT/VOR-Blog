@@ -117,6 +117,26 @@ tab_music, tab_blog, tab_story = st.tabs(
     ["🎵 New Music Post", "📝 New Blog Post", "📖 New Story Chapter"]
 )
 
+
+
+def search_yaml(about: str, phrases: str, verses: str) -> list[str]:
+    """Front matter lines for the site search. JSON strings are valid YAML."""
+    split = lambda s: [p.strip() for p in s.splitlines() if p.strip()]
+    lines = []
+    if about.strip():
+        lines.append(f"  about: {json.dumps(about.strip(), ensure_ascii=False)}")
+    if split(phrases):
+        lines.append(f"  for: {json.dumps(split(phrases), ensure_ascii=False)}")
+    if split(verses):
+        lines.append(f"  verses: {json.dumps(split(verses), ensure_ascii=False)}")
+    return ["search:"] + lines if lines else []
+
+
+SEARCH_WARNING = (
+    "No search phrases, so the homepage search only has the description to go on. "
+    "Add a `search:` section to the post (docs/content-addition-guide.md)."
+)
+
 # ── Tab 1: New Music Post ──────────────────────────────────────────────────────
 
 with tab_music:
@@ -128,6 +148,9 @@ with tab_music:
         m_subtitle = st.text_input("Subtitle (short one-liner for cards & post header)")
         m_desc = st.text_area("Description (full YouTube description — post body only)")
         m_tags = st.text_input("Tags (comma-separated)", value="music, worship")
+        m_about = st.text_input("Search: what it covers, one plain sentence")
+        m_for = st.text_area("Search: what someone who needs it would type, one per line")
+        m_verses = st.text_input("Search: main verse (optional)")
         m_youtube = st.text_input("YouTube URL")
         m_image = st.file_uploader(
             "Album cover image", type=["png", "jpg", "jpeg", "webp"]
@@ -168,6 +191,10 @@ with tab_music:
             tags_list = [t.strip() for t in m_tags.split(",") if t.strip()]
             tags_yaml = ", ".join(f'"{t}"' for t in tags_list)
 
+            search_block = "".join(
+                line + "\n" for line in search_yaml(m_about, m_for, m_verses)
+            )
+
             # Write blog markdown
             front_matter = f"""---
 title: "{m_title}"
@@ -177,7 +204,7 @@ subtitle: "{m_subtitle}"
 tags: [{tags_yaml}]
 coverImage: "{cover_path}"
 draft: false
----"""
+{search_block}---"""
 
             body = f"""{youtube_desc_to_markdown(m_desc)}
 
@@ -212,6 +239,8 @@ draft: false
             )
 
             st.success("Music post created!")
+            if not m_for.strip():
+                st.warning(SEARCH_WARNING)
             st.markdown(f"- Blog post: `{md_path.relative_to(REPO_ROOT)}`")
             st.markdown(f"- Cover image: `{cover_path}`")
             st.markdown(f"- music.json updated ({len(music_data)} entries)")
@@ -226,6 +255,9 @@ with tab_blog:
         b_date = st.date_input("Date", value=date.today())
         b_desc = st.text_input("Description (short summary for cards)")
         b_tags = st.text_input("Tags (comma-separated)")
+        b_about = st.text_input("Search: what it covers, one or two plain sentences")
+        b_for = st.text_area("Search: what someone who needs it would type, one per line")
+        b_verses = st.text_area("Search: verses, one per line (optional)")
         b_content = st.text_area("Content (full Markdown body)", height=300)
         b_image = st.file_uploader(
             "Cover image (optional)", type=["png", "jpg", "jpeg", "webp"]
@@ -270,6 +302,7 @@ with tab_blog:
             if cover_path:
                 fm_lines.append(f'coverImage: "{cover_path}"')
             fm_lines.append("draft: false")
+            fm_lines.extend(search_yaml(b_about, b_for, b_verses))
             fm_lines.append("---")
 
             md_path.write_text(
@@ -277,6 +310,8 @@ with tab_blog:
             )
 
             st.success("Blog post created!")
+            if not b_for.strip():
+                st.warning(SEARCH_WARNING)
             st.markdown(f"- Blog post: `{md_path.relative_to(REPO_ROOT)}`")
             if cover_path:
                 st.markdown(f"- Cover image: `{cover_path}`")

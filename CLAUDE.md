@@ -29,7 +29,7 @@ No tests are configured. No linting scripts are wired up.
 
 Defined in `src/content.config.ts`:
 
-- **`blog`** (`src/content/blog/*.md`): title, date, description, subtitle?, tags, coverImage?, draft
+- **`blog`** (`src/content/blog/*.md`): title, date, description, subtitle?, tags, coverImage?, draft, series?, seriesPart?, search? (`about`, `for`, `verses`, `hide`)
 - **`story`** (`src/content/story/*.md`): title, date, description, chapter (number), coverImage?, draft
 
 Posts tagged `music` are systematically excluded from blog listings and shown only on `/music` and the homepage music carousel. This filtering is done at the collection query level in each page — there is no separate collection for music.
@@ -71,6 +71,8 @@ Posts tagged `music` are systematically excluded from blog listings and shown on
 ### Site search
 
 Homepage box (`SiteSearch.astro`) -> `POST /api/search` (`functions/api/search.ts`, a Cloudflare Pages Function, the only server code here) -> an OpenRouter model that returns ids from `/search-catalog.json`. That catalog is built from each post's `search:` front matter plus `src/data/search-pages.yaml`. `src/lib/searchMatch.ts` holds the word-matching fallback and the fixed crisis rule. `OPENROUTER_API_KEY` is a secret on the Pages project; optional `SEARCH_MODEL` changes the model. `astro dev` has no function, so it uses the fallback. Test with `node scripts/search-check.mjs [url]`. Decisions: `tasks/F05-site-search.md`.
+
+**When adding or importing any content, make it findable in the same change:** write a `search:` section for a reading or song, or an entry in `src/data/search-pages.yaml` for anything else. Read the piece first and write `for` in a struggling visitor's own words. See "Making it findable" in `docs/content-addition-guide.md`.
 
 ### Utilities
 
