@@ -1,6 +1,7 @@
 ---
 import Img from '../components/Img.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import LetterBlock from '../components/LetterBlock.astro';
 import { getCollection } from 'astro:content';
 import { readingTime } from '../utils/readingTime';
 
@@ -268,7 +269,7 @@ const upcomingTitles = [
       </ol>
 
       <p class="text-center text-sm text-vor-muted mt-10">
-        Sign up below to be notified as new volumes release.
+        The Sunday letter below is one way to stay with this while the later volumes are written.
       </p>
     </div>
   </section>
@@ -281,7 +282,7 @@ const upcomingTitles = [
       </h2>
       <p class="text-lg text-vor-charcoal-light mb-8 max-w-xl mx-auto">
         The path you choose makes all the difference. Book 1 is available now on Amazon.
-        Subscribe through the contact page to be notified when future volumes release.
+        The Sunday letter is a quiet way to keep walking with it.
       </p>
       <div class="flex flex-col sm:flex-row gap-4 justify-center">
         <a
@@ -293,12 +294,24 @@ const upcomingTitles = [
           Buy on Amazon
         </a>
         <a
-          href="/about#contact"
+          href="#book-letter"
           class="inline-flex items-center justify-center px-8 py-3 text-sm font-heading font-semibold uppercase tracking-wide text-vor-charcoal border border-vor-sand rounded-lg hover:bg-vor-warm transition-colors no-underline"
         >
-          Get Notified of New Releases
+          Get the Sunday letter
         </a>
       </div>
+    </div>
+  </section>
+
+  <section id="book-letter" class="bg-vor-cream border-b border-vor-sand">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 md:pb-16">
+      <LetterBlock
+        formId="book-letter-form"
+        links={[
+          { href: '/am-i-saved', label: 'Am I Saved? Eight questions' },
+          { href: '/jotandtittle', label: 'Jot & Tittle' },
+        ]}
+      />
     </div>
   </section>
 

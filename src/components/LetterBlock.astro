@@ -1,0 +1,41 @@
+---
+import WalkForm from './WalkForm.astro';
+
+interface Props {
+  formId: string;
+  /** Quiet onward links under the form. Kept small so the letter stays the one ask. */
+  links?: { href: string; label: string }[];
+  heading?: string;
+  body?: string;
+}
+
+const {
+  formId,
+  links = [],
+  heading = 'One letter, every Sunday',
+  body = 'Go Deeper is free: one theme, a reading, a song, and a question to carry into the week. Every reply reaches me.',
+} = Astro.props;
+---
+
+<aside class="letter-block hairline mt-16 pt-10" aria-labelledby={formId + '-heading'}>
+  <span class="kicker">Go Deeper</span>
+  <h2 id={formId + '-heading'} class="mt-3 text-2xl sm:text-3xl font-heading font-semibold text-vor-charcoal leading-tight">
+    {heading}
+  </h2>
+  <p class="mt-3 text-lg leading-relaxed text-vor-charcoal-light measure" style="text-wrap:pretty">
+    {body}
+  </p>
+  <div class="mt-8 max-w-md">
+    <WalkForm formId={formId} />
+  </div>
+  {links.length > 0 && (
+    <p class="mt-8 text-sm text-vor-charcoal-light">
+      {links.map((link, i) => (
+        <>
+          {i > 0 && <span aria-hidden="true"> · </span>}
+          <a href={link.href} class="underline underline-offset-4 hover:text-vor-gold-dark">{link.label}</a>
+        </>
+      ))}
+    </p>
+  )}
+</aside>

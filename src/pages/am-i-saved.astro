@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import LetterBlock from '../components/LetterBlock.astro';
 import { surveyQuestions, surveyAssessment } from '../data/survey';
 
 // Render a tiny subset of markdown (**bold** and *italic*) for the
@@ -218,19 +219,35 @@ function renderInline(text: string): string {
           </p>
           <div class="flex flex-col sm:flex-row gap-3 justify-center">
             <a
-              href="/"
+              href="/book"
               class="inline-flex items-center justify-center px-6 py-3 text-sm font-heading font-semibold uppercase tracking-wide text-white bg-vor-charcoal rounded-lg hover:bg-vor-charcoal-light no-underline transition-colors"
             >
-              Back to Voice of Repentance
+              Read about the book
             </a>
             <button
-              id="survey-start-over"
+              id="survey-letter-jump"
               type="button"
               class="inline-flex items-center justify-center px-6 py-3 text-sm font-heading font-semibold uppercase tracking-wide text-vor-charcoal border border-vor-sand rounded-lg hover:bg-white transition-colors"
             >
-              Take It Again
+              The Sunday letter
             </button>
           </div>
+          <p class="mt-6 text-sm text-vor-charcoal-light">
+            <a href="/" class="underline underline-offset-4">Back to Voice of Repentance</a>
+            <span aria-hidden="true"> · </span>
+            <button id="survey-start-over" type="button" class="underline underline-offset-4">Take It Again</button>
+          </p>
+        </div>
+
+        <div id="survey-letter" class="max-w-md mx-auto text-left pb-8">
+          <LetterBlock
+            formId="survey-letter-form"
+            heading="Stay with this on Sunday"
+            body="The assessment email is separate from the letter. If you want one letter each Sunday, a reading, a song, and a question, you can ask for it here. Nothing is added unless you sign up."
+            links={[
+              { href: '/read', label: 'More readings' },
+            ]}
+          />
         </div>
       </section>
 
@@ -329,12 +346,15 @@ function renderInline(text: string): string {
     state.step = stepId;
     saveState(state);
 
+    if (parsed.kind === 'sent') ensureLetterTurnstile();
+
     setTimeout(() => {
       let heading: HTMLElement | null = null;
       if (parsed.kind === 'q') heading = document.getElementById(`q${parsed.n}-heading`);
       else if (parsed.kind === 'assessment') heading = document.getElementById('assessment-heading');
       else heading = document.getElementById('sent-heading');
       heading?.focus();
+      if (parsed.kind === 'sent') ensureLetterTurnstile();
     }, 50);
 
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -433,6 +453,23 @@ function renderInline(text: string): string {
     const h = location.hash.replace('#', '');
     if (parseStepId(h)) showStep(h);
   });
+
+  document.getElementById('survey-letter-jump')?.addEventListener('click', () => {
+    document.getElementById('survey-letter')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  function ensureLetterTurnstile() {
+    const host = document.querySelector<HTMLElement>('#survey-letter-form .cf-turnstile');
+    if (!host || host.querySelector('iframe')) return;
+    const api = (window as unknown as { turnstile?: { render: (el: HTMLElement, opts: { sitekey: string; theme: string }) => void } }).turnstile;
+    const sitekey = host.getAttribute('data-sitekey');
+    if (!api || !sitekey) return;
+    try {
+      api.render(host, { sitekey, theme: 'light' });
+    } catch {
+      /* already rendered */
+    }
+  }
 
   // Start-over on the sent screen
   const startOverBtn = document.getElementById('survey-start-over');
