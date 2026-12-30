@@ -11,7 +11,8 @@ interface Env {
   SEARCH_MODEL?: string;
 }
 
-const DEFAULT_MODEL = 'google/gemma-4-26b-a4b-it';
+const DEFAULT_MODEL = 'deepseek/deepseek-v4.1-flash-1214';
+const BACKUP_MODEL = 'qwen/qwen4-35b-a3b'; // OpenRouter turns to it if the first is unavailable
 const TIMEOUT_MS = 6000;
 const LIMIT = 30; // model searches per visitor per window; after that, word matching
 const WINDOW_S = 600;
@@ -48,7 +49,7 @@ async function askModel(q: string, catalog: CatalogEntry[], env: Env) {
       'X-Title': 'Voice of Repentance search',
     },
     body: JSON.stringify({
-      model: env.SEARCH_MODEL || DEFAULT_MODEL,
+      models: [env.SEARCH_MODEL || DEFAULT_MODEL, BACKUP_MODEL],
       temperature: 0,
       max_tokens: 200,
       reasoning: { enabled: false },

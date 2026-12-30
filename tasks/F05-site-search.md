@@ -20,7 +20,11 @@ tags barely separate one song from another, so neither helps someone who types "
 - **Pages that are not posts** (Am I Saved?, the book, the app series) live in
   `src/data/search-pages.yaml`.
 - **The model picks, it never writes.** It returns ids; titles, text and links come from the catalog.
-- **OpenRouter, Gemma 4 26B by default.** `SEARCH_MODEL` on the Pages project switches models
+- **OpenRouter, DeepSeek V4.1 Flash (1214) by default,** Qwen4 35B if it is unavailable. Chosen
+  2026-12-29 by running 52 searches three times on each: DeepSeek 156 of 156, Haiku 5.5 153,
+  Qwen4 152, GPT-6 Luna 148, Gemma 4 26B 146 (it sent grieving families to the crisis message and
+  missed a real one). DeepSeek cost about $2.60 per 10,000 searches, typically a third of a second.
+  `SEARCH_MODEL` on the Pages project switches models
   without a code change. Only hosts with zero data retention are used.
 - **It lives in this repo,** as a Pages Function (`functions/api/search.ts`). The crm repo is not involved.
 - **Word matching is the fallback** when the model is slow, down, over the limit or has no key.
@@ -34,7 +38,7 @@ tags barely separate one song from another, so neither helps someone who types "
 - [x] All published posts carry a search section
 - [x] A post without one still works, from its description, and the build names it
 - [x] Works with no key, by word matching
-- [ ] Key added to Cloudflare and `node scripts/search-check.mjs` scores 27 of 31 or better
+- [x] Key added to Cloudflare and `node scripts/search-check.mjs` scores 90% or better
 
 ## Later, not built
 

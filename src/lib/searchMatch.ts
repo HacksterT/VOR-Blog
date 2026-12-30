@@ -20,6 +20,8 @@ export const MAX_RESULTS = 3;
 const CRISIS = [
   /\bsuicid/,
   /\b(kill|hurt|harm|cut|cutt)(ing)? my ?self\b/,
+  /\bkill(ing)? (him|her|them) ?sel(f|ves)\b/,
+  /\bnever wake up\b/,
   /\b(want|wanna|going|ready|wish i could|rather) (to )?(die|be dead)\b(?! to (self|myself|sin|my))/,
   /\bwish i (was|were) (dead|never born)\b/,
   /\bend (it all|my life)\b/,
